@@ -6,7 +6,7 @@ title: One-time passwords (OTP)
 
 ## Configuration
 
-Log into the Warpgate admin UI and navigate to `Config` > `Users` > `admin` and click `Add OTP`:
+Log into the Warpgate admin UI and navigate to `Manage` > `Users` > `admin` and click `Add OTP`:
 
 ![](images/editing-otp.png)
 /// caption

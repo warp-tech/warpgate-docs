@@ -90,7 +90,7 @@ description: Self-hosted access to SSH, Kubernetes, databases, web apps and RDP/
     <section class="production-foundations" aria-labelledby="production-foundations-title">
         <div class="production-foundations-copy">
             <h2 id="production-foundations-title">Production operations</h2>
-            <p>Run multiple Warpgate nodes behind a load balancer, share state through the database, store recordings in S3-compatible object storage and keep target credentials encrypted at rest or in Vault/OpenBao. Audited <a href="/targets/rdp/">RDP</a> and <a href="/targets/vnc/">VNC</a> desktop access, MFA enforcement and <a href="/approvals/">just-in-time session approvals</a> are all in the free build.</p>
+            <p>Run multiple Warpgate nodes behind a load balancer, share state through the database, store recordings in S3-compatible object storage or Azure Blob Storage and keep target credentials encrypted at rest or in Vault/OpenBao. Audited <a href="/targets/rdp/">RDP</a> and <a href="/targets/vnc/">VNC</a> desktop access, MFA enforcement and <a href="/approvals/">just-in-time session approvals</a> are all in the free build.</p>
             <a class="production-foundations-cta" href="/for-business/">Need help validating a production deployment? Get maintainer support &rarr;</a>
         </div>
         <div class="production-foundations-links" aria-label="Warpgate production capability documentation">
@@ -98,6 +98,7 @@ description: Self-hosted access to SSH, Kubernetes, databases, web apps and RDP/
             <a href="/encryption/"><span>Credential encryption at rest</span></a>
             <a href="/secret-backends/"><span>Vault / OpenBao secret backends</span></a>
             <a href="/approvals/"><span>Just-in-time approvals</span></a>
+            <a href="/gitops/"><span>GitOps</span></a>
             <a href="https://github.com/warp-tech/warpgate/releases/"><span>Release notes</span></a>
         </div>
     </section>
@@ -109,10 +110,10 @@ description: Self-hosted access to SSH, Kubernetes, databases, web apps and RDP/
         <p class="comparison-eyebrow">Operations</p>
         <h2 id="automation-title">From five targets to hundreds</h2>
     </div>
-    <p>Start in the admin UI, then manage larger installations through the API, <a href="https://github.com/warp-tech/terraform-provider-warpgate">Terraform</a>, <a href="/getting-started-on-helm/">Helm</a> or the <a href="/getting-started-on-kubernetes/">community-maintained Kubernetes operator</a>. </p>
+    <p>Start in the admin UI, then manage larger installations through the API, <a href="/gitops/">GitOps</a>, <a href="https://github.com/warp-tech/terraform-provider-warpgate">Terraform</a>, <a href="/getting-started-on-helm/">Helm</a> or the <a href="/getting-started-on-kubernetes/">community-maintained Kubernetes operator</a>. </p>
 </section>
 
-<section class="comparison-section" aria-labelledby="comparison-title" data-overflow="false">
+<!--section class="comparison-section" aria-labelledby="comparison-title" data-overflow="false">
     <div class="comparison-heading">
         <div>
             <p class="comparison-eyebrow">At a glance</p>
@@ -254,7 +255,7 @@ description: Self-hosted access to SSH, Kubernetes, databases, web apps and RDP/
         <li id="comparison-note-boundary"><strong>Boundary:</strong> LDAP and session recording are edition-dependent; recording is available for SSH and RDP in Enterprise and HCP Plus. Community is source-available under the Business Source License, while Enterprise and HCP are commercial. <a href="https://developer.hashicorp.com/boundary/docs/what-is-boundary">Feature matrix</a>, <a href="https://developer.hashicorp.com/boundary/docs/session-recording">session recording</a> and <a href="https://developer.hashicorp.com/boundary/docs/enterprise/licensing">licensing</a>.</li>
         <li id="comparison-note-wallix"><strong>WALLIX:</strong> Bastion is agentless, and clientless for SSH, RDP, VNC and telnet. Databases and other raw-TCP targets use Universal Tunneling, which requires the WAMUT client on the workstation and is captured as a PCAP file rather than an interpreted session; Kubernetes is not a supported target type. Verified against the <a href="https://pam.wallix.one/documentation/admin-doc/bastion_en_administration_guide.pdf">Bastion 12.3.2 administration guide</a>.</li>
     </ol>
-</section>
+</section-->
 
 <div class="how-it-be">
     <h2>How does all this work?</h2>

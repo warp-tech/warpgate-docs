@@ -24,6 +24,7 @@ Warpgate is an **open-source, self-hosted alternative to HashiCorp Boundary**. B
 | **Session recording** | Replay for SSH, Kubernetes, RDP and VNC; query/activity logs for databases and HTTP | SSH and RDP (paid editions); other targets tunnelled at TCP |
 | **In-browser access** | SSH, RDP, VNC and HTTP | None — sessions run through the CLI / Desktop / Client-Agent |
 | **Self-service / JIT access** | Tickets, self-service **ticket requests** and per-connection **administrator approval** | Grant-based; no built-in self-service request/approval workflow |
+| **GitOps / config as code** | Built-in [GitOps](gitops.md): targets, target groups, roles and SSH client keys as YAML, synced from a git repository or a local directory, or submitted by a CI pipeline; also a Terraform provider | Official Terraform provider; no built-in git sync |
 | **Language** | Rust | Go |
 | **Licensing** | **Apache-2.0, fully self-hosted** | Business Source License (BSL, source-available); HCP Boundary is the managed option |
 

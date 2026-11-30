@@ -23,6 +23,7 @@ Warpgate is a **self-hosted, open-source StrongDM alternative**. Both [StrongDM]
 | **Session recording & audit** | Replay for SSH, Kubernetes, RDP and VNC; query/activity logs for databases and HTTP | Broad and a core strength: SSH, RDP, Kubernetes and database sessions |
 | **In-browser access** | SSH, RDP, VNC and HTTP | None — sessions run through the StrongDM client |
 | **Self-service / JIT access** | Tickets, self-service **ticket requests** and per-connection **administrator approval** | Access workflows (just-in-time requests with approval) |
+| **GitOps / config as code** | Built-in [GitOps](gitops.md): targets, target groups, roles and SSH client keys as YAML, synced from a git repository or a local directory, or submitted by a CI pipeline; also a Terraform provider | Terraform provider, CLI and SDKs; no built-in git sync |
 | **Language** | Rust | Go (proprietary) |
 | **Licensing & cost** | **Apache-2.0, free, fully self-hosted** | Proprietary, commercial — per-user subscription, no free or open-source tier |
 
@@ -49,7 +50,7 @@ Both audit broadly — this is an area where StrongDM is strong, and Warpgate pr
 | HTTP / websites | ✅ session log | ✅ access logs |
 | VNC | ✅ video | ❌ (not supported) |
 
-Both can also ship recordings/audit to external object storage (Warpgate to S3; StrongDM via its log stream to S3/GCS/Azure).
+Both can also ship recordings/audit to external object storage (Warpgate to S3 or Azure Blob Storage; StrongDM via its log stream to S3/GCS/Azure).
 
 ## In-browser access
 

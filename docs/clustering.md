@@ -47,6 +47,8 @@ Warpgate supports load balancing for all protocol listeners. The TCP balancer sh
 
 If you enable the PROXY protocol at the LB, you must set `proxy_protocol` for each affected listener in the config file, i.e. `ssh.proxy_protocol` and so on.
 
+Nodes forwarding requests to each other connect directly, without a PROXY header. Warpgate recognizes them and exempts them from `http.proxy_protocol` (v0.31+).
+
 ## Recordings storage
 
-All nodes must share the same storage for session recordings. Point every node at either the **same S3 bucket** or the **same shared filesystem** under `Config` > `Global parameters` > `Session recordings` - see [session recordings](recordings.md#storage), including the [bucket CORS rule](recordings.md#s3-bucket-cors-policy) that playback from S3 needs.
+All nodes must share the same storage for session recordings. Point every node at the **same S3 bucket**, the **same Azure Blob container** or the **same shared filesystem** under `Config` > `Recordings` - see [session recordings](recordings.md#storage), including the [CORS rule](recordings.md#playback-from-object-storage) that playback from object storage needs unless it is served through Warpgate.

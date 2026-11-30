@@ -32,9 +32,10 @@ description: A pre-launch checklist for self-hosting Warpgate - TLS, SSO, roles,
 - [ ] Set the [default auth policy](auth.md#default-auth-policy-for-new-users) for users created later.
 - [ ] Require an [administrator approval](approvals.md) for your most sensitive targets.
 - [ ] Enable [login protection](login-protection.md) - IP blocking and user lockout thresholds - for your traffic.
-- [ ] Turn off password SSH logins under `Config` > `Global parameters` if you are not using password credentials.
-- [ ] Turn off web SSH or the web remote desktop client under `Config` > `Global parameters` > `UI` if your policy doesn't allow them.
-- [ ] Set up password complexity rules under `Config` > `Global parameters` > `Password policy`.
+- [ ] Turn off password SSH logins under `Config` > `SSH` > `Allowed authentication methods` if you are not using password credentials.
+- [ ] Turn off web SSH or the web remote desktop client under `Config` > `UI` > `Web clients` if your policy doesn't allow them.
+- [ ] Set up password complexity rules under `Config` > `Authentication` > `Password policy`.
+- [ ] If users create [API tokens](auth.md#restricting-api-tokens), restrict them to the endpoints your automation needs.
 - [ ] Decide your policy on [tickets](tickets.md) and self-service ticket requests before users start asking.
 - [ ] Enable [credential encryption at rest](encryption.md) - particularly with an external database, replicas or off-host backups.
 - [ ] Store the encryption key where you can recover it.
@@ -42,7 +43,7 @@ description: A pre-launch checklist for self-hosting Warpgate - TLS, SSO, roles,
 
 ## Scaling and HA
 
-- [ ] Set up additional nodes: shared database, S3 recordings storage and the at-rest encryption key everywhere - see [running a cluster](clustering.md)
+- [ ] Set up additional nodes: shared database, S3 or Azure Blob recordings storage and the at-rest encryption key everywhere - see [running a cluster](clustering.md)
 - [ ] Confirm nodes can reach each other on their HTTP listener port (for cross-node proxying)
 - [ ] Check that taking one node out of the load balancer doesn't disturb sessions on the others.
 

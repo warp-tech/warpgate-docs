@@ -6,7 +6,7 @@ title: Adding HTTP targets
 
 ## Connection setup
 
-Log into the Warpgate admin UI and navigate to `Config` > `Targets` > `Add target` and give the new HTTP target a name:
+Log into the Warpgate admin UI and navigate to `Manage` > `Targets` > `Add a target` and give the new HTTP target a name:
 
 ![](../images/adding-http.png)
 /// caption
@@ -15,7 +15,7 @@ Adding an HTTP target
 
 Fill out the configuration:
 
-* **Target URL**: the destination web service, including the protocol (`http://` or `https://`).
+* **Target URL**: the destination web service, including the protocol (`http://` or `https://`). If the URL has a path, opening the target from the homepage starts there (v0.31+).
 * **TLS mode**: whether to ignore, prefer or require TLS (overrides the URL's protocol).
 * **Verify certificate**: whether to reject untrusted certificates.
 * **Bind to a domain**: link this target to a specific sub-domain of the domain Warpgate is on - see [HTTP domain binding](../http-domain-binding.md)
@@ -42,7 +42,7 @@ Users can either access the target by selecting it on Warpgate's homepage, with 
 https://<warpgate host>:<port>/?warpgate-target=<name>
 ```
 
-You can also find a copyable URL in the _Targets_ section of the admin UI:
+You can also find a copyable URL in `Manage` > `Targets` in the admin UI:
 
 ![](../images/http-instructions.png)
 /// caption
@@ -55,6 +55,16 @@ While the target is active, Warpgate will pass-through all HTTP traffic in this 
 /// caption
 Accessing an HTTP target
 ///
+
+# Using tickets
+
+A [ticket](../tickets.md) for an HTTP target can be sent in three ways:
+
+* `?warpgate-ticket=<secret>` in the URL - starts a cookie session and counts as one use.
+* An `Authorization: Warpgate <secret>` header.
+* An `X-Warpgate-Ticket: <secret>` header (v0.31+) - for clients that already send their own `Authorization` header to the target.
+
+With a header, every request is authenticated on its own and counts as one ticket use. Neither header is passed on to the target.
 
 # A note on security
 

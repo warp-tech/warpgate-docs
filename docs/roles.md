@@ -13,7 +13,7 @@ Warpgate comes with two kinds of roles:
 
 You can use _access roles_ to grant a new user access to multiple targets at once (or assign multiple users to a target).
 
-* Create and remove roles under `Config` > `Access roles`.
+* Create and remove roles under `Manage` > `Access roles`.
 * Assign roles to users and targets on their respective configuration pages.
 
 ## Admin roles
@@ -23,7 +23,7 @@ You can use _access roles_ to grant a new user access to multiple targets at onc
 
 Admin roles grant granular permissions to the admin UI. Having _any_ single admin role assigned will allow a user to access the admin UI at `/@warpgate/admin`, and access to individual areas is controlled by the role's permissions.
 
-* Create and remove roles under `Config` > `Admin roles`.
+* Create and remove roles under `Manage` > `Admin roles`.
 * Assign roles to users on their configuration page.
 
 ![](images/admin-role.png)

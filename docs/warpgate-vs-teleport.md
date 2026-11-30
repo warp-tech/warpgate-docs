@@ -21,6 +21,7 @@ Warpgate is an **open-source, self-hosted Teleport alternative**. It and [Telepo
 | **Protocols** | SSH, HTTP(S), MySQL, PostgreSQL, Kubernetes, RDP, VNC | SSH, Kubernetes, databases, web & TCP apps, Windows desktop (RDP) |
 | **Authentication** | Password, SSH public key, OTP (TOTP, with optional enforced enrollment), **SSO via OIDC** (Google, Microsoft, Apple or any custom provider; Kubernetes targets can use it via the `kubelogin` plugin), client certificates, in-browser approval, LDAP key sync | Short-lived certificates, MFA (TOTP / WebAuthn), SSO (GitHub in the open-source edition; **SAML/OIDC require Enterprise**) |
 | **Self-service / JIT access** | Tickets, self-service **ticket requests** and per-connection **administrator approval** — included | Access Requests with approval workflows — Enterprise |
+| **GitOps / config as code** | Built-in [GitOps](gitops.md): targets, target groups, roles and SSH client keys as YAML, synced from a git repository or a local directory, or submitted by a CI pipeline; also a Terraform provider | Terraform provider, Kubernetes operator or `tctl` with YAML resources; no built-in git sync |
 | **Session recording** | Replay for SSH, Kubernetes, RDP and VNC; query/activity logs for databases and HTTP | SSH, Kubernetes and Windows desktop; databases/apps as audit events (see [below](#session-recording)) |
 | **In-browser access** | SSH, RDP, VNC and HTTP (see [below](#browser-based-access)) | SSH, Windows desktop, web apps and Kubernetes (see [below](#browser-based-access)) |
 | **Language** | Rust | Go |

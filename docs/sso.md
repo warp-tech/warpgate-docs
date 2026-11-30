@@ -130,6 +130,8 @@ With a _Client ID_ and a _Client Secret_ in hand, you can add these to the Warpg
 
 > **Authentik**: assign a _Signing Key_ (RSA or ECDSA) to the provider. Without one, Authentik falls back to signing ID tokens with `HS256` and serves an empty `{}` document at its JWKS endpoint, omitting the mandatory `keys` member. Warpgate rejects that document and login fails before the user is ever redirected, with `provider discovery error: Failed to parse server response`.
 
+> **Oracle IDCS** and other providers that host the discovery document apart from the issuer: set `discovery_url` (v0.31+) to the full URL of the discovery document. The document and the ID tokens must still name `issuer_url` as the issuer. [kubectl logins](#kubernetes-kubectl-login-via-sso) discover from `issuer_url` and ignore this setting.
+
 ### Domain handling
 
 There are two possible ways Warpgate can handle SSO when it's servicing multiple domains. Consider the following setup:
@@ -211,7 +213,7 @@ Normally, the OIDC provider should issue a token that is only valid for Warpgate
 
 <div class="badge font-xs text-bg-warning mb-3">v0.13+</div>
 
-Warpgate can automatically create users for new SSO logins. The username is taken from the `preferred_username` OIDC claim, falling back to the `email` claim if missing. Existing users with a matching username need to be linked to their SSO accounts manually (by adding an SSO credential to their credential list). 
+Warpgate can automatically create users for new SSO logins. The username is taken from the `preferred_username` OIDC claim (ID token or UserInfo), falling back to the `email` claim if it is missing or empty. Existing users with a matching username need to be linked to their SSO accounts manually (by adding an SSO credential to their credential list). 
 
 ```diff
   sso_providers:
@@ -267,7 +269,7 @@ For that, your provider must set a `warpgate_roles` OIDC claim (a JSON array of 
 
 The corresponding optional `warpgate_admin_roles` claim is interpreted as a list of admin roles to apply.
 
-You can also set `role_mappings`/`admin_role_mappings` in the provider's configuration to explicitly map claim values to role names. In this case, only the roles mentioned here will be synced from SSO, and the memberships in other roles won't be affected. A mapping value can be a single role name or a list of them (v0.22+). In `role_mappings`, the special `*` key grants roles to any user who has at least one group in the claim, regardless of whether it's mapped (v0.22+). For example:
+You can also set `role_mappings`/`admin_role_mappings` in the provider's configuration to explicitly map claim values to role names. In this case, only the roles mentioned here will be synced from SSO, and the memberships in other roles won't be affected. The mapped roles are strictly controlled by the claim: if the claim is missing or empty, that removes all managed roles (v0.31+), since providers leave the claim out for users without groups. If Warpgate could not read the UserInfo response, the roles stay unchanged. A mapping value can be a single role name or a list of them (v0.22+). In `role_mappings`, the special `*` key grants roles to any user who has at least one group in the claim, regardless of whether it's mapped (v0.22+). For example:
 
 ```yaml
 - name: oidc-custom
@@ -307,7 +309,7 @@ Some providers (e.g. Okta with an org authorization server) can only emit a stan
       Admins: 'warpgate:admin'
 ```
 
-Warpgate reads the claim from the ID token first, then falls back to the UserInfo response. The claim may be a bare string, an array of strings, or SCIM-style objects (RFC 7643) - groups can be matched either by their stable ID or their display name.
+Warpgate reads the claim from the ID token first, then falls back to the UserInfo response. The claim may be a bare string, an array of strings, or an array of objects - SCIM-style `value`/`display` (RFC 7643) or Oracle IDCS-style `id`/`name` (v0.31+). Groups can be matched either by their stable ID or their display name.
 
 #### Syncing Google Workspace groups
 
@@ -385,4 +387,4 @@ SSO providers can also issue tokens for `kubectl` via the `kubernetes` section o
 
 ### Hiding password login
 
-If your users primarily use SSO, you can hide or disable password login form via `Config` > `Global parameters` > `Login`.
+If your users primarily use SSO, you can hide or disable password login form via `Config` > `Authentication` > `Login`.

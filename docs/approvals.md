@@ -33,7 +33,7 @@ When approving, admins can choose the scope:
 * **Approve for this target**: approves this session and remembers the approval for the same user, target and source IP combination.
 * **Approve for all targets**: additionally covers the user's future connections to other targets from the same IP.
 
-Approvals are remembered for the `Admin approval cache period` (under `Config` > `Global parameters` > `Session approvals`). With no cache period set, every connection requires separate approval.
+Approvals are remembered for the `Admin approval cache period` (under `Config` > `Session approvals`). With no cache period set, every connection requires separate approval.
 
 ### Up next
 

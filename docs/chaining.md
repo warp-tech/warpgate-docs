@@ -10,7 +10,7 @@ NOTE: This is fully transparent to the client (except for the double "warpgate c
 
 ## Copy outer Warpgate's public key
 
-* Run `warpgate client-keys` (or open `Config` > `SSH keys` in the admin UI) and copy the Ed25519 public key:
+* Run `warpgate client-keys` (or open `Manage` > `SSH keys` in the admin UI) and copy the Ed25519 public key:
 
 ```
 ➜  ~ warpgate client-keys

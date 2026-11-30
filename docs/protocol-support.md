@@ -7,7 +7,7 @@ title: Protocol support
 ## SSH
 
 * Ciphers: `chacha20-poly1305`, AES256-GCM, AES256-CTR, AES192-CTR, AES128-CTR.
-* Key exchanges: ML-KEM-768 + X25519 (post-quantum hybrid), Curve25519, DH GEX SHA-256, DH groups 14-18.
+* Key exchanges: ML-KEM-768 + X25519 (post-quantum hybrid), Curve25519, DH GEX SHA-256, DH groups 14-18, ECDH NIST P-256/384/521.
 * Keys: `ssh-ed25519`, `ssh-rsa`, `rsa-sha2-512`, `rsa-sha2-256`
 * MACs: HMAC-SHA-256/512 with optional ETM (HMAC-SHA-1 only when "Allow insecure algorithms" is enabled on the target).
 * Compression: none.

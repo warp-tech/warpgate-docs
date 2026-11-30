@@ -33,7 +33,7 @@ References work for:
 
 * SSH, RDP, VNC, MySQL and PostgreSQL target passwords
 * Kubernetes bearer tokens and client-certificate private keys
-* Warpgate's own SSH client keys: under `Config` > `SSH keys`, a key can be added by reference instead of pasting it. The referenced field holds the private key in OpenSSH or PKCS#8 PEM format without a passphrase.
+* Warpgate's own SSH client keys: under `Manage` > `SSH keys`, a key can be added by reference instead of pasting it. The referenced field holds the private key in OpenSSH or PKCS#8 PEM format without a passphrase.
 
 ## Secret resolution
 

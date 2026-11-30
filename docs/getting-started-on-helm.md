@@ -4,8 +4,6 @@ title: Getting started on Helm
 
 # Getting started on Helm
 
-<div class="badge font-xs text-bg-warning mb-3">The Helm chart is community-maintained</div>
-
 ## TL;DR
 
 * Official Helm chart: [warp-tech/warpgate/helm/warpgate](https://github.com/warp-tech/warpgate/tree/main/helm/warpgate)
@@ -244,14 +242,24 @@ Reference it in values.yaml:
 tls_cert_secret: "warpgate-tls"
 ```
 
-### Recordings on S3
+### Recordings in object storage
 
-For more than one replica, recordings must be stored on S3 (`Config` > `Global parameters` > `Session recordings`, see [session recordings](recordings.md#storage) - the bucket needs a CORS rule for playback). To use the `Automatic` credentials mode with a cloud IAM role, annotate the pod's service account:
+For more than one replica, recordings must be stored on S3 or Azure Blob Storage (`Config` > `Recordings`, see [session recordings](recordings.md#storage) - playback needs a CORS rule unless it is served through Warpgate). To use the S3 `Automatic` credentials mode with a cloud IAM role, annotate the pod's service account:
 
 ```yaml
 serviceAccount:
   annotations:
     eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/warpgate-recordings
+```
+
+For Azure with the `Workload identity (AKS)` credentials mode, label the pods and annotate the service account with the managed identity's client ID. The identity needs a federated credential for this service account:
+
+```yaml
+podLabels:
+  azure.workload.identity/use: "true"
+serviceAccount:
+  annotations:
+    azure.workload.identity/client-id: 00000000-0000-0000-0000-000000000000
 ```
 
 ### Encryption at rest

@@ -10,7 +10,7 @@ Warpgate has built-in, fail2ban-like protection against brute-force login attemp
 
 Failed login attempts are counted across all protocols.
 
-You can configure login protection under `Config` > `Global parameters` > `Login protection`:
+You can configure login protection under `Config` > `Login protection`:
 
 ![](images/login-protection.png)
 /// caption

@@ -8,14 +8,14 @@ In the [previous example](./targets/ssh.md), we've reused Warpgate's `admin` use
 
 ## Changing a user's password
 
-Log into the Warpgate admin UI and navigate to `Config` > `Users` > `admin`, delete the old password and click `Add password` to add a new one.
+Log into the Warpgate admin UI and navigate to `Manage` > `Users` > `admin`, delete the old password and click `Add password` to add a new one.
 
 ![](images/editing-password.png)
 /// caption
 Adding a password
 ///
 
-Users can also manage their own password by clicking their username in the top right corner. This can be globally disabled via `Config` > `Global parameters` > `Credentials`.
+Users can also manage their own password by clicking their username in the top right corner. This can be globally disabled via `Config` > `Authentication` > `Credentials`.
 
 ## Adding a public key for a user
 
@@ -74,7 +74,7 @@ Setting up a multifactor auth policy
 
 <div class="badge font-xs text-bg-warning mb-3">v0.29+</div>
 
-Instead of editing every user's auth policy, you can require a second factor globally under `Config` > `Global parameters` > `Login` > `MFA enforcement`:
+Instead of editing every user's auth policy, you can require a second factor globally under `Config` > `Authentication` > `Login` > `MFA enforcement`:
 
 * **Off** - default, per-user auth policies apply as-is.
 * **Enroll** - users who log in on the web and do not have an OTP yet are forced to set one up. Once enrolled, their web logins require the OTP. Other protocols are not affected.
@@ -86,7 +86,7 @@ Enable `Exempt SSO users from MFA enforcement` if you already enforce MFA at you
 
 <div class="badge font-xs text-bg-warning mb-3">v0.29+</div>
 
-You can change the default credential policy under `Config` > `Policies`.
+You can change the default credential policy under `Manage` > `Policies`.
 
 ## SSH client authentication methods
 
@@ -94,7 +94,7 @@ You can change the default credential policy under `Config` > `Policies`.
 
 Warpgate allows you to globally block SSH authentication methods. This can be useful if you exclusively use public key authentication and would like to prevent network scanners from hammering password authentication on a public port. By default, all methods are enabled.
 
-You can disable them individually under `Config` > `Global parameters` > `SSH` > `Allowed authentication methods`:
+You can disable them individually under `Config` > `SSH` > `Allowed authentication methods`:
 
 ![](images/ssh-methods.png)
 /// caption
@@ -105,7 +105,7 @@ SSH authentication methods configuration in Global Parameters
 
 <div class="badge font-xs text-bg-warning mb-3">v0.26+</div>
 
-You can set a custom banner that Warpgate sends to SSH clients during authentication (e.g. a legal notice or login instructions). Set it under `Config` > `Global parameters` > `Login` > `Login banner`.
+You can set a custom banner that Warpgate sends to SSH clients during authentication (e.g. a legal notice or login instructions). Set it under `Config` > `Authentication` > `Login` > `Login banner`.
 
 <div class="badge font-xs text-bg-warning mb-3">v0.27+</div>
 
@@ -135,13 +135,13 @@ Approving a pending login in the browser
 
 <div class="badge font-xs text-bg-warning mb-3">v0.27+</div>
 
-To avoid approving every single connection, set a `Web approval cache period` under `Config` > `Global parameters` > `Login`. Within this window, a matching connection (same user, source IP, protocol, target and the same credentials presented) is approved automatically. When approving, the user chooses the scope: just this once, this target only, or all targets.
+To avoid approving every single connection, set a `Web approval cache period` under `Config` > `Session approvals`. Within this window, a matching connection (same user, source IP, protocol, target and the same credentials presented) is approved automatically. When approving, the user chooses the scope: just this once, this target only, or all targets.
 
 ## Requiring re-authentication for sensitive actions
 
 <div class="badge font-xs text-bg-warning mb-3">v0.27+</div>
 
-You can require users to re-authenticate before starting an in-browser session. Set `Require re-authentication after` under `Config` > `Global parameters` > `Login` - once it is exceeded, Warpgate asks the user to re-authenticate before opening a **web SSH** or a **remote desktop** session, or creating a ticket.
+You can require users to re-authenticate before starting an in-browser session. Set `Require re-authentication after` under `Config` > `Authentication` > `Login` - once it is exceeded, Warpgate asks the user to re-authenticate before opening a **web SSH** or a **remote desktop** session, or creating a ticket.
 
 ## API Tokens
 
@@ -158,6 +158,19 @@ Pass the token in the `x-warpgate-token` header when making API requests:
 ```bash
 # Example: Get server info
 curl -H "x-warpgate-token: xyz" https://warpgate.acme.inc/@warpgate/api/info
+```
+
+### Restricting API tokens
+
+<div class="badge font-xs text-bg-warning mb-3">v0.31+</div>
+
+To globally limit which endpoints API tokens are allowed to call, you can list the allowed endpoints as `<METHOD> <path>` in the config file. `*` matches any method. In the path, `*` matches one segment and `**` any number of segments:
+
+```yaml
+http:
+  user_api_token_allowed_endpoints:
+    - "GET /@warpgate/api/info"
+    - "* /@warpgate/admin/api/targets/**"
 ```
 
 ### Up next

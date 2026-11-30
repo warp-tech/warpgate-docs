@@ -12,7 +12,7 @@ Warpgate has its own set of SSH keys which the target host must trust in order f
 
 The keys are stored in Warpgate's database and shared across all nodes of a cluster, so you never need to copy them between nodes by hand. On a fresh install Warpgate generates an Ed25519 and an RSA key automatically. Any keys found in the legacy on-disk location are imported into the database once, on first startup.
 
-Manage the keys on the `Config` -> `SSH keys` page of the Admin UI:
+Manage the keys on the `Manage` > `SSH keys` page of the Admin UI:
 
 ![](../images/ssh-keys.png)
 /// caption
@@ -109,7 +109,7 @@ Warpgate's IAM role needs `ec2:DescribeRegions`, `ec2:DescribeInstances` and `ec
 
 ## Connection setup
 
-Log into the Warpgate admin UI and navigate to `Config` > `Targets` > `Add target` and give the new target a name:
+Log into the Warpgate admin UI and navigate to `Manage` > `Targets` > `Add a target` and give the new target a name:
 
 ![](../images/adding-ssh.png)
 /// caption
@@ -142,7 +142,7 @@ Web-based SSH terminal
 SSH connection instructions
 ///
 
-The web-based terminal can be turned off globally (v0.26+) under `Config` > `Global parameters` > `UI` > `Enable in-browser clients`, leaving users with connection instructions only.
+The web-based terminal can be turned off globally (v0.26+) under `Config` > `UI` > `Web clients`, leaving users with connection instructions only.
 
 ## Client setup
 
@@ -197,7 +197,7 @@ This is a **heuristic audit aid, not a security boundary**: it is impossible to 
 
 ## Connecting to legacy servers
 
-By default Warpgate only offers modern, secure key-exchange and encryption algorithms. To reach an older device that only supports legacy algorithms (DH group 1, AES-CBC/3DES, HMAC-SHA1, RSA-SHA1 or DSA), enable **Allow insecure algorithms**.
+By default Warpgate only offers modern, secure key-exchange and encryption algorithms. To reach an older device that only supports legacy algorithms (SHA-1 key exchanges - DH group 1, DH group 14 and DH GEX (v0.31+) - AES-CBC/3DES, HMAC-SHA1, RSA-SHA1 or DSA), enable **Allow insecure algorithms**.
 
 ### Up next
 

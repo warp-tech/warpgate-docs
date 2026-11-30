@@ -31,7 +31,7 @@ You can reuse the same certificate and key that are used for the HTTP listener.
 
 ## Connection setup
 
-Log into the Warpgate admin UI, navigate to `Config` > `Targets` > `Add target`, select **VNC** and give the new target a name. Fill out the configuration:
+Log into the Warpgate admin UI, navigate to `Manage` > `Targets` > `Add a target`, select **VNC** and give the new target a name. Fill out the configuration:
 
 ![Screenshot: VNC target configuration](../images/vnc-config.png)
 /// caption
@@ -53,7 +53,7 @@ Clicking the target opens a web-based desktop client in a new tab — no local V
 In-browser VNC desktop
 ///
 
-The in-browser desktop can be turned off globally under `Config` > `Global parameters`, leaving users with connection instructions only.
+The in-browser desktop can be turned off globally under `Config` > `UI` > `Web clients`, leaving users with connection instructions only.
 
 ### With a native VNC viewer
 
@@ -68,7 +68,7 @@ A second factor (one-time password or in-browser approval) is collected on a hol
 
 ## Session recording
 
-When session recording is enabled, VNC sessions are recorded and can be replayed from the Admin UI. Keyboard input recording can be disabled under `Config` > `Global parameters` > `Session recordings` (v0.29+) if capturing passwords is a concern.
+When session recording is enabled, VNC sessions are recorded and can be replayed from the Admin UI. Keyboard input recording can be disabled under `Config` > `Recordings` (v0.29+) if capturing passwords is a concern.
 
 ### Up next
 

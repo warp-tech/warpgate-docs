@@ -26,9 +26,9 @@ You can reuse the same certificate and key that are used for the HTTP listener.
 
 ## Connection setup
 
-Log into the Warpgate admin UI and navigate to `Config` > `Targets` > `Add target` and give the new MySQL target a name:
+Log into the Warpgate admin UI and navigate to `Manage` > `Targets` > `Add a target` and give the new MySQL target a name:
 
-![](../images/adding-mysql.png)
+![](../images/adding-db.png)
 /// caption
 Adding a MySQL target
 ///

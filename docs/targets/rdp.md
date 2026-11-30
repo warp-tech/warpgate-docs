@@ -28,7 +28,7 @@ You can reuse the same certificate and key that are used for the HTTP listener.
 
 ## Connection setup
 
-Log into the Warpgate admin UI, navigate to `Config` > `Targets` > `Add target`, select **RDP** and give the new target a name.
+Log into the Warpgate admin UI, navigate to `Manage` > `Targets` > `Add a target`, select **RDP** and give the new target a name.
 
 Fill out the connection and authentication info:
 
@@ -62,7 +62,7 @@ Clicking the target opens a web-based desktop client in a new tab — no local R
 In-browser RDP desktop
 ///
 
-The in-browser desktop can be turned off globally under `Config` > `Global parameters`, leaving users with connection instructions only.
+The in-browser desktop can be turned off globally under `Config` > `UI` > `Web clients`, leaving users with connection instructions only.
 
 ### With a native RDP client
 
@@ -87,7 +87,7 @@ Once authenticated, Warpgate connects to the target and the desktop appears.
 
 ## Session recording
 
-When session recording is enabled, RDP sessions are recorded as video and can be replayed from the Admin UI. Keyboard input recording can be disabled under `Config` > `Global parameters` > `Session recordings` (v0.29+) if capturing passwords is a concern.
+When session recording is enabled, RDP sessions are recorded as video and can be replayed from the Admin UI. Keyboard input recording can be disabled under `Config` > `Recordings` (v0.29+) if capturing passwords is a concern.
 
 ### Up next
 
