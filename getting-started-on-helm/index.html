@@ -43,8 +43,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-DXxmH9tT.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-CC1J8EMQ.css">
+  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
 </head>
 
 <body>
@@ -310,8 +310,6 @@
     <main class="page-content">
       <article>
         <h1 id="getting-started-on-helm">Getting started on Helm<a class="headerlink" href="#getting-started-on-helm" title="Permanent link">§</a></h1>
-<div class="badge font-xs text-bg-warning mb-3">The Helm chart is community-maintained</div>
-
 <h2 id="tldr">TL;DR<a class="headerlink" href="#tldr" title="Permanent link">§</a></h2>
 <ul>
 <li>Official Helm chart: <a href="https://github.com/warp-tech/warpgate/tree/main/helm/warpgate">warp-tech/warpgate/helm/warpgate</a></li>
@@ -494,11 +492,18 @@
 <p>Reference it in values.yaml:</p>
 <div class="language-yaml highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">tls_cert_secret</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;warpgate-tls&quot;</span>
 </code></pre></div>
-<h3 id="recordings-on-s3">Recordings on S3<a class="headerlink" href="#recordings-on-s3" title="Permanent link">§</a></h3>
-<p>For more than one replica, recordings must be stored on S3 (<code>Config</code> &gt; <code>Global parameters</code> &gt; <code>Session recordings</code>, see <a href="../recordings/#storage">session recordings</a> - the bucket needs a CORS rule for playback). To use the <code>Automatic</code> credentials mode with a cloud IAM role, annotate the pod's service account:</p>
+<h3 id="recordings-in-object-storage">Recordings in object storage<a class="headerlink" href="#recordings-in-object-storage" title="Permanent link">§</a></h3>
+<p>For more than one replica, recordings must be stored on S3 or Azure Blob Storage (<code>Config</code> &gt; <code>Recordings</code>, see <a href="../recordings/#storage">session recordings</a> - playback needs a CORS rule unless it is served through Warpgate). To use the S3 <code>Automatic</code> credentials mode with a cloud IAM role, annotate the pod's service account:</p>
 <div class="language-yaml highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">serviceAccount</span><span style="color: #E6EDF3">:</span>
 <span style="color: #6E7681">  </span><span style="color: #7EE787">annotations</span><span style="color: #E6EDF3">:</span>
 <span style="color: #6E7681">    </span><span style="color: #7EE787">eks.amazonaws.com/role-arn</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">arn:aws:iam::123456789012:role/warpgate-recordings</span>
+</code></pre></div>
+<p>For Azure with the <code>Workload identity (AKS)</code> credentials mode, label the pods and annotate the service account with the managed identity's client ID. The identity needs a federated credential for this service account:</p>
+<div class="language-yaml highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">podLabels</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">azure.workload.identity/use</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;true&quot;</span>
+<span style="color: #7EE787">serviceAccount</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">annotations</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">azure.workload.identity/client-id</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">00000000-0000-0000-0000-000000000000</span>
 </code></pre></div>
 <h3 id="encryption-at-rest">Encryption at rest<a class="headerlink" href="#encryption-at-rest" title="Permanent link">§</a></h3>
 <p>See <a href="../encryption/#helm">Encrypting credentials at rest</a> for the <code>envFromSecret</code> keys.</p>

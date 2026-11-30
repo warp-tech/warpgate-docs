@@ -43,8 +43,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-DXxmH9tT.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-CC1J8EMQ.css">
+  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
 </head>
 
 <body>
@@ -313,7 +313,7 @@
 <p>Warpgate is an <strong>open-source, self-hosted Teleport alternative</strong>. It and <a href="https://goteleport.com/">Teleport</a> both give you audited, authenticated access to internal infrastructure — but they sit at very different points on the spectrum. Teleport is a large, agent-based <strong>identity platform</strong>; Warpgate is a <strong>lightweight, transparent bastion</strong> that runs from a single binary and works with the clients you already have. For most teams that simply need secure, audited access to their servers, databases and desktops, Warpgate gets you there with a fraction of the moving parts — and none of it behind a paywall.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Teleport is an actively developed product and its capabilities and edition boundaries change over time. Treat the details below as a good-faith orientation, <strong>last verified August 2026</strong>, and check the <a href="https://goteleport.com/docs/">Teleport documentation</a> for its current feature set.</p>
+<p>Teleport is an actively developed product and its capabilities and edition boundaries change over time. Treat the details below as a good-faith orientation, <strong>last verified November 2026</strong> (Teleport 19), and check the <a href="https://goteleport.com/docs/">Teleport documentation</a> for its current feature set.</p>
 </div>
 <h2 id="at-a-glance">At a glance<a class="headerlink" href="#at-a-glance" title="Permanent link">§</a></h2>
 <table>
@@ -328,12 +328,12 @@
 <tr>
 <td><strong>Footprint</strong></td>
 <td>A Rust binary plus SQLite, MySQL or PostgreSQL; multiple nodes can share a database for clustering.</td>
-<td>A cluster of services (Auth, Proxy) plus a backend</td>
+<td>The <code>teleport</code> binary running Auth and Proxy services plus a backend, and agents on or near resources</td>
 </tr>
 <tr>
 <td><strong>Agents on targets</strong></td>
 <td><strong>None</strong> — nothing is installed on your servers</td>
-<td>Typically a Teleport agent per resource (agentless SSH via CA is possible)</td>
+<td>A Teleport agent on each SSH host or desktop (agentless OpenSSH via its CA is possible); service agents proxy databases, apps and clusters</td>
 </tr>
 <tr>
 <td><strong>Client software</strong></td>
@@ -348,27 +348,32 @@
 <tr>
 <td><strong>Protocols</strong></td>
 <td>SSH, HTTP(S), MySQL, PostgreSQL, Kubernetes, RDP, VNC</td>
-<td>SSH, Kubernetes, databases, web &amp; TCP apps, Windows desktop (RDP)</td>
+<td>SSH, Kubernetes, databases, web &amp; TCP apps, Windows (RDP) and Linux (X11) desktops, MCP servers, GitHub</td>
 </tr>
 <tr>
 <td><strong>Authentication</strong></td>
-<td>Password, SSH public key, OTP (TOTP, with optional enforced enrollment), <strong>SSO via OIDC</strong> (Google, Microsoft, Apple or any custom provider; Kubernetes targets can use it via the <code>kubelogin</code> plugin), client certificates, in-browser approval, LDAP key sync</td>
+<td>Password, SSH public key, OTP (TOTP, with optional enforced enrollment), <strong>SSO via OIDC</strong> (Google, Microsoft, Apple or any custom provider; Kubernetes targets can use it via the <code>kubelogin</code> plugin), client certificates (Kubernetes), API tokens, in-browser approval, LDAP user import + SSH key sync</td>
 <td>Short-lived certificates, MFA (TOTP / WebAuthn), SSO (GitHub in the open-source edition; <strong>SAML/OIDC require Enterprise</strong>)</td>
 </tr>
 <tr>
 <td><strong>Self-service / JIT access</strong></td>
 <td>Tickets, self-service <strong>ticket requests</strong> and per-connection <strong>administrator approval</strong> — included</td>
-<td>Access Requests with approval workflows — Enterprise</td>
+<td>Access Requests with approval workflows — Enterprise (Community: CLI-only role requests)</td>
+</tr>
+<tr>
+<td><strong>GitOps / config as code</strong></td>
+<td>Built-in <a href="../gitops/">GitOps</a>: targets, target groups, roles and SSH client keys as YAML, synced from a git repository or a local directory, or submitted by a CI pipeline; also a Terraform provider</td>
+<td>Terraform provider, Kubernetes operator or <code>tctl</code> with YAML resources; no built-in git sync</td>
 </tr>
 <tr>
 <td><strong>Session recording</strong></td>
 <td>Replay for SSH, Kubernetes, RDP and VNC; query/activity logs for databases and HTTP</td>
-<td>SSH, Kubernetes and Windows desktop; databases/apps as audit events (see <a href="#session-recording">below</a>)</td>
+<td>SSH, Kubernetes, desktops and PostgreSQL; other databases/apps as audit events (see <a href="#session-recording">below</a>)</td>
 </tr>
 <tr>
 <td><strong>In-browser access</strong></td>
 <td>SSH, RDP, VNC and HTTP (see <a href="#browser-based-access">below</a>)</td>
-<td>SSH, Windows desktop, web apps and Kubernetes (see <a href="#browser-based-access">below</a>)</td>
+<td>SSH, desktops, web apps, Kubernetes <code>exec</code> and databases (see <a href="#browser-based-access">below</a>)</td>
 </tr>
 <tr>
 <td><strong>Language</strong></td>
@@ -386,7 +391,7 @@
 <p><strong>Warpgate is a transparent proxy.</strong> Users connect with the tools they already have — Warpgate sits in the middle, authenticates them, applies access control and records or logs the session. Nothing is installed on the targets and there's no dedicated client to distribute. The whole thing is one binary and one database, and every feature is in the open-source build.</p>
 <p><strong>Teleport is a platform.</strong> It brings its own cluster, certificate authority, per-resource agents, CLI and a broad surface of features (identity governance, device trust, machine identity and more). That reach is genuinely powerful for large organisations — at the cost of more infrastructure to run, a client to roll out, and an Enterprise licence for much of the governance tooling. There's also a hard commercial line: since v16, Teleport's Community Edition is licensed for free use only by companies with <strong>fewer than 100 employees and less than $10M in annual revenue</strong> — cross either threshold and even the base product requires a paid edition. Warpgate has no such boundary: every feature is free at any size, forever.</p>
 <h2 id="session-recording">Session recording<a class="headerlink" href="#session-recording" title="Permanent link">§</a></h2>
-<p>Warpgate records and replays interactive SSH, Kubernetes exec/attach, RDP and VNC sessions. MySQL and PostgreSQL produce query logs, while HTTP produces session/activity logs rather than replayable recordings. Teleport records its interactive protocols and captures database/app activity as structured audit events.</p>
+<p>Warpgate records and replays interactive SSH, Kubernetes exec/attach, RDP and VNC sessions. MySQL and PostgreSQL produce query logs, while HTTP produces session/activity logs rather than replayable recordings. Teleport records its interactive protocols, including PostgreSQL sessions, and captures other database/app activity as structured audit events.</p>
 <table>
 <thead>
 <tr>
@@ -398,7 +403,7 @@
 <tbody>
 <tr>
 <td>SSH</td>
-<td>✅ terminal replay (+ per-command audit log, v0.27)</td>
+<td>✅ terminal replay (+ per-command audit log, v0.27; port-forward traffic as PCAP)</td>
 <td>✅ terminal replay</td>
 </tr>
 <tr>
@@ -414,12 +419,12 @@
 <tr>
 <td>VNC</td>
 <td>✅ video</td>
-<td>❌ (VNC not supported)</td>
+<td>❌ (no VNC; Linux desktops via its own X11 service)</td>
 </tr>
 <tr>
 <td>MySQL / PostgreSQL</td>
 <td>✅ query log</td>
-<td>audit-log query events</td>
+<td>PostgreSQL/CockroachDB replay; others as query audit events</td>
 </tr>
 <tr>
 <td>HTTP / web apps</td>
@@ -467,7 +472,7 @@
 <tr>
 <td>MySQL / PostgreSQL</td>
 <td>❌ (native DB client)</td>
-<td>❌ (CLI / Teleport Connect)</td>
+<td>✅ web DB terminal (PostgreSQL, MySQL/MariaDB, CockroachDB)</td>
 </tr>
 </tbody>
 </table>
@@ -479,7 +484,7 @@
 <li><strong>Ticket requests</strong> — users request access to a target from the portal; an admin approves it (or you allow it automatically), with per-target limits on duration and number of uses.</li>
 <li><strong>Session approvals</strong> — mark a target as requiring administrator approval, and every connection to it is held after authentication until an admin lets it through from the admin UI, with approvals optionally remembered per user, target and source IP.</li>
 </ul>
-<p>Teleport's equivalent, <strong>Access Requests</strong> (just-in-time role elevation with approval workflows), lives in its Enterprise tier.</p>
+<p>Teleport's equivalent, <strong>Access Requests</strong> (just-in-time role elevation with approval workflows), lives in its Enterprise tier; Community Edition only gets CLI-based role requests.</p>
 <h2 id="when-warpgate-is-the-better-choice">When Warpgate is the better choice<a class="headerlink" href="#when-warpgate-is-the-better-choice" title="Permanent link">§</a></h2>
 <ul>
 <li>You want a bastion running <strong>in the next hour</strong>, from a single binary, with no agents and no cluster to operate.</li>

@@ -43,8 +43,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-DXxmH9tT.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-CC1J8EMQ.css">
+  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
 </head>
 
 <body>
@@ -325,7 +325,7 @@
 </code></pre></div>
 <p>You can reuse the same certificate and key that are used for the HTTP listener.</p>
 <h2 id="connection-setup">Connection setup<a class="headerlink" href="#connection-setup" title="Permanent link">§</a></h2>
-<p>Log into the Warpgate admin UI, navigate to <code>Config</code> &gt; <code>Targets</code> &gt; <code>Add target</code>, select <strong>RDP</strong> and give the new target a name.</p>
+<p>Log into the Warpgate admin UI, navigate to <code>Manage</code> &gt; <code>Targets</code> &gt; <code>Add a target</code>, select <strong>RDP</strong> and give the new target a name.</p>
 <p>Fill out the connection and authentication info:</p>
 <figure>
 <p><img alt="Screenshot: RDP target configuration" src="../../images/rdp-config.png" /></p>
@@ -354,7 +354,7 @@
 <p>In-browser RDP desktop</p>
 </figcaption>
 </figure>
-<p>The in-browser desktop can be turned off globally under <code>Config</code> &gt; <code>Global parameters</code>, leaving users with connection instructions only.</p>
+<p>The in-browser desktop can be turned off globally under <code>Config</code> &gt; <code>UI</code> &gt; <code>Web clients</code>, leaving users with connection instructions only.</p>
 <h3 id="with-a-native-rdp-client">With a native RDP client<a class="headerlink" href="#with-a-native-rdp-client" title="Permanent link">§</a></h3>
 <p>Point an RDP client (mstsc, FreeRDP, Remmina, …) at:</p>
 <ul>
@@ -376,7 +376,7 @@
 <p>The target connection always uses TLS + CredSSP/NLA. By default Warpgate requires TLS 1.2 (Windows 10 / Server 2016 or newer, or any NLA/CredSSP server such as xrdp); for older hosts, pick a different <strong>Security level</strong> in the target's TLS settings (TLS 1.2 with legacy ciphers for Windows 8 / Server 2012, or TLS 1.0 for Windows Server 2008 R2 and older).</p>
 </div>
 <h2 id="session-recording">Session recording<a class="headerlink" href="#session-recording" title="Permanent link">§</a></h2>
-<p>When session recording is enabled, RDP sessions are recorded as video and can be replayed from the Admin UI. Keyboard input recording can be disabled under <code>Config</code> &gt; <code>Global parameters</code> &gt; <code>Session recordings</code> (v0.29+) if capturing passwords is a concern.</p>
+<p>When session recording is enabled, RDP sessions are recorded as video and can be replayed from the Admin UI. Keyboard input recording can be disabled under <code>Config</code> &gt; <code>Recordings</code> (v0.29+) if capturing passwords is a concern.</p>
 <h3 id="up-next">Up next<a class="headerlink" href="#up-next" title="Permanent link">§</a></h3>
 <ul>
 <li><a href="../vnc/">Adding VNC targets</a></li>

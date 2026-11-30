@@ -43,8 +43,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-DXxmH9tT.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-CC1J8EMQ.css">
+  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
 </head>
 
 <body>
@@ -310,10 +310,10 @@
     <main class="page-content">
       <article>
         <h1 id="warpgate-vs-boundary">Warpgate vs. Boundary<a class="headerlink" href="#warpgate-vs-boundary" title="Permanent link">§</a></h1>
-<p>Warpgate is an <strong>open-source, self-hosted alternative to HashiCorp Boundary</strong>. Both <a href="https://www.boundaryproject.io/">Boundary</a> and Warpgate broker audited access to internal infrastructure, but they take very different shapes. Boundary is an identity-based access system built around a controller/worker cluster and a <strong>required client</strong> that tunnels TCP to your targets; Warpgate is a <strong>transparent, protocol-aware bastion</strong> that needs no client and understands each protocol it proxies. If you want audited access to SSH, databases, Kubernetes, web and desktops without standing up a cluster, rolling out a client, and (often) running Vault alongside it, Warpgate is a much lighter path — and it's Apache-2.0, not Business Source Licensed.</p>
+<p>Warpgate is an <strong>open-source, self-hosted alternative to HashiCorp Boundary</strong>. Both <a href="https://www.boundaryproject.io/">Boundary</a> and Warpgate broker audited access to internal infrastructure, but they take very different shapes. Boundary is an identity-based access system built around a controller/worker cluster and a <strong>required client</strong> that tunnels TCP to your targets; Warpgate is a <strong>transparent, protocol-aware bastion</strong> that needs no client and understands each protocol it proxies. If you want audited access to SSH, databases, Kubernetes, web and desktops without standing up a cluster, rolling out a client, and (often) running Vault alongside it, Warpgate is a much lighter path — and it's Apache-2.0 and actively maintained, whereas Boundary's source-available Community Edition is now archived.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Boundary is actively developed and its capabilities and edition boundaries change over time. Treat the details below as a good-faith orientation, <strong>last verified July 2026</strong>, and check the <a href="https://developer.hashicorp.com/boundary">Boundary documentation</a> for its current feature set.</p>
+<p>Boundary Enterprise and HCP Boundary are actively developed (the Community Edition was archived in October 2026), and edition boundaries change over time. Treat the details below as a good-faith orientation, <strong>last verified November 2026</strong>, and check the <a href="https://developer.hashicorp.com/boundary">Boundary documentation</a> for its current feature set.</p>
 </div>
 <h2 id="at-a-glance">At a glance<a class="headerlink" href="#at-a-glance" title="Permanent link">§</a></h2>
 <table>
@@ -357,8 +357,8 @@
 </tr>
 <tr>
 <td><strong>Authentication</strong></td>
-<td>Password, SSH public key, OTP (TOTP, with optional enforced enrollment), SSO via OIDC, client certificates, in-browser approval, LDAP key sync</td>
-<td>Password, OIDC, LDAP (MFA delegated to your OIDC provider)</td>
+<td>Password, SSH public key, OTP (TOTP, with optional enforced enrollment), SSO via OIDC, client certificates (Kubernetes), API tokens, in-browser approval, LDAP user import + SSH key sync</td>
+<td>Password, OIDC, LDAP, JWT (preview); MFA delegated to your OIDC provider</td>
 </tr>
 <tr>
 <td><strong>Session recording</strong></td>
@@ -373,7 +373,12 @@
 <tr>
 <td><strong>Self-service / JIT access</strong></td>
 <td>Tickets, self-service <strong>ticket requests</strong> and per-connection <strong>administrator approval</strong></td>
-<td>Grant-based; no built-in self-service request/approval workflow</td>
+<td>Grant-based; no built-in request/approval workflow — approvals come from external tools (ServiceNow, Entra PIM, etc.) driving IdP groups</td>
+</tr>
+<tr>
+<td><strong>GitOps / config as code</strong></td>
+<td>Built-in <a href="../gitops/">GitOps</a>: targets, target groups, roles and SSH client keys as YAML, synced from a git repository or a local directory, or submitted by a CI pipeline; also a Terraform provider</td>
+<td>Official Terraform provider; no built-in git sync</td>
 </tr>
 <tr>
 <td><strong>Language</strong></td>
@@ -383,7 +388,7 @@
 <tr>
 <td><strong>Licensing</strong></td>
 <td><strong>Apache-2.0, fully self-hosted</strong></td>
-<td>Business Source License (BSL, source-available); HCP Boundary is the managed option</td>
+<td>Commercial (Enterprise self-managed or HCP Boundary); the BSL Community Edition was archived in October 2026 with no further releases or security patches</td>
 </tr>
 </tbody>
 </table>
@@ -409,7 +414,7 @@
 <tbody>
 <tr>
 <td>SSH</td>
-<td>✅ terminal replay (+ per-command audit log)</td>
+<td>✅ terminal replay (+ per-command audit log; port-forward traffic as PCAP)</td>
 <td>✅ session replay</td>
 </tr>
 <tr>

@@ -43,8 +43,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-DXxmH9tT.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-CC1J8EMQ.css">
+  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
 </head>
 
 <body>
@@ -314,7 +314,7 @@
 <h3 id="public-key-auth">Public-key auth<a class="headerlink" href="#public-key-auth" title="Permanent link">§</a></h3>
 <p>Warpgate has its own set of SSH keys which the target host must trust in order for connections to work.</p>
 <p>The keys are stored in Warpgate's database and shared across all nodes of a cluster, so you never need to copy them between nodes by hand. On a fresh install Warpgate generates an Ed25519 and an RSA key automatically. Any keys found in the legacy on-disk location are imported into the database once, on first startup.</p>
-<p>Manage the keys on the <code>Config</code> -&gt; <code>SSH keys</code> page of the Admin UI:</p>
+<p>Manage the keys on the <code>Manage</code> &gt; <code>SSH keys</code> page of the Admin UI:</p>
 <figure>
 <p><img alt="" src="../../images/ssh-keys.png" /></p>
 <figcaption>
@@ -386,7 +386,7 @@ EOF
 <p>When a user connects, Warpgate looks up the EC2 instance by its IP address, pushes its managed public key to the instance via EC2 Instance Connect, and authenticates with it. The target <code>username</code> is used as the instance OS user (e.g. <code>ec2-user</code>).</p>
 <p>Warpgate's IAM role needs <code>ec2:DescribeRegions</code>, <code>ec2:DescribeInstances</code> and <code>ec2-instance-connect:SendSSHPublicKey</code>.</p>
 <h2 id="connection-setup">Connection setup<a class="headerlink" href="#connection-setup" title="Permanent link">§</a></h2>
-<p>Log into the Warpgate admin UI and navigate to <code>Config</code> &gt; <code>Targets</code> &gt; <code>Add target</code> and give the new target a name:</p>
+<p>Log into the Warpgate admin UI and navigate to <code>Manage</code> &gt; <code>Targets</code> &gt; <code>Add a target</code> and give the new target a name:</p>
 <figure>
 <p><img alt="" src="../../images/adding-ssh.png" /></p>
 <figcaption>
@@ -420,7 +420,7 @@ EOF
 <p>SSH connection instructions</p>
 </figcaption>
 </figure>
-<p>The web-based terminal can be turned off globally (v0.26+) under <code>Config</code> &gt; <code>Global parameters</code> &gt; <code>UI</code> &gt; <code>Enable in-browser clients</code>, leaving users with connection instructions only.</p>
+<p>The web-based terminal can be turned off globally (v0.26+) under <code>Config</code> &gt; <code>UI</code> &gt; <code>Web clients</code>, leaving users with connection instructions only.</p>
 <h2 id="client-setup">Client setup<a class="headerlink" href="#client-setup" title="Permanent link">§</a></h2>
 <p>Now, fire up your favorite SSH client and try connecting to Warpgate:</p>
 <ul>
@@ -464,7 +464,7 @@ c.wilde:staging-env@warpgate.acme.inc&#39;s password:
 <p>For interactive shell sessions, Warpgate will try to record the commands a user types as separate log entries for auditing. Detected commands appear tagged with <code>Shell command</code> entries in the session log.</p>
 <p>This is a <strong>heuristic audit aid, not a security boundary</strong>: it is impossible to prevent a user from purposely obscuring their inputs in an unlimited shell.</p>
 <h2 id="connecting-to-legacy-servers">Connecting to legacy servers<a class="headerlink" href="#connecting-to-legacy-servers" title="Permanent link">§</a></h2>
-<p>By default Warpgate only offers modern, secure key-exchange and encryption algorithms. To reach an older device that only supports legacy algorithms (DH group 1, AES-CBC/3DES, HMAC-SHA1, RSA-SHA1 or DSA), enable <strong>Allow insecure algorithms</strong>.</p>
+<p>By default Warpgate only offers modern, secure key-exchange and encryption algorithms. To reach an older device that only supports legacy algorithms (SHA-1 key exchanges - DH group 1, DH group 14 and DH GEX (v0.31+) - AES-CBC/3DES, HMAC-SHA1, RSA-SHA1 or DSA), enable <strong>Allow insecure algorithms</strong>.</p>
 <h3 id="up-next">Up next<a class="headerlink" href="#up-next" title="Permanent link">§</a></h3>
 <ul>
 <li><a href="../../auth/">User authentication</a></li>

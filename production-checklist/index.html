@@ -43,8 +43,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-DXxmH9tT.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-CC1J8EMQ.css">
+  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
 </head>
 
 <body>
@@ -337,9 +337,10 @@
 <li class="task-list-item"><input type="checkbox"/> Set the <a href="../auth/#default-auth-policy-for-new-users">default auth policy</a> for users created later.</li>
 <li class="task-list-item"><input type="checkbox"/> Require an <a href="../approvals/">administrator approval</a> for your most sensitive targets.</li>
 <li class="task-list-item"><input type="checkbox"/> Enable <a href="../login-protection/">login protection</a> - IP blocking and user lockout thresholds - for your traffic.</li>
-<li class="task-list-item"><input type="checkbox"/> Turn off password SSH logins under <code>Config</code> &gt; <code>Global parameters</code> if you are not using password credentials.</li>
-<li class="task-list-item"><input type="checkbox"/> Turn off web SSH or the web remote desktop client under <code>Config</code> &gt; <code>Global parameters</code> &gt; <code>UI</code> if your policy doesn't allow them.</li>
-<li class="task-list-item"><input type="checkbox"/> Set up password complexity rules under <code>Config</code> &gt; <code>Global parameters</code> &gt; <code>Password policy</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Turn off password SSH logins under <code>Config</code> &gt; <code>SSH</code> &gt; <code>Allowed authentication methods</code> if you are not using password credentials.</li>
+<li class="task-list-item"><input type="checkbox"/> Turn off web SSH or the web remote desktop client under <code>Config</code> &gt; <code>UI</code> &gt; <code>Web clients</code> if your policy doesn't allow them.</li>
+<li class="task-list-item"><input type="checkbox"/> Set up password complexity rules under <code>Config</code> &gt; <code>Authentication</code> &gt; <code>Password policy</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> If users create <a href="../auth/#restricting-api-tokens">API tokens</a>, restrict them to the endpoints your automation needs.</li>
 <li class="task-list-item"><input type="checkbox"/> Decide your policy on <a href="../tickets/">tickets</a> and self-service ticket requests before users start asking.</li>
 <li class="task-list-item"><input type="checkbox"/> Enable <a href="../encryption/">credential encryption at rest</a> - particularly with an external database, replicas or off-host backups.</li>
 <li class="task-list-item"><input type="checkbox"/> Store the encryption key where you can recover it.</li>
@@ -347,7 +348,7 @@
 </ul>
 <h2 id="scaling-and-ha">Scaling and HA<a class="headerlink" href="#scaling-and-ha" title="Permanent link">§</a></h2>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Set up additional nodes: shared database, S3 recordings storage and the at-rest encryption key everywhere - see <a href="../clustering/">running a cluster</a></li>
+<li class="task-list-item"><input type="checkbox"/> Set up additional nodes: shared database, S3 or Azure Blob recordings storage and the at-rest encryption key everywhere - see <a href="../clustering/">running a cluster</a></li>
 <li class="task-list-item"><input type="checkbox"/> Confirm nodes can reach each other on their HTTP listener port (for cross-node proxying)</li>
 <li class="task-list-item"><input type="checkbox"/> Check that taking one node out of the load balancer doesn't disturb sessions on the others.</li>
 </ul>

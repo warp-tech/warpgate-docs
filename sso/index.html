@@ -43,8 +43,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-DXxmH9tT.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-CC1J8EMQ.css">
+  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
 </head>
 
 <body>
@@ -403,6 +403,7 @@
 </code></pre></div>
 <blockquote>
 <p><strong>Authentik</strong>: assign a <em>Signing Key</em> (RSA or ECDSA) to the provider. Without one, Authentik falls back to signing ID tokens with <code>HS256</code> and serves an empty <code>{}</code> document at its JWKS endpoint, omitting the mandatory <code>keys</code> member. Warpgate rejects that document and login fails before the user is ever redirected, with <code>provider discovery error: Failed to parse server response</code>.</p>
+<p><strong>Oracle IDCS</strong> and other providers that host the discovery document apart from the issuer: set <code>discovery_url</code> (v0.31+) to the full URL of the discovery document. The document and the ID tokens must still name <code>issuer_url</code> as the issuer. <a href="#kubernetes-kubectl-login-via-sso">kubectl logins</a> discover from <code>issuer_url</code> and ignore this setting.</p>
 </blockquote>
 <h3 id="domain-handling">Domain handling<a class="headerlink" href="#domain-handling" title="Permanent link">§</a></h3>
 <p>There are two possible ways Warpgate can handle SSO when it's servicing multiple domains. Consider the following setup:</p>
@@ -466,7 +467,7 @@
 <h3 id="automatically-creating-users">Automatically creating users<a class="headerlink" href="#automatically-creating-users" title="Permanent link">§</a></h3>
 <div class="badge font-xs text-bg-warning mb-3">v0.13+</div>
 
-<p>Warpgate can automatically create users for new SSO logins. The username is taken from the <code>preferred_username</code> OIDC claim, falling back to the <code>email</code> claim if missing. Existing users with a matching username need to be linked to their SSO accounts manually (by adding an SSO credential to their credential list). </p>
+<p>Warpgate can automatically create users for new SSO logins. The username is taken from the <code>preferred_username</code> OIDC claim (ID token or UserInfo), falling back to the <code>email</code> claim if it is missing or empty. Existing users with a matching username need to be linked to their SSO accounts manually (by adding an SSO credential to their credential list). </p>
 <div class="language-diff highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #6E7681"> </span> sso_providers:
 <span style="color: #6E7681"> </span> - name: custom
 <span style="color: #6E7681"> </span>   label: ACME SSO
@@ -512,7 +513,7 @@ Make sure you&#39;re seeing this security key: E E 0 5
 <p>With <code>custom</code> type OIDC providers, Warpgate can also sync the user's role memberships when they log in.</p>
 <p>For that, your provider must set a <code>warpgate_roles</code> OIDC claim (a JSON array of role names) either in the ID Token or the UserInfo response. By default, Warpgate will use these names as-is and completely overwrite the user's memberships.</p>
 <p>The corresponding optional <code>warpgate_admin_roles</code> claim is interpreted as a list of admin roles to apply.</p>
-<p>You can also set <code>role_mappings</code>/<code>admin_role_mappings</code> in the provider's configuration to explicitly map claim values to role names. In this case, only the roles mentioned here will be synced from SSO, and the memberships in other roles won't be affected. A mapping value can be a single role name or a list of them (v0.22+). In <code>role_mappings</code>, the special <code>*</code> key grants roles to any user who has at least one group in the claim, regardless of whether it's mapped (v0.22+). For example:</p>
+<p>You can also set <code>role_mappings</code>/<code>admin_role_mappings</code> in the provider's configuration to explicitly map claim values to role names. In this case, only the roles mentioned here will be synced from SSO, and the memberships in other roles won't be affected. The mapped roles are strictly controlled by the claim: if the claim is missing or empty, that removes all managed roles (v0.31+), since providers leave the claim out for users without groups. If Warpgate could not read the UserInfo response, the roles stay unchanged. A mapping value can be a single role name or a list of them (v0.22+). In <code>role_mappings</code>, the special <code>*</code> key grants roles to any user who has at least one group in the claim, regardless of whether it's mapped (v0.22+). For example:</p>
 <div class="language-yaml highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #7EE787">name</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">oidc-custom</span>
 <span style="color: #6E7681">  </span><span style="color: #7EE787">label</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Custom SSO</span>
 <span style="color: #6E7681">  </span><span style="color: #7EE787">provider</span><span style="color: #E6EDF3">:</span>
@@ -545,7 +546,7 @@ Make sure you&#39;re seeing this security key: E E 0 5
 <span style="color: #6E7681">      </span><span style="color: #A5D6FF">&#39;QA</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">group&#39;</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">&#39;qa&#39;</span>
 <span style="color: #6E7681">      </span><span style="color: #7EE787">Admins</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">&#39;warpgate:admin&#39;</span>
 </code></pre></div>
-<p>Warpgate reads the claim from the ID token first, then falls back to the UserInfo response. The claim may be a bare string, an array of strings, or SCIM-style objects (RFC 7643) - groups can be matched either by their stable ID or their display name.</p>
+<p>Warpgate reads the claim from the ID token first, then falls back to the UserInfo response. The claim may be a bare string, an array of strings, or an array of objects - SCIM-style <code>value</code>/<code>display</code> (RFC 7643) or Oracle IDCS-style <code>id</code>/<code>name</code> (v0.31+). Groups can be matched either by their stable ID or their display name.</p>
 <h4 id="syncing-google-workspace-groups">Syncing Google Workspace groups<a class="headerlink" href="#syncing-google-workspace-groups" title="Permanent link">§</a></h4>
 <div class="badge font-xs text-bg-warning mb-3">v0.22+</div>
 
@@ -613,7 +614,7 @@ Make sure you&#39;re seeing this security key: E E 0 5
 <h3 id="kubernetes-kubectl-login-via-sso">Kubernetes (kubectl) login via SSO<a class="headerlink" href="#kubernetes-kubectl-login-via-sso" title="Permanent link">§</a></h3>
 <p>SSO providers can also issue tokens for <code>kubectl</code> via the <code>kubernetes</code> section of the provider config. See <a href="../targets/kubernetes/">Kubernetes targets</a> for details.</p>
 <h3 id="hiding-password-login">Hiding password login<a class="headerlink" href="#hiding-password-login" title="Permanent link">§</a></h3>
-<p>If your users primarily use SSO, you can hide or disable password login form via <code>Config</code> &gt; <code>Global parameters</code> &gt; <code>Login</code>.</p>
+<p>If your users primarily use SSO, you can hide or disable password login form via <code>Config</code> &gt; <code>Authentication</code> &gt; <code>Login</code>.</p>
       </article>
 
       

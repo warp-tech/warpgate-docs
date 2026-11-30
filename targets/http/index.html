@@ -43,8 +43,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-DXxmH9tT.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-CC1J8EMQ.css">
+  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
 </head>
 
 <body>
@@ -311,7 +311,7 @@
       <article>
         <h1 id="adding-http-targets">Adding HTTP targets<a class="headerlink" href="#adding-http-targets" title="Permanent link">§</a></h1>
 <h2 id="connection-setup">Connection setup<a class="headerlink" href="#connection-setup" title="Permanent link">§</a></h2>
-<p>Log into the Warpgate admin UI and navigate to <code>Config</code> &gt; <code>Targets</code> &gt; <code>Add target</code> and give the new HTTP target a name:</p>
+<p>Log into the Warpgate admin UI and navigate to <code>Manage</code> &gt; <code>Targets</code> &gt; <code>Add a target</code> and give the new HTTP target a name:</p>
 <figure>
 <p><img alt="" src="../../images/adding-http.png" /></p>
 <figcaption>
@@ -320,7 +320,7 @@
 </figure>
 <p>Fill out the configuration:</p>
 <ul>
-<li><strong>Target URL</strong>: the destination web service, including the protocol (<code>http://</code> or <code>https://</code>).</li>
+<li><strong>Target URL</strong>: the destination web service, including the protocol (<code>http://</code> or <code>https://</code>). If the URL has a path, opening the target from the homepage starts there (v0.31+).</li>
 <li><strong>TLS mode</strong>: whether to ignore, prefer or require TLS (overrides the URL's protocol).</li>
 <li><strong>Verify certificate</strong>: whether to reject untrusted certificates.</li>
 <li><strong>Bind to a domain</strong>: link this target to a specific sub-domain of the domain Warpgate is on - see <a href="../../http-domain-binding/">HTTP domain binding</a></li>
@@ -343,7 +343,7 @@
 <p>Users can either access the target by selecting it on Warpgate's homepage, with a direct URL:</p>
 <div class="language-text highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>https://&lt;warpgate host&gt;:&lt;port&gt;/?warpgate-target=&lt;name&gt;
 </code></pre></div>
-<p>You can also find a copyable URL in the <em>Targets</em> section of the admin UI:</p>
+<p>You can also find a copyable URL in <code>Manage</code> &gt; <code>Targets</code> in the admin UI:</p>
 <figure>
 <p><img alt="" src="../../images/http-instructions.png" /></p>
 <figcaption>
@@ -357,6 +357,14 @@
 <p>Accessing an HTTP target</p>
 </figcaption>
 </figure>
+<h1 id="using-tickets">Using tickets<a class="headerlink" href="#using-tickets" title="Permanent link">§</a></h1>
+<p>A <a href="../../tickets/">ticket</a> for an HTTP target can be sent in three ways:</p>
+<ul>
+<li><code>?warpgate-ticket=&lt;secret&gt;</code> in the URL - starts a cookie session and counts as one use.</li>
+<li>An <code>Authorization: Warpgate &lt;secret&gt;</code> header.</li>
+<li>An <code>X-Warpgate-Ticket: &lt;secret&gt;</code> header (v0.31+) - for clients that already send their own <code>Authorization</code> header to the target.</li>
+</ul>
+<p>With a header, every request is authenticated on its own and counts as one ticket use. Neither header is passed on to the target.</p>
 <h1 id="a-note-on-security">A note on security<a class="headerlink" href="#a-note-on-security" title="Permanent link">§</a></h1>
 <p>Since the browser is sending target requests to the same domain that the <code>/@warpgate</code> URLs are served from, the target's pages can potentially access Warpgate's API on behalf of the user by making <code>fetch</code> requests. If the logged-in user is an admin, that means access to the admin API as well.</p>
 <p>If the target's pages' HTML content is untrusted and/or user-controlled (example: an internal wiki where users can edit and share raw HTML pages), you should use <a href="../../http-domain-binding/">HTTP domain binding</a>, which blocks access to the Warpgate API on non-primary domains.</p>

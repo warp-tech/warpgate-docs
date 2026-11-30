@@ -43,8 +43,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-DXxmH9tT.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-CC1J8EMQ.css">
+  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
 </head>
 
 <body>
@@ -310,10 +310,10 @@
     <main class="page-content">
       <article>
         <h1 id="warpgate-vs-strongdm">Warpgate vs. StrongDM<a class="headerlink" href="#warpgate-vs-strongdm" title="Permanent link">§</a></h1>
-<p>Warpgate is a <strong>self-hosted, open-source StrongDM alternative</strong>. Both <a href="https://www.strongdm.com/">StrongDM</a> and Warpgate give you audited, authenticated access to internal infrastructure — but one you run yourself and one you rent. StrongDM is a polished <strong>commercial platform</strong> delivered as a SaaS control plane, with gateways you run and a <strong>client on every user's machine</strong>. Warpgate is a <strong>self-hosted, open-source bastion</strong> that runs entirely in your own infrastructure, with no client and no dependency on anyone else's cloud. If keeping the control plane in your own hands — and your costs flat — matters, that's the heart of the difference.</p>
+<p>Warpgate is a <strong>self-hosted, open-source StrongDM alternative</strong>. Both <a href="https://www.strongdm.com/">StrongDM</a> (now part of Delinea) and Warpgate give you audited, authenticated access to internal infrastructure — but one you run yourself and one you rent. StrongDM is a polished <strong>commercial platform</strong> delivered as a SaaS control plane, with gateways you run and a <strong>client on every user's machine</strong>. Warpgate is a <strong>self-hosted, open-source bastion</strong> that runs entirely in your own infrastructure, with no client and no dependency on anyone else's cloud. If keeping the control plane in your own hands — and your costs flat — matters, that's the heart of the difference.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>StrongDM is a commercial product that evolves quickly; specific features, protocol coverage and pricing change over time. Treat the details below as a good-faith orientation, <strong>last verified July 2026</strong>, and check the <a href="https://docs.strongdm.com/">StrongDM documentation</a> for its current offering.</p>
+<p>StrongDM is a commercial product that evolves quickly; specific features, protocol coverage and pricing change over time. Treat the details below as a good-faith orientation, <strong>last verified November 2026</strong>, and check the <a href="https://docs.strongdm.com/">StrongDM documentation</a> for its current offering.</p>
 </div>
 <h2 id="at-a-glance">At a glance<a class="headerlink" href="#at-a-glance" title="Permanent link">§</a></h2>
 <table>
@@ -328,12 +328,12 @@
 <tr>
 <td><strong>Deployment</strong></td>
 <td>Self-hosted: a single Rust binary plus SQLite, MySQL or PostgreSQL; multiple nodes can share a database for clustering</td>
-<td>SaaS control plane (StrongDM-hosted) + self-run gateways/relays</td>
+<td>SaaS control plane by default (self-managed on AWS/GCP Kubernetes by arrangement) + self-run gateways/relays</td>
 </tr>
 <tr>
 <td><strong>Where the control plane runs</strong></td>
 <td><strong>Your infrastructure</strong></td>
-<td><strong>StrongDM's cloud</strong> — the control plane is not self-hostable</td>
+<td><strong>StrongDM's cloud</strong> by default; a self-managed control plane (Helm on AWS/GCP Kubernetes) is available by arrangement</td>
 </tr>
 <tr>
 <td><strong>Agents on targets</strong></td>
@@ -352,13 +352,13 @@
 </tr>
 <tr>
 <td><strong>Authentication</strong></td>
-<td>Password, SSH public key, OTP (TOTP, with optional enforced enrollment), SSO via OIDC, client certificates, in-browser approval, LDAP key sync</td>
-<td>SSO via your IdP (SAML/OIDC), with MFA delegated to the IdP</td>
+<td>Password, SSH public key, OTP (TOTP, with optional enforced enrollment), SSO via OIDC, client certificates (Kubernetes), API tokens, in-browser approval, LDAP user import + SSH key sync</td>
+<td>SSO via your IdP (SAML/OIDC); native MFA (TOTP, Duo, Okta Verify), with login MFA coming from the IdP when SSO is used</td>
 </tr>
 <tr>
 <td><strong>Session recording &amp; audit</strong></td>
 <td>Replay for SSH, Kubernetes, RDP and VNC; query/activity logs for databases and HTTP</td>
-<td>Broad and a core strength: SSH, RDP, Kubernetes and database sessions</td>
+<td>Broad and a core strength: SSH, RDP and Kubernetes replay; database query logs</td>
 </tr>
 <tr>
 <td><strong>In-browser access</strong></td>
@@ -368,7 +368,12 @@
 <tr>
 <td><strong>Self-service / JIT access</strong></td>
 <td>Tickets, self-service <strong>ticket requests</strong> and per-connection <strong>administrator approval</strong></td>
-<td>Access workflows (just-in-time requests with approval)</td>
+<td>Access workflows (just-in-time requests with approval) — Enterprise plan</td>
+</tr>
+<tr>
+<td><strong>GitOps / config as code</strong></td>
+<td>Built-in <a href="../gitops/">GitOps</a>: targets, target groups, roles and SSH client keys as YAML, synced from a git repository or a local directory, or submitted by a CI pipeline; also a Terraform provider</td>
+<td>Terraform provider, CLI and SDKs; no built-in git sync</td>
 </tr>
 <tr>
 <td><strong>Language</strong></td>
@@ -378,15 +383,15 @@
 <tr>
 <td><strong>Licensing &amp; cost</strong></td>
 <td><strong>Apache-2.0, free, fully self-hosted</strong></td>
-<td>Proprietary, commercial — per-user subscription, no free or open-source tier</td>
+<td>Proprietary, commercial (Delinea) — quote-based per-seat subscription (users + service accounts); trial only, no free or open-source tier</td>
 </tr>
 </tbody>
 </table>
 <h2 id="philosophy">Philosophy<a class="headerlink" href="#philosophy" title="Permanent link">§</a></h2>
 <p><strong>Warpgate is a self-hosted, transparent proxy.</strong> Everything — the control plane, the data plane, your access logs and recordings — lives in your infrastructure. Users connect with the tools they already have, and every capability is in the open-source build. There is no third party in the path and no per-seat bill.</p>
-<p><strong>StrongDM is a managed access platform.</strong> It is genuinely polished and broad: a large catalogue of databases and cloud resources, strong audit and compliance tooling, and a smooth admin experience. The trade-offs are that the control plane runs in StrongDM's cloud (you can't host it yourself), every user needs the StrongDM client installed, and it's a proprietary, per-user subscription rather than something you own.</p>
+<p><strong>StrongDM is a managed access platform.</strong> It is genuinely polished and broad: a large catalogue of databases and cloud resources, strong audit and compliance tooling, and a smooth admin experience. The trade-offs are that the control plane normally runs in StrongDM's cloud (self-managing it is a by-arrangement option limited to AWS/GCP Kubernetes), every user needs the StrongDM client installed, and it's a proprietary, per-user subscription rather than something you own.</p>
 <h2 id="where-your-control-plane-and-data-live">Where your control plane and data live<a class="headerlink" href="#where-your-control-plane-and-data-live" title="Permanent link">§</a></h2>
-<p>This is the defining difference. With StrongDM, configuration and the coordination layer are hosted in <strong>StrongDM's SaaS</strong>; you run gateways in your network, and can optionally keep target credentials in your own secret store, but the control plane itself is not something you operate. With Warpgate, <strong>all of it is yours</strong> — one binary and a database inside your own perimeter — which is often the deciding factor for air-gapped, sovereignty-sensitive, or simply SaaS-averse environments. Target credentials live in that database, and can be <a href="../encryption/">encrypted at rest</a> under a master key you hold, so the credentials stay unreadable in backups, replicas and dumps. They can also stay in your own Vault or OpenBao, which Warpgate <a href="../secret-backends/">reads at connection time</a>.</p>
+<p>This is the defining difference. With StrongDM, configuration and the coordination layer are hosted in <strong>StrongDM's SaaS</strong>; you run gateways in your network, and can optionally keep target credentials in your own secret store, but the control plane itself is normally not something you operate — the self-managed option runs it on your own AWS or GCP Kubernetes, by arrangement with the vendor. With Warpgate, <strong>all of it is yours</strong> — one binary and a database inside your own perimeter — which is often the deciding factor for air-gapped, sovereignty-sensitive, or simply SaaS-averse environments. Target credentials live in that database, and can be <a href="../encryption/">encrypted at rest</a> under a master key you hold, so the credentials stay unreadable in backups, replicas and dumps. They can also stay in your own Vault or OpenBao, which Warpgate <a href="../secret-backends/">reads at connection time</a>.</p>
 <h2 id="session-recording">Session recording<a class="headerlink" href="#session-recording" title="Permanent link">§</a></h2>
 <p>Both audit broadly — this is an area where StrongDM is strong, and Warpgate provides replayable recordings for interactive sessions plus query/activity logs for databases and HTTP while keeping it all in the free, self-hosted build.</p>
 <table>
@@ -400,7 +405,7 @@
 <tbody>
 <tr>
 <td>SSH</td>
-<td>✅ terminal replay (+ per-command audit log)</td>
+<td>✅ terminal replay (+ per-command audit log; port-forward traffic as PCAP)</td>
 <td>✅ terminal replay (+ per-command logs)</td>
 </tr>
 <tr>
@@ -430,7 +435,7 @@
 </tr>
 </tbody>
 </table>
-<p>Both can also ship recordings/audit to external object storage (Warpgate to S3; StrongDM via its log stream to S3/GCS/Azure).</p>
+<p>Both can also ship recordings/audit to external object storage (Warpgate to S3 or Azure Blob Storage; StrongDM via its Enterprise-plan log stream to S3/GCS/Azure).</p>
 <h2 id="in-browser-access">In-browser access<a class="headerlink" href="#in-browser-access" title="Permanent link">§</a></h2>
 <p>Warpgate includes browser-based clients for SSH, RDP, VNC and HTTP, so a user can reach a target from a laptop with nothing installed. StrongDM does not offer clientless browser access — its desktop client must be installed on each machine, and connections are then made with native tools through the client's local tunnel.</p>
 <h2 id="when-warpgate-is-the-better-choice">When Warpgate is the better choice<a class="headerlink" href="#when-warpgate-is-the-better-choice" title="Permanent link">§</a></h2>
@@ -453,12 +458,12 @@
 
 <h2 id="when-to-reach-for-strongdm">When to reach for StrongDM<a class="headerlink" href="#when-to-reach-for-strongdm" title="Permanent link">§</a></h2>
 <ul>
-<li>You want a <strong>fully managed</strong> experience and are happy for the control plane to live in a vendor's cloud.</li>
+<li>You want a <strong>fully managed</strong> experience and are happy for the control plane to live in a vendor's cloud (or to run StrongDM's self-managed edition on AWS/GCP).</li>
 <li>You need its <strong>very broad catalogue</strong> (many database engines, cloud APIs) and turnkey compliance reporting out of the box.</li>
 <li>You have budget for <strong>per-user pricing</strong> and prefer a commercial product with vendor support.</li>
 </ul>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">§</a></h2>
-<p>StrongDM is a capable, broad, well-supported commercial platform — if you're comfortable with a SaaS control plane, a client on every machine, and per-seat pricing. Warpgate gives you a self-hosted, open-source, transparent gateway that keeps every part of the system — and every byte of audit data — inside your own infrastructure.</p>
+<p>StrongDM is a capable, broad, well-supported commercial platform — if you're comfortable with a vendor-run (or vendor-licensed self-managed) control plane, a client on every machine, and per-seat pricing. Warpgate gives you a self-hosted, open-source, transparent gateway that keeps every part of the system — and every byte of audit data — inside your own infrastructure.</p>
 <p>Also compare Warpgate with <a href="../warpgate-vs-teleport/">Teleport</a>, <a href="../warpgate-vs-boundary/">HashiCorp Boundary</a> and <a href="../warpgate-vs-wallix/">WALLIX</a>.</p>
 <p>Ready to try it?</p>
 <p><a class="btn btn-success" href="/getting-started-on-docker">Get started with Docker &rarr;</a></p>

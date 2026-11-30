@@ -43,8 +43,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-DXxmH9tT.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-CC1J8EMQ.css">
+  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
 </head>
 
 <body>
@@ -329,7 +329,7 @@
 <p><code>enable_ard_auth: true</code> additionally enables Apple-DH (ARD) authentication, which is <strong>not</strong> protected by TLS. Leave it off unless you specifically need ARD clients.</p>
 </div>
 <h2 id="connection-setup">Connection setup<a class="headerlink" href="#connection-setup" title="Permanent link">§</a></h2>
-<p>Log into the Warpgate admin UI, navigate to <code>Config</code> &gt; <code>Targets</code> &gt; <code>Add target</code>, select <strong>VNC</strong> and give the new target a name. Fill out the configuration:</p>
+<p>Log into the Warpgate admin UI, navigate to <code>Manage</code> &gt; <code>Targets</code> &gt; <code>Add a target</code>, select <strong>VNC</strong> and give the new target a name. Fill out the configuration:</p>
 <figure>
 <p><img alt="Screenshot: VNC target configuration" src="../../images/vnc-config.png" /></p>
 <figcaption>
@@ -347,7 +347,7 @@
 <p>In-browser VNC desktop</p>
 </figcaption>
 </figure>
-<p>The in-browser desktop can be turned off globally under <code>Config</code> &gt; <code>Global parameters</code>, leaving users with connection instructions only.</p>
+<p>The in-browser desktop can be turned off globally under <code>Config</code> &gt; <code>UI</code> &gt; <code>Web clients</code>, leaving users with connection instructions only.</p>
 <h3 id="with-a-native-vnc-viewer">With a native VNC viewer<a class="headerlink" href="#with-a-native-vnc-viewer" title="Permanent link">§</a></h3>
 <p>Your viewer must support <strong>VeNCrypt (X509Plain)</strong>. Connect to:</p>
 <ul>
@@ -358,7 +358,7 @@
 </ul>
 <p>A second factor (one-time password or in-browser approval) is collected on a holding screen inside the VNC session.</p>
 <h2 id="session-recording">Session recording<a class="headerlink" href="#session-recording" title="Permanent link">§</a></h2>
-<p>When session recording is enabled, VNC sessions are recorded and can be replayed from the Admin UI. Keyboard input recording can be disabled under <code>Config</code> &gt; <code>Global parameters</code> &gt; <code>Session recordings</code> (v0.29+) if capturing passwords is a concern.</p>
+<p>When session recording is enabled, VNC sessions are recorded and can be replayed from the Admin UI. Keyboard input recording can be disabled under <code>Config</code> &gt; <code>Recordings</code> (v0.29+) if capturing passwords is a concern.</p>
 <h3 id="up-next">Up next<a class="headerlink" href="#up-next" title="Permanent link">§</a></h3>
 <ul>
 <li><a href="../../auth/">User authentication</a></li>

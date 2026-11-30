@@ -43,8 +43,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-DXxmH9tT.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-CC1J8EMQ.css">
+  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
 </head>
 
 <body>
@@ -316,17 +316,21 @@
 <li>Video and input replay for RDP and VNC</li>
 <li>Request and query logs for the HTTP, Kubernetes API, PostgreSQL and MySQL.</li>
 </ul>
-<p>Recording is enabled during setup or under <code>Config</code> &gt; <code>Global parameters</code> &gt; <code>Session recordings</code> &gt; <code>Record sessions</code>.</p>
+<p>Recording is enabled during setup or under <code>Config</code> &gt; <code>Recordings</code> &gt; <code>Record sessions</code>.</p>
 <h2 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">§</a></h2>
 <p>Recordings are written to the selected <code>Storage backend</code>:</p>
 <ul>
 <li><strong>Local disk</strong> - for a single node or a cluster with a shared filesystem.</li>
-<li><strong>S3</strong> (v0.27+) - both AWS and compatible providers. On EC2/EKS, Warpgate can authenticate with its IAM role. </li>
+<li><strong>S3</strong> (v0.27+) - both AWS and compatible providers. On EC2/EKS, Warpgate can authenticate with its IAM role.</li>
+<li><strong>Azure Blob Storage</strong> (v0.31+) - authenticates through Entra ID with a managed identity, AKS workload identity or a service principal. Storage account keys are not supported. The identity needs the <code>Storage Blob Data Contributor</code> role on the storage account or container.</li>
 </ul>
 <p>Changing the storage location only affects new recordings and existing files must be copied manually.</p>
-<p>With S3, a recording is written to a local scratch file while the session runs and uploaded when it ends. The scratch location defaults to <code>data/recordings-scratch</code> next to the config file. If that isn't writable - the config in <code>/etc</code>, Warpgate running as an unprivileged user - set <code>Local scratch directory</code> in the S3 settings (v0.30+). A relative path is resolved against the config file's directory.</p>
+<p>With S3 and Azure, a recording is written to a local scratch file while the session runs and uploaded when it ends. The scratch location defaults to <code>data/recordings-scratch</code> next to the config file. If that isn't writable - the config in <code>/etc</code>, Warpgate running as an unprivileged user - set <code>Local scratch directory</code> in the storage settings (S3: v0.30+, Azure: v0.31+). A relative path is resolved against the config file's directory.</p>
+<h3 id="playback-from-object-storage">Playback from object storage<a class="headerlink" href="#playback-from-object-storage" title="Permanent link">§</a></h3>
+<p>By default, the admin UI loads recordings straight from the bucket or container through a short-lived signed URL. This requires the browser to be able to reach the bucket directly and the bucket to carry a CORS rule (see below).</p>
+<p>Enable <code>Serve recordings through Warpgate</code> (v0.31+) to stream playback through Warpgate instead. This removes the requirement for a CORS rule, and works when the storage is only reachable from Warpgate, e.g. through a private endpoint.</p>
 <h3 id="s3-bucket-cors-policy">S3 bucket CORS policy<a class="headerlink" href="#s3-bucket-cors-policy" title="Permanent link">§</a></h3>
-<p>The admin UI loads recording files directly from the bucket using a presigned URL. For this to work correctly, the bucket needs a specific CORS policy:</p>
+<p>When playback isn't served through Warpgate, the bucket needs this CORS policy:</p>
 <div class="language-json highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #E6EDF3">[</span>
 <span style="color: #6E7681">  </span><span style="color: #E6EDF3">{</span>
 <span style="color: #6E7681">    </span><span style="color: #7EE787">&quot;AllowedOrigins&quot;</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #A5D6FF">&quot;https://warpgate.example.com&quot;</span><span style="color: #E6EDF3">],</span>
@@ -338,6 +342,8 @@
 </code></pre></div>
 <p>On AWS, you can set it up under <code>Permissions</code> &gt; <code>Cross-origin resource sharing</code>.</p>
 <p>MinIO allows every origin by default and doesn't need a policy.</p>
+<h3 id="azure-blob-cors-rule">Azure Blob CORS rule<a class="headerlink" href="#azure-blob-cors-rule" title="Permanent link">§</a></h3>
+<p>When playback isn't served through Warpgate, add a CORS rule for the Blob service under the storage account's <code>Settings</code> &gt; <code>Resource sharing (CORS)</code>: allowed origin <code>https://warpgate.example.com</code>, methods <code>GET</code> and <code>HEAD</code>, allowed headers <code>*</code>. CORS rules apply to the whole storage account, not a single container.</p>
       </article>
 
       
