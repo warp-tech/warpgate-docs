@@ -8,27 +8,27 @@ description: Looking for a WALLIX Bastion alternative? Warpgate is a self-hosted
 Warpgate is an **open-source, self-hosted alternative to WALLIX Bastion**. Of the commercial products Warpgate is usually compared with, [WALLIX](https://www.wallix.com/) is the closest in shape: it is genuinely **agentless**, it lets users connect with the clients they already have, and you can run the whole thing in your own infrastructure. The differences are not architectural religion — they are **scope, protocol coverage and price**. WALLIX is a full commercial PAM suite with a credential vault, endpoint privilege management and national security certifications; Warpgate is a compact, Apache-2.0 access gateway that does the proxying part and gives it away.
 
 !!! note
-    WALLIX is an actively developed commercial product and its capabilities change over time. The details below were **verified in August 2026** against the [WALLIX Bastion 12.3.2 Administration Guide](https://pam.wallix.one/documentation/admin-doc/bastion_en_administration_guide.pdf), the [WALLIX PAM datasheet](https://www.wallix.com/wp-content/uploads/2024/09/DATASHEET_2025_WALLIX_PAM_EN.pdf) and the [WALLIX One PAM architecture documentation](https://pam.wallix.one/documentation/deployment/getting-started/architecture.html). Check the [WALLIX documentation](https://pam.wallix.one/documentation/) for its current feature set.
+    WALLIX is an actively developed commercial product and its capabilities change over time. The details below were **verified in November 2026** against the [WALLIX Bastion 12.5.0 Administration Guide](https://pam.wallix.one/documentation/admin-doc/bastion_en_administration_guide.pdf), the [WALLIX PAM datasheet](https://www.wallix.com/wp-content/uploads/2024/09/DATASHEET_2025_WALLIX_PAM_EN.pdf) and the [WALLIX One PAM architecture documentation](https://pam.wallix.one/documentation/deployment/getting-started/architecture.html). Check the [WALLIX documentation](https://pam.wallix.one/documentation/) for its current feature set.
 
 ## At a glance
 
 | | Warpgate | WALLIX Bastion |
 |---|---|---|
-| **Footprint** | A Rust binary plus SQLite, MySQL or PostgreSQL; multiple nodes can share a database for clustering | A Linux appliance (virtual or hardware), cloud image or SaaS; add **Access Manager** for remote/browser access and a Windows **RDS farm** to publish web applications |
+| **Footprint** | A Rust binary plus SQLite, MySQL or PostgreSQL; multiple nodes can share a database for clustering | A Linux appliance (virtual or hardware), cloud image or SaaS; add **Access Manager** for remote/browser access and a **Web Session Manager** server (or a Windows RDS host) to publish web applications |
 | **Agents on targets** | **None** — nothing is installed on your servers | **None** — WALLIX is agentless too |
-| **Client software** | **None** — users keep their normal `ssh`, `mysql`, `psql`, `kubectl`, browser or RDP/VNC client | **None** for SSH, RDP, VNC and telnet; the **WAMUT tunnelling client** is required for databases, fat clients and other raw-TCP targets |
-| **Selecting a target** | A special username (`user:target`) / the web UI | A special username (`Machine:Service:Username@Bastion`) / the web portal |
-| **Protocols** | SSH, HTTP(S), MySQL, PostgreSQL, Kubernetes, RDP, VNC | SSH (incl. SCP/SFTP/X11), RDP, VNC, telnet, RLOGIN, plus **raw TCP** (`RAWTCPIP`) for anything else, including OT/industrial protocols |
-| **Kubernetes** | ✅ protocol-aware: RBAC on the API, `exec`/`attach` replay | ❌ not a supported target type |
+| **Client software** | **None** — users keep their normal `ssh`, `mysql`, `psql`, `kubectl`, browser or RDP/VNC client | **None** for SSH, RDP, VNC and telnet; a **tunnelling client** (WAMUT, WALLIX-PuTTY or OpenSSH port forwarding) is needed for databases, fat clients and other raw-TCP targets |
+| **Selecting a target** | A special username (`user:target`) / the web UI | A special username (`account@domain@device+service+user@bastion`) / the web portal |
+| **Protocols** | SSH, HTTP(S), MySQL, PostgreSQL, Kubernetes, RDP, VNC | SSH (incl. SCP/SFTP/X11), RDP (incl. RemoteApp), VNC, telnet, RLOGIN, web apps via Web Session Manager, plus **raw TCP** (`RAWTCPIP`) for anything else, including OT/industrial protocols |
+| **Kubernetes** | ✅ protocol-aware: API call log, `exec`/`attach` replay; optional impersonation so cluster RBAC applies per Warpgate user | No native support; only as a raw TCP tunnel (Universal Tunneling, PCAP) |
 | **Databases** | ✅ protocol-aware MySQL and PostgreSQL proxy with **query logs** | Reached as a **raw TCP tunnel** via Universal Tunneling; captured as a PCAP file |
-| **Web / HTTP targets** | ✅ native — Warpgate *is* an HTTP reverse proxy | **Web Session Manager** drives a real browser (an embedded Chrome engine) on the gateway side |
-| **Authentication** | Password, SSH public key, OTP (TOTP, with optional enforced enrollment), **SSO via OIDC**, client certificates, in-browser approval, LDAP key sync | Password, SSH keys, Kerberos, LDAP/AD, NLA, RADIUS, PKI (X.509), **SAML 2.0 and OIDC** |
+| **Web / HTTP targets** | ✅ native — Warpgate *is* an HTTP reverse proxy | **Web Session Manager** drives a real browser (embedded Chrome) on a separate isolation server and injects credentials |
+| **Authentication** | Password, SSH public key, OTP (TOTP, with optional enforced enrollment), **SSO via OIDC**, client certificates (Kubernetes), API tokens, in-browser approval, LDAP user import + SSH key sync | Password, SSH keys/CA, FIDO2 keys, Kerberos, LDAP/AD, RADIUS, TACACS+, PKI (X.509), **SAML 2.0 and OIDC** |
 | **Self-service / JIT access** | Tickets, self-service **ticket requests** and per-connection **administrator approval** (a dedicated admin permission, no e-mail notification) — included | **Approval workflow** with a dedicated approver role and e-mail notification; integrates with ITSM ticketing |
-| **GitOps / config as code** | Built-in [GitOps](gitops.md): targets, target groups, roles and SSH client keys as YAML, synced from a git repository or a local directory, or submitted by a CI pipeline; also a Terraform provider | REST API and a Terraform provider; no built-in git sync |
+| **GitOps / config as code** | Built-in [GitOps](gitops.md): targets, target groups, roles and SSH client keys as YAML, synced from a git repository or a local directory, or submitted by a CI pipeline; also a Terraform provider | REST API, official Terraform provider and Ansible collection; no built-in git sync |
 | **Secrets management** | Per-target credentials, optionally **encrypted at rest** under a master key or kept in **Vault / OpenBao**, but no rotation | Full **vault** with automated password and SSH-key rotation, plus application-to-application password management |
 | **Beyond the gateway** | Gateway only | A **suite**: PEDM endpoint privilege management, IDaaS, identity governance |
-| **Security certification** | None | **ANSSI CSPN** and **BSI BSZ** (see [below](#certification-and-compliance)) |
-| **Licensing** | **Apache-2.0, fully self-hosted, no paid tier** | Proprietary and commercial — subscription **per asset or per user**; free trial available |
+| **Security certification** | None | **BSI BSZ** for Bastion 12, recognised by ANSSI as CSPN-equivalent (see [below](#certification-and-compliance)) |
+| **Licensing** | **Apache-2.0, fully self-hosted, no paid tier** | Proprietary and commercial — quote-based, licensed **per asset or per user**; free trial available |
 
 ## Philosophy
 
@@ -43,24 +43,24 @@ Notably, WALLIX does **not** ask you to install an agent on your servers or a cl
 The two products feel remarkably similar day to day:
 
 * **Warpgate** — point `ssh`, `psql`, `kubectl`, a browser or an RDP/VNC client at Warpgate using `user:target`, or use the web portal.
-* **WALLIX** — point your SSH or RDP client at the Bastion using `Machine:Service:Username@Bastion`, or use the web portal. WALLIX Access Manager additionally brokers browser-based sessions for remote users.
+* **WALLIX** — point your SSH or RDP client at the Bastion using `account@domain@device+service+user@bastion`, or use the web portal. WALLIX Access Manager additionally brokers browser-based sessions for remote users.
 
-The exception is anything that isn't SSH, RDP, VNC or telnet. WALLIX carries those over **Universal Tunneling**: raw TCP inside an SSH tunnel, driven by the WAMUT client on the user's workstation. Depending on the mode, the user's application must either be reconfigured to talk to `127.0.0.1`, or a temporary network interface is created on the workstation (which needs local privileges). That is the path a MySQL or PostgreSQL client takes. Warpgate speaks those protocols directly, so the client connects to Warpgate the same way it connects to anything else.
+The exception is anything that isn't SSH, RDP, VNC or telnet. WALLIX carries those over **Universal Tunneling**: raw TCP inside an SSH tunnel, driven by a tunnelling client (WAMUT, WALLIX-PuTTY or OpenSSH) on the user's workstation. Depending on the mode, the application is reconfigured to talk to `127.0.0.1`, a temporary network interface is created (local privileges required), or — with WAMUT on Windows — traffic is redirected transparently by a user-space agent. That is the path a MySQL or PostgreSQL client takes. Warpgate speaks those protocols directly, so the client connects to Warpgate the same way it connects to anything else.
 
 ## Session recording
 
-Both products record. The difference is how much of the session each one *understands* — WALLIX interprets its four interactive protocols and captures the rest as packets, while Warpgate additionally interprets the database, Kubernetes and HTTP traffic it proxies.
+Both products record. The difference is how much of the session each one *understands* — WALLIX interprets its interactive and web sessions and captures raw TCP as packets, while Warpgate additionally interprets the database, Kubernetes and HTTP traffic it proxies.
 
 | Protocol | Warpgate | WALLIX Bastion |
 |---|---|---|
-| SSH / telnet | ✅ terminal replay (+ per-command audit log, v0.27) | ✅ terminal replay with searchable metadata |
+| SSH / telnet | ✅ terminal replay (+ per-command audit log, v0.27; port-forward traffic as PCAP) | ✅ terminal replay with searchable metadata |
 | RDP | ✅ video | ✅ video |
 | VNC | ✅ video | ✅ video |
-| Kubernetes | ✅ API calls + `exec`/`attach` replay | ❌ not a supported target type |
+| Kubernetes | ✅ API calls + `exec`/`attach` replay | PCAP capture of a raw TCP tunnel only |
 | MySQL / PostgreSQL | ✅ query log | PCAP capture of the tunnel |
 | HTTP / web apps | ✅ session log | ✅ video of the browser session |
 
-WALLIX also offers real-time session monitoring, live session sharing with an invited guest (view-only or shared control), and the ability to terminate a session in progress.
+WALLIX also offers real-time session monitoring, live session sharing with an invited guest (view-only or shared control; via Access Manager, RDP/VNC only), and the ability to terminate a session in progress.
 
 On the desktop protocols themselves, Warpgate carries the **text clipboard** in both directions for RDP and VNC, and both native RDP clients and the web desktop can resize the session live. Clipboard file transfer is not implemented, and Warpgate has no gateway-enforced clipboard policy at all — if your rules require the gateway to restrict clipboard use per direction, that counts against Warpgate here; check the current WALLIX session-policy options for its side.
 
@@ -72,7 +72,7 @@ If your requirement is written as "audited, access-controlled connections to our
 
 ## Certification and compliance
 
-WALLIX Bastion holds ANSSI's **CSPN** certification (awarded to Bastion 6.0.102) and, in October 2025, WALLIX PAM obtained the German BSI's **BSZ** certification — recognised by ANSSI under the Franco-German mutual-recognition agreement in place since March 2022.
+WALLIX Bastion 12.0.14 holds the German BSI's **BSZ** certification (BSI-DSZ-BSZ-0020-2025, September 2025), which ANSSI recognises as equivalent to its **CSPN** under the Franco-German mutual-recognition agreement in place since 2022. An earlier CSPN covered Bastion 6.0.102 (2019).
 
 Warpgate has no such certification, and this page will not pretend otherwise. If your procurement requires a nationally certified product — common in French and German public sector, defence, energy and finance — that requirement is not something an Apache-2.0 project can satisfy, and WALLIX is a well-founded answer. What Warpgate offers instead is a small, auditable codebase you can read, build and verify yourself, and deployment entirely inside your own perimeter.
 

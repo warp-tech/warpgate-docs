@@ -5,10 +5,10 @@ description: Looking for a HashiCorp Boundary alternative? Warpgate is a self-ho
 
 # Warpgate vs. Boundary
 
-Warpgate is an **open-source, self-hosted alternative to HashiCorp Boundary**. Both [Boundary](https://www.boundaryproject.io/) and Warpgate broker audited access to internal infrastructure, but they take very different shapes. Boundary is an identity-based access system built around a controller/worker cluster and a **required client** that tunnels TCP to your targets; Warpgate is a **transparent, protocol-aware bastion** that needs no client and understands each protocol it proxies. If you want audited access to SSH, databases, Kubernetes, web and desktops without standing up a cluster, rolling out a client, and (often) running Vault alongside it, Warpgate is a much lighter path — and it's Apache-2.0, not Business Source Licensed.
+Warpgate is an **open-source, self-hosted alternative to HashiCorp Boundary**. Both [Boundary](https://www.boundaryproject.io/) and Warpgate broker audited access to internal infrastructure, but they take very different shapes. Boundary is an identity-based access system built around a controller/worker cluster and a **required client** that tunnels TCP to your targets; Warpgate is a **transparent, protocol-aware bastion** that needs no client and understands each protocol it proxies. If you want audited access to SSH, databases, Kubernetes, web and desktops without standing up a cluster, rolling out a client, and (often) running Vault alongside it, Warpgate is a much lighter path — and it's Apache-2.0 and actively maintained, whereas Boundary's source-available Community Edition is now archived.
 
 !!! note
-    Boundary is actively developed and its capabilities and edition boundaries change over time. Treat the details below as a good-faith orientation, **last verified July 2026**, and check the [Boundary documentation](https://developer.hashicorp.com/boundary) for its current feature set.
+    Boundary Enterprise and HCP Boundary are actively developed (the Community Edition was archived in October 2026), and edition boundaries change over time. Treat the details below as a good-faith orientation, **last verified November 2026**, and check the [Boundary documentation](https://developer.hashicorp.com/boundary) for its current feature set.
 
 ## At a glance
 
@@ -20,13 +20,13 @@ Warpgate is an **open-source, self-hosted alternative to HashiCorp Boundary**. B
 | **How you reach a target** | Connect your client straight to Warpgate with a `user:target` selector | The `boundary` client authorises a session and opens a **local proxy port**; you then point your tool at `localhost` |
 | **Protocol awareness** | Protocol-aware for SSH, HTTP, MySQL, PostgreSQL, Kubernetes, RDP, VNC | Primarily **TCP tunnelling**; SSH and RDP have deeper, protocol-aware features (e.g. session recording) |
 | **Credentials to targets** | Stored per target and optionally **encrypted at rest**, or read from **Vault / OpenBao** at connection time, which can also sign short-lived SSH certificates; no rotation engine | Static, or brokered/injected via **Vault** |
-| **Authentication** | Password, SSH public key, OTP (TOTP, with optional enforced enrollment), SSO via OIDC, client certificates, in-browser approval, LDAP key sync | Password, OIDC, LDAP (MFA delegated to your OIDC provider) |
+| **Authentication** | Password, SSH public key, OTP (TOTP, with optional enforced enrollment), SSO via OIDC, client certificates (Kubernetes), API tokens, in-browser approval, LDAP user import + SSH key sync | Password, OIDC, LDAP, JWT (preview); MFA delegated to your OIDC provider |
 | **Session recording** | Replay for SSH, Kubernetes, RDP and VNC; query/activity logs for databases and HTTP | SSH and RDP (paid editions); other targets tunnelled at TCP |
 | **In-browser access** | SSH, RDP, VNC and HTTP | None — sessions run through the CLI / Desktop / Client-Agent |
-| **Self-service / JIT access** | Tickets, self-service **ticket requests** and per-connection **administrator approval** | Grant-based; no built-in self-service request/approval workflow |
+| **Self-service / JIT access** | Tickets, self-service **ticket requests** and per-connection **administrator approval** | Grant-based; no built-in request/approval workflow — approvals come from external tools (ServiceNow, Entra PIM, etc.) driving IdP groups |
 | **GitOps / config as code** | Built-in [GitOps](gitops.md): targets, target groups, roles and SSH client keys as YAML, synced from a git repository or a local directory, or submitted by a CI pipeline; also a Terraform provider | Official Terraform provider; no built-in git sync |
 | **Language** | Rust | Go |
-| **Licensing** | **Apache-2.0, fully self-hosted** | Business Source License (BSL, source-available); HCP Boundary is the managed option |
+| **Licensing** | **Apache-2.0, fully self-hosted** | Commercial (Enterprise self-managed or HCP Boundary); the BSL Community Edition was archived in October 2026 with no further releases or security patches |
 
 ## Philosophy
 
@@ -47,7 +47,7 @@ Warpgate records and replays interactive SSH, Kubernetes exec/attach, RDP and VN
 
 | Protocol | Warpgate | Boundary |
 |---|---|---|
-| SSH | ✅ terminal replay (+ per-command audit log) | ✅ session replay |
+| SSH | ✅ terminal replay (+ per-command audit log; port-forward traffic as PCAP) | ✅ session replay |
 | RDP | ✅ video | ✅ session replay (added in Boundary 1.0) |
 | Kubernetes | ✅ API calls + `exec`/`attach` replay | ❌ (TCP tunnel; on Boundary's roadmap) |
 | VNC | ✅ video | ❌ (TCP tunnel) |

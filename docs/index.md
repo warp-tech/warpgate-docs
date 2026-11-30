@@ -194,12 +194,12 @@ description: Self-hosted access to SSH, Kubernetes, databases, web apps and RDP/
                 </tr>
                 <tr>
                     <th class="comparison-feature" scope="row">Identity</th>
-                    <td class="is-warpgate is-positive"><strong>Built in</strong><span>OIDC SSO, TOTP with enforced enrollment, SSH keys and LDAP key sync.</span></td>
+                    <td class="is-warpgate is-positive"><strong>Built in</strong><span>OIDC SSO, TOTP with enforced enrollment, SSH keys, LDAP user import and SSH key sync.</span></td>
                     <td class="is-positive"><strong>Built-in MFA</strong><span>SSO availability depends on edition.</span></td>
                     <td><strong>Assembled from components</strong><span>Usually SSH keys or certificates, PAM and external identity integrations.</span></td>
                     <td><strong>Provider-dependent<sup class="comparison-ref"><a href="#comparison-note-vpn" aria-label="Clarification 2">[2]</a></sup></strong><span>Usually tied to the VPN appliance or IdP.</span></td>
                     <td class="is-positive"><strong>SSO + MFA<sup class="comparison-ref"><a href="#comparison-note-strongdm" aria-label="Clarification 5">[5]</a></sup></strong><span>Native MFA is available; SSO MFA can come from the IdP.</span></td>
-                    <td class="is-positive"><strong>Password, OIDC or LDAP<sup class="comparison-ref"><a href="#comparison-note-boundary" aria-label="Clarification 6">[6]</a></sup></strong><span>MFA comes from the OIDC provider; LDAP depends on edition.</span></td>
+                    <td class="is-positive"><strong>Password, OIDC or LDAP<sup class="comparison-ref"><a href="#comparison-note-boundary" aria-label="Clarification 6">[6]</a></sup></strong><span>MFA comes from the OIDC provider.</span></td>
                     <td class="is-positive"><strong>SSO + MFA</strong><span>SAML, OIDC, LDAP/AD, RADIUS, Kerberos and X.509.</span></td>
                 </tr>
                 <tr>
@@ -219,7 +219,7 @@ description: Self-hosted access to SSH, Kubernetes, databases, web apps and RDP/
                     <td><strong>Not built in</strong><span>Requires separate target-side tooling.</span></td>
                     <td><strong>Not application-aware</strong><span>A VPN does not record target sessions.</span></td>
                     <td class="is-positive"><strong>SSH, RDP + Kubernetes<sup class="comparison-ref"><a href="#comparison-note-strongdm" aria-label="Clarification 5">[5]</a></sup></strong><span>Replayable sessions; databases use query logs.</span></td>
-                    <td><strong>SSH and RDP<sup class="comparison-ref"><a href="#comparison-note-boundary" aria-label="Clarification 6">[6]</a></sup></strong><span>Enterprise and HCP Plus only.</span></td>
+                    <td><strong>SSH and RDP<sup class="comparison-ref"><a href="#comparison-note-boundary" aria-label="Clarification 6">[6]</a></sup></strong><span>Enterprise Plus and HCP Plus only.</span></td>
                     <td class="is-positive"><strong>SSH, RDP, VNC + web</strong><span>Video and terminal replay with real-time monitoring.</span></td>
                 </tr>
                 <tr>
@@ -239,7 +239,7 @@ description: Self-hosted access to SSH, Kubernetes, databases, web apps and RDP/
                     <td class="is-positive"><strong>Usually open source<sup class="comparison-ref"><a href="#comparison-note-jump-host" aria-label="Clarification 1">[1]</a></sup></strong><span>Built from standard SSH components.</span></td>
                     <td><strong>Varies<sup class="comparison-ref"><a href="#comparison-note-vpn" aria-label="Clarification 2">[2]</a></sup></strong><span>Open-source and commercial options.</span></td>
                     <td><strong>Commercial</strong><span>Subscription service.</span></td>
-                    <td><strong>BUSL Community + commercial<sup class="comparison-ref"><a href="#comparison-note-boundary" aria-label="Clarification 6">[6]</a></sup></strong><span>Self-hosted Enterprise and HCP are commercial.</span></td>
+                    <td><strong>Commercial<sup class="comparison-ref"><a href="#comparison-note-boundary" aria-label="Clarification 6">[6]</a></sup></strong><span>Enterprise or HCP; the BUSL Community Edition is archived.</span></td>
                     <td><strong>Commercial</strong><span>Proprietary; subscription per asset or per user.</span></td>
                 </tr>
             </tbody>
@@ -252,8 +252,8 @@ description: Self-hosted access to SSH, Kubernetes, databases, web apps and RDP/
         <li id="comparison-note-teleport-license"><strong>Teleport:</strong> Teleport’s official Community binaries use a commercial license. Free company use requires both fewer than 100 employees and less than US$10M in annual revenue. The source code remains AGPL-3.0. <a href="https://goteleport.com/docs/feature-matrix/">Teleport feature matrix</a>.</li>
         <li id="comparison-note-warpgate-audit"><strong>Warpgate:</strong> SSH command detection is a heuristic audit aid, not a security boundary. Replay is available for SSH, Kubernetes interactive streams, RDP and VNC; databases expose query logs, while HTTP sessions are not replayed. <a href="/targets/ssh/#shell-command-auditing">SSH auditing</a> and <a href="/protocol-support/">protocol support</a>.</li>
         <li id="comparison-note-strongdm"><strong>StrongDM:</strong> Access policies are an Enterprise feature. StrongDM documents session replay for SSH, RDP and Kubernetes; database activity is captured as query logs. <a href="https://docs.strongdm.com/admin/access/policies">Access policies</a> and <a href="https://docs.strongdm.com/admin/audit/logs/view-adminui">audit logs</a>.</li>
-        <li id="comparison-note-boundary"><strong>Boundary:</strong> LDAP and session recording are edition-dependent; recording is available for SSH and RDP in Enterprise and HCP Plus. Community is source-available under the Business Source License, while Enterprise and HCP are commercial. <a href="https://developer.hashicorp.com/boundary/docs/what-is-boundary">Feature matrix</a>, <a href="https://developer.hashicorp.com/boundary/docs/session-recording">session recording</a> and <a href="https://developer.hashicorp.com/boundary/docs/enterprise/licensing">licensing</a>.</li>
-        <li id="comparison-note-wallix"><strong>WALLIX:</strong> Bastion is agentless, and clientless for SSH, RDP, VNC and telnet. Databases and other raw-TCP targets use Universal Tunneling, which requires the WAMUT client on the workstation and is captured as a PCAP file rather than an interpreted session; Kubernetes is not a supported target type. Verified against the <a href="https://pam.wallix.one/documentation/admin-doc/bastion_en_administration_guide.pdf">Bastion 12.3.2 administration guide</a>.</li>
+        <li id="comparison-note-boundary"><strong>Boundary:</strong> Session recording is edition-dependent: SSH and RDP, in Enterprise Plus and HCP Plus. The source-available Community Edition (BUSL) was archived in October 2026 with no further releases; current Boundary is Enterprise or HCP only. <a href="https://developer.hashicorp.com/boundary/docs/what-is-boundary">Feature matrix</a>, <a href="https://developer.hashicorp.com/boundary/docs/session-recording">session recording</a> and <a href="https://developer.hashicorp.com/boundary/docs/enterprise/licensing">licensing</a>.</li>
+        <li id="comparison-note-wallix"><strong>WALLIX:</strong> Bastion is agentless, and clientless for SSH, RDP, VNC and telnet. Databases and other raw-TCP targets use Universal Tunneling, which requires a tunnelling client (WAMUT, WALLIX-PuTTY or OpenSSH) on the workstation and is captured as a PCAP file rather than an interpreted session; Kubernetes has no native support and can only be tunnelled as raw TCP. Verified against the <a href="https://pam.wallix.one/documentation/admin-doc/bastion_en_administration_guide.pdf">Bastion 12.5.0 administration guide</a>.</li>
     </ol>
 </section-->
 
