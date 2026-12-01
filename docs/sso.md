@@ -6,7 +6,7 @@ title: Single sign-on (SSO)
 
 ## Intro
 
-Warpgate can use arbitrary OpenID Connect (OIDC) providers to authenticate users based on their verified emails.
+Warpgate can use arbitrary OpenID Connect (OIDC) providers to authenticate users based on their verified emails or their [subject IDs](#matching-users-by-subject).
 
 OIDC providers include, but are not limited to:
 
@@ -226,7 +226,7 @@ Warpgate can automatically create users for new SSO logins. The username is take
 
 ### Requiring SSO for a user
 
-Users are linked to their SSO accounts based on their email. If the SSO provider advertises email verification status, Warpgate will require the email to be verified.
+Users are linked to their SSO accounts based on their email. If the SSO provider advertises email verification status, Warpgate will require the email to be verified. An SSO credential without a provider matches the email at any provider.
 
 To link a user to SSO, click `Add SSO` in the credentials section, and then (optionally) set SSO as the only accepted credential type for HTTP connections.
 
@@ -260,6 +260,25 @@ Login page with SSO buttons
 /// caption
 In-browser auth request
 ///
+
+### Matching users by subject
+
+<div class="badge font-xs text-bg-warning mb-3">v0.31.1+</div>
+
+Emails can change or be reassigned at the provider. Set `match_by: subject` to link users by the provider's `sub` claim instead, which the provider never changes:
+
+```diff
+  sso_providers:
+  - name: custom
+    label: ACME SSO
++   match_by: subject
+    provider:
+    ...
+```
+
+In this mode, the email is ignored entirely and doesn't need to be verified or even present. The SSO credential must explicitly indicate the specific SSO provider, since a `sub` is only unique per provider.
+
+The subject field is automatically populated once a user logs in, so once everybody has logged in at least once, you can switch over to `match_by: subject` globally. 
 
 ### Setting roles via SSO
 
