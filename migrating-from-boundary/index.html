@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Migrating from Boundary Community Edition to Warpgate</title>
+  <link rel="icon" type="image/svg" href="/assets/favicon-B-qGPERB.svg">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A step-by-step guide for moving a HashiCorp Boundary Community Edition deployment to Warpgate - concept mapping, what has no equivalent, inventory commands, identity, targets, credentials and cutover.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Migrating from Boundary Community Edition to Warpgate">
+  <meta property="og:description" content="A step-by-step guide for moving a HashiCorp Boundary Community Edition deployment to Warpgate - concept mapping, what has no equivalent, inventory commands, identity, targets, credentials and cutover.">
+  <meta property="og:url" content="https://warpgate.null.page/migrating-from-boundary/">
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:title" content="Migrating from Boundary Community Edition to Warpgate">
+  <meta name="twitter:description" content="A step-by-step guide for moving a HashiCorp Boundary Community Edition deployment to Warpgate - concept mapping, what has no equivalent, inventory commands, identity, targets, credentials and cutover.">
+  <link rel="canonical" href="https://warpgate.null.page/migrating-from-boundary/">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Warpgate",
+      "alternateName": "Warpgate",
+      "url": "https://warpgate.null.page/"
+    }
+  </script>
+
+  <script>
+    window.op=window.op||function(){var n=[];return new Proxy(function(){arguments.length&&n.push([].slice.call(arguments))},{get:function(t,r){return"q"===r?n:function(){n.push([r].concat([].slice.call(arguments)))}} ,has:function(t,r){return"q"===r}}) }();
+    window.op('init', {
+      clientId: '5737fa73-0d53-42d4-baca-e67d0e445340',
+      trackScreenViews: true,
+      trackOutgoingLinks: true,
+      trackAttributes: true,
+    });
+  </script>
+  <script src="https://openpanel.dev/op1.js" defer async></script>
+  <script type="module" crossorigin src="/assets/app-Dc9I6TeV.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-OJrZtC_O.css">
+</head>
+
+<body>
+  <header class="container text-nowrap">
+    <a href="/" class="me-auto" aria-label="Warpgate home">
+      <img class="logo" src="/assets/brand-dark-BgjQA_wK.svg" alt="Warpgate" />
+    </a>
+
+    
+      <form class="search-form d-none d-sm-inline-block">
+        <input class="form-control" id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Search docs..." />
+      </form>
+    
+
+    <a class="btn btn-link btn-sm ms-auto d-none d-md-inline-block" href="https://github.com/warp-tech/warpgate" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+    
+
+    <a class="btn btn-link btn-sm" href="/for-business">Warpgate for Business &rarr;</a>
+  </header>
+
+  <div id="mkdocs-search-results" class="container search-results"></div>
+
+  <div class="layout container">
+    
+    <div class="nav">
+      <h3 class="d-flex align-items-center">
+        <span class="nav-collapsible">Docs</span>
+        <!-- <button class="btn btn-link ms-auto nav-toggle">
+          <i class="fa-solid fa-list"></i>
+        </button> -->
+      </h3>
+      <ul class="nav-collapsible">
+        
+        
+        <li>
+          <a class="" href="../docs/">Home</a>
+        </li>
+        
+        
+        
+        <li>
+          <a class="" href="../for-business/">Warpgate for Business</a>
+        </li>
+        
+        
+        
+        <li>Getting started
+          <ul>
+            
+            <li>
+              <a class="" href="../getting-started/">Native</a>
+            </li>
+            
+            <li>
+              <a class="" href="../getting-started-on-docker/">Docker</a>
+            </li>
+            
+            <li>
+              <a class="" href="../getting-started-on-helm/">Helm</a>
+            </li>
+            
+            <li>
+              <a class="" href="../getting-started-on-kubernetes/">Kubernetes operator</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Adding targets
+          <ul>
+            
+            <li>
+              <a class="" href="../targets/ssh/">SSH</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/http/">HTTP</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/mysql/">MySQL</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/postgres/">PostgreSQL</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/kubernetes/">Kubernetes</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/rdp/">RDP</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/vnc/">VNC</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Access control
+          <ul>
+            
+            <li>
+              <a class="" href="../auth/">User authentication</a>
+            </li>
+            
+            <li>
+              <a class="" href="../roles/">User roles</a>
+            </li>
+            
+            <li>
+              <a class="" href="../tickets/">Access tickets</a>
+            </li>
+            
+            <li>
+              <a class="" href="../approvals/">Session approvals</a>
+            </li>
+            
+            <li>
+              <a class="" href="../otp/">One-time passwords (OTP)</a>
+            </li>
+            
+            <li>
+              <a class="" href="../sso/">Single sign-on (SSO)</a>
+            </li>
+            
+            <li>
+              <a class="" href="../ldap/">LDAP authentication</a>
+            </li>
+            
+            <li>
+              <a class="" href="../login-protection/">Login protection</a>
+            </li>
+            
+            <li>
+              <a class="" href="../recovering-access/">Recovering admin access</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Operations
+          <ul>
+            
+            <li>
+              <a class="" href="../production-checklist/">Production checklist</a>
+            </li>
+            
+            <li>
+              <a class="" href="../upgrading/">Upgrading</a>
+            </li>
+            
+            <li>
+              <a class="" href="../newsletter/">Staying in the loop</a>
+            </li>
+            
+            <li>
+              <a class="" href="../reverse-proxy/">Running behind a reverse proxy</a>
+            </li>
+            
+            <li>
+              <a class="" href="../clustering/">Running a cluster</a>
+            </li>
+            
+            <li>
+              <a class="" href="../recordings/">Session recordings</a>
+            </li>
+            
+            <li>
+              <a class="" href="../encryption/">Encrypting credentials at rest</a>
+            </li>
+            
+            <li>
+              <a class="" href="../secret-backends/">Vault / OpenBao</a>
+            </li>
+            
+            <li>
+              <a class="" href="../gitops/">GitOps</a>
+            </li>
+            
+            <li>
+              <a class="" href="../backup/">Backup and restore</a>
+            </li>
+            
+            <li>
+              <a class="" href="../systemd/">Installing as a systemd service</a>
+            </li>
+            
+            <li>
+              <a class="" href="../log-forwarding/">Log forwarding</a>
+            </li>
+            
+            <li>
+              <a class="" href="../custom-ca/">Custom root CAs</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Advanced topics
+          <ul>
+            
+            <li>
+              <a class="" href="../http-domain-binding/">HTTP domain binding</a>
+            </li>
+            
+            <li>
+              <a class="" href="../sni/">TLS SNI</a>
+            </li>
+            
+            <li>
+              <a class="" href="../chaining/">Chaining Warpgate instances</a>
+            </li>
+            
+            <li>
+              <a class="" href="../protocol-support/">Protocol support</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Migrate
+          <ul>
+            
+            <li>
+              <a class="text-success" href="./">Migrating from Boundary CE</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Compare
+          <ul>
+            
+            <li>
+              <a class="" href="../warpgate-vs-teleport/">Warpgate vs. Teleport</a>
+            </li>
+            
+            <li>
+              <a class="" href="../warpgate-vs-boundary/">Warpgate vs. Boundary</a>
+            </li>
+            
+            <li>
+              <a class="" href="../warpgate-vs-strongdm/">Warpgate vs. StrongDM</a>
+            </li>
+            
+            <li>
+              <a class="" href="../warpgate-vs-wallix/">Warpgate vs. WALLIX</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+      </ul>
+    </div>
+    
+
+    <main class="page-content">
+      <article>
+        <h1 id="migrating-from-boundary-ce">Migrating from Boundary CE<a class="headerlink" href="#migrating-from-boundary-ce" title="Permanent link">§</a></h1>
+<p>This guide is for teams running a self-managed HashiCorp Boundary <strong>Community Edition</strong> deployment. It does not apply to Boundary Enterprise or HCP Boundary.</p>
+<p>The <a href="https://github.com/hashicorp/boundary/blob/main/README.md">hashicorp/boundary README</a>, as read on 1 December 2026, states:</p>
+<blockquote>
+<p>Boundary Community Edition (CE) is no longer under active development, and this repository has been archived as of October 8, 2026. Future Boundary development will focus on HCP Boundary and Boundary Enterprise</p>
+</blockquote>
+<p>and:</p>
+<blockquote>
+<p>No new Boundary CE releases, maintenance updates, bug fixes, or security patches are currently planned.</p>
+</blockquote>
+<p>Existing CE binaries keep working. This guide covers moving such a deployment to Warpgate and is written against Warpgate v0.31. For a feature comparison see <a href="../warpgate-vs-boundary/">Warpgate vs. Boundary</a>.</p>
+<h2 id="concept-mapping">Concept mapping<a class="headerlink" href="#concept-mapping" title="Permanent link">§</a></h2>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Warpgate</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Org and project scopes</td>
+<td>-</td>
+<td>Warpgate is flat: one set of users, roles and targets. Target groups are a display grouping and do not affect access.</td>
+</tr>
+<tr>
+<td><code>tcp</code> target with a host source</td>
+<td>One target per host and protocol</td>
+<td>Protocols: SSH, HTTP, MySQL, PostgreSQL, Kubernetes, RDP, VNC. There is no generic TCP target.</td>
+</tr>
+<tr>
+<td>Host catalog, host set, host</td>
+<td>-</td>
+<td>The host and port are fields of the target.</td>
+</tr>
+<tr>
+<td>Target alias</td>
+<td>Target name</td>
+<td>A target has one name. An HTTP target can also be bound to a hostname.</td>
+</tr>
+<tr>
+<td>Worker</td>
+<td>-</td>
+<td>Warpgate connects to targets directly. SSH targets can connect through another SSH target (<code>Jump host</code>).</td>
+</tr>
+<tr>
+<td>Static credential store</td>
+<td>Credentials stored on the target</td>
+<td>Optionally <a href="../encryption/">encrypted at rest</a>.</td>
+</tr>
+<tr>
+<td>Vault credential store with a generic library</td>
+<td><a href="../secret-backends/">Secret backend</a> reference</td>
+<td>KV version 2 only. Read on every new session.</td>
+</tr>
+<tr>
+<td>Vault SSH certificate library</td>
+<td>SSH target <code>certificate</code> authentication</td>
+<td>Warpgate asks Vault to sign a fresh key for each connection.</td>
+</tr>
+<tr>
+<td>Password auth method and accounts</td>
+<td>Users with password credentials</td>
+<td>Users set new passwords.</td>
+</tr>
+<tr>
+<td>OIDC auth method</td>
+<td><code>sso_providers</code> in the config file</td>
+<td>See <a href="../sso/">SSO</a>.</td>
+</tr>
+<tr>
+<td>LDAP auth method</td>
+<td>-</td>
+<td>Warpgate does not authenticate passwords against LDAP. It imports users from LDAP and syncs their SSH public keys. See <a href="../ldap/">LDAP</a>.</td>
+</tr>
+<tr>
+<td>Managed group</td>
+<td>OIDC claim mapped to roles</td>
+<td><code>roles_claim</code> and <code>role_mappings</code> on a <code>custom</code> SSO provider.</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>Access role</td>
+<td>Users hold roles directly. There is no separate group object.</td>
+</tr>
+<tr>
+<td>Role with grants</td>
+<td>Access role assigned to targets, plus admin roles</td>
+<td>See <a href="#what-does-not-map">what does not map</a>.</td>
+</tr>
+<tr>
+<td><code>boundary connect</code>, Boundary Desktop</td>
+<td>The user's own client</td>
+<td>Users connect to Warpgate with <code>user:target</code> as the username.</td>
+</tr>
+<tr>
+<td>Terraform provider</td>
+<td><a href="../gitops/">GitOps</a> YAML or the admin REST API</td>
+<td>GitOps covers targets, target groups, access roles and SSH client keys.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="things-that-dont-map">Things that don't map<a class="headerlink" href="#things-that-dont-map" title="Permanent link">§</a></h2>
+<p>Check this list against your inventory before committing to a migration.</p>
+<p><strong>Networks with no inbound path.</strong> Warpgate has no worker or agent that dials out to it. Warpgate must be able to open a connection to every target. However, an SSH target can name another SSH target as its <code>Jump host</code>. Warpgate still has to reach the first hop.</p>
+<p>Neither is equivalent to an egress worker behind NAT. For such networks you need your own tunnel or VPN from the Warpgate host.</p>
+<p><strong>Generic TCP targets.</strong> There is no raw TCP target type. A <code>tcp</code> target corresponding to one of the supported protocols becomes a target of that protocol. For anything else, the only path is SSH port forwarding (<code>ssh -L</code> / <code>-R</code>) through an SSH target: the forwarded connection is opened by the target host's SSH server, not by Warpgate itself.</p>
+<p><strong>Scopes.</strong> There is no org or project hierarchy and no delegated administration per scope. Admin role permissions apply to the whole instance. </p>
+<p><strong>Grant strings.</strong> Access is all-or-nothing per target: a user reaches a target if they hold a role that is assigned to it. There are no per-action grants and no per-role capability restrictions within a target. Admin permissions are a fixed list of switches on an admin role (create, edit and delete for targets, users, access roles and SSH keys, viewing and terminating sessions, approving sessions, viewing recordings, managing tickets, editing configuration, managing GitOps).</p>
+<p><strong>Target aliases.</strong> A target has exactly one name. Rename targets to what users already know where you can.</p>
+<p><strong>Session limits.</strong> There is no per-target connection limit and no maximum session duration. Warpgate has:</p>
+<ul>
+<li>An SSH inactivity timeout (<code>ssh.inactivity_timeout</code> in the config file) and a per-target idle timeout for PostgreSQL.</li>
+<li>Bandwidth limits, set globally, per user or per target.</li>
+<li>Time-limited role grants: a user's role assignment can carry an expiry.</li>
+<li><a href="../tickets/">Tickets</a> with an expiry and a use count.</li>
+<li>Administrators can close a running session by hand.</li>
+</ul>
+<p><strong>Client workflows.</strong> There is no Warpgate client, desktop app or agent, so anything built around <code>boundary connect</code>, <code>boundary authenticate</code> or a local proxy port has to be rewritten to connect to Warpgate directly. Scripts that authenticated with a Boundary token can use a <a href="../tickets/">ticket</a> as the username instead.</p>
+<p><strong>LDAP password login.</strong> See the table above. Users of a Boundary LDAP auth method need another way to log in: SSO, a local password, or an SSH key synced from LDAP.</p>
+<p><strong>Dynamic database credentials.</strong> Warpgate reads static secrets from Vault KV v2 and requests SSH certificates. It does not request credentials from Vault's database secrets engine.</p>
+<h2 id="migration-steps">Migration steps<a class="headerlink" href="#migration-steps" title="Permanent link">§</a></h2>
+<h3 id="1-inventory-boundary">1. Inventory Boundary<a class="headerlink" href="#1-inventory-boundary" title="Permanent link">§</a></h3>
+<p>Authenticate as a user who can list everything, then dump each resource type. Scope-level resources list recursively from <code>global</code>:</p>
+<div class="language-sh highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>boundary<span style="color: #6E7681"> </span>scopes<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-recursive<span style="color: #6E7681"> </span>-scope-id<span style="color: #6E7681"> </span>global<span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span>scopes.json
+boundary<span style="color: #6E7681"> </span>targets<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-recursive<span style="color: #6E7681"> </span>-scope-id<span style="color: #6E7681"> </span>global<span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span>targets.json
+boundary<span style="color: #6E7681"> </span>host-catalogs<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-recursive<span style="color: #6E7681"> </span>-scope-id<span style="color: #6E7681"> </span>global<span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span>host-catalogs.json
+boundary<span style="color: #6E7681"> </span>credential-stores<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-recursive<span style="color: #6E7681"> </span>-scope-id<span style="color: #6E7681"> </span>global<span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span>credential-stores.json
+boundary<span style="color: #6E7681"> </span>auth-methods<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-recursive<span style="color: #6E7681"> </span>-scope-id<span style="color: #6E7681"> </span>global<span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span>auth-methods.json
+boundary<span style="color: #6E7681"> </span>users<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-recursive<span style="color: #6E7681"> </span>-scope-id<span style="color: #6E7681"> </span>global<span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span>users.json
+boundary<span style="color: #6E7681"> </span>groups<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-recursive<span style="color: #6E7681"> </span>-scope-id<span style="color: #6E7681"> </span>global<span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span>groups.json
+boundary<span style="color: #6E7681"> </span>roles<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-recursive<span style="color: #6E7681"> </span>-scope-id<span style="color: #6E7681"> </span>global<span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span>roles.json
+boundary<span style="color: #6E7681"> </span>aliases<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-recursive<span style="color: #6E7681"> </span>-scope-id<span style="color: #6E7681"> </span>global<span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span>aliases.json
+</code></pre></div>
+<p>Host sets, hosts, credential libraries, managed groups and accounts are listed per parent and have no <code>-recursive</code> flag:</p>
+<div class="language-sh highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #FF7B72">for</span><span style="color: #6E7681"> </span>id<span style="color: #6E7681"> </span><span style="color: #FF7B72">in</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">$(</span>jq<span style="color: #6E7681"> </span>-r<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&#39;.items[].id&#39;</span><span style="color: #6E7681"> </span>host-catalogs.json<span style="color: #FF7B72">)</span><span style="color: #E6EDF3">;</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">do</span>
+<span style="color: #6E7681">  </span>boundary<span style="color: #6E7681"> </span>host-sets<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-host-catalog-id<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">&quot;</span><span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;host-sets-</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">.json&quot;</span>
+<span style="color: #6E7681">  </span>boundary<span style="color: #6E7681"> </span>hosts<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-host-catalog-id<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">&quot;</span><span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;hosts-</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">.json&quot;</span>
+<span style="color: #FF7B72">done</span>
+
+<span style="color: #FF7B72">for</span><span style="color: #6E7681"> </span>id<span style="color: #6E7681"> </span><span style="color: #FF7B72">in</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">$(</span>jq<span style="color: #6E7681"> </span>-r<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&#39;.items[].id&#39;</span><span style="color: #6E7681"> </span>credential-stores.json<span style="color: #FF7B72">)</span><span style="color: #E6EDF3">;</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">do</span>
+<span style="color: #6E7681">  </span>boundary<span style="color: #6E7681"> </span>credential-libraries<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-credential-store-id<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">&quot;</span><span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;credential-libraries-</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">.json&quot;</span>
+<span style="color: #FF7B72">done</span>
+
+<span style="color: #FF7B72">for</span><span style="color: #6E7681"> </span>id<span style="color: #6E7681"> </span><span style="color: #FF7B72">in</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">$(</span>jq<span style="color: #6E7681"> </span>-r<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&#39;.items[].id&#39;</span><span style="color: #6E7681"> </span>auth-methods.json<span style="color: #FF7B72">)</span><span style="color: #E6EDF3">;</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">do</span>
+<span style="color: #6E7681">  </span>boundary<span style="color: #6E7681"> </span>managed-groups<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-auth-method-id<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">&quot;</span><span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;managed-groups-</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">.json&quot;</span>
+<span style="color: #6E7681">  </span>boundary<span style="color: #6E7681"> </span>accounts<span style="color: #6E7681"> </span>list<span style="color: #6E7681"> </span>-auth-method-id<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">&quot;</span><span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;accounts-</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">.json&quot;</span>
+<span style="color: #FF7B72">done</span>
+</code></pre></div>
+<p>Read each target and role in full to get its host sources, credential sources, principals and grants:</p>
+<div class="language-sh highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #FF7B72">for</span><span style="color: #6E7681"> </span>id<span style="color: #6E7681"> </span><span style="color: #FF7B72">in</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">$(</span>jq<span style="color: #6E7681"> </span>-r<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&#39;.items[].id&#39;</span><span style="color: #6E7681"> </span>targets.json<span style="color: #FF7B72">)</span><span style="color: #E6EDF3">;</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">do</span>
+<span style="color: #6E7681">  </span>boundary<span style="color: #6E7681"> </span>targets<span style="color: #6E7681"> </span><span style="color: #E6EDF3">read</span><span style="color: #6E7681"> </span>-id<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">&quot;</span><span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;target-</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">.json&quot;</span>
+<span style="color: #FF7B72">done</span>
+
+<span style="color: #FF7B72">for</span><span style="color: #6E7681"> </span>id<span style="color: #6E7681"> </span><span style="color: #FF7B72">in</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">$(</span>jq<span style="color: #6E7681"> </span>-r<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&#39;.items[].id&#39;</span><span style="color: #6E7681"> </span>roles.json<span style="color: #FF7B72">)</span><span style="color: #E6EDF3">;</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">do</span>
+<span style="color: #6E7681">  </span>boundary<span style="color: #6E7681"> </span>roles<span style="color: #6E7681"> </span><span style="color: #E6EDF3">read</span><span style="color: #6E7681"> </span>-id<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">&quot;</span><span style="color: #6E7681"> </span>-format<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span>&gt;<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;role-</span><span style="color: #79C0FF">$id</span><span style="color: #A5D6FF">.json&quot;</span>
+<span style="color: #FF7B72">done</span>
+</code></pre></div>
+<p>From the result, write down:</p>
+<ul>
+<li>Every host and port behind each target, and the protocol actually spoken on it.</li>
+<li>Which targets are reached through a worker in a network the Warpgate host cannot reach.</li>
+<li>Which grants do more than "connect to these targets".</li>
+<li>Any target that sets a session duration or connection limit that you rely on.</li>
+</ul>
+<h3 id="2-stand-up-warpgate">2. Stand up Warpgate<a class="headerlink" href="#2-stand-up-warpgate" title="Permanent link">§</a></h3>
+<p>Follow <a href="../getting-started/">Getting started</a> (<a href="../getting-started-on-docker/">Docker</a>, <a href="../getting-started-on-helm/">Helm</a>) and the <a href="../production-checklist/">production checklist</a>. Run it next to Boundary; nothing in the migration requires taking Boundary down first.</p>
+<p>If you ran several controllers for availability, run several Warpgate nodes against one shared database - see <a href="../clustering/">Running a cluster</a>. Use PostgreSQL or MySQL for this.</p>
+<p>Upgrades need a maintenance window. Each node applies pending database migrations when it starts, and nodes do not check each other's version, so upgrade all nodes together - see <a href="../upgrading/#clusters">Upgrading</a>.</p>
+<h3 id="3-identity">3. Identity<a class="headerlink" href="#3-identity" title="Permanent link">§</a></h3>
+<p><strong>OIDC.</strong> Add your provider under <code>sso_providers</code> in the config file as described in <a href="../sso/">SSO</a>, using a new client registration with Warpgate's redirect URL.</p>
+<ul>
+<li>Users are matched to an SSO login by email (default) or by subject (<code>match_by: subject</code>).</li>
+<li>With <code>auto_create_users: true</code>, a user is created on first login, named after the <code>preferred_username</code> claim, or the email if it is absent. If a user of that name already exists without a matching SSO credential, the login fails.</li>
+<li>Without it, create the users first and add an SSO credential to each.</li>
+</ul>
+<p><strong>Managed groups.</strong> Create one Warpgate access role per managed group that grants target access, then map the group claim on a <code>custom</code> provider:</p>
+<div class="language-yaml highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">sso_providers</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #7EE787">name</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">corp</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">label</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Corporate SSO</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">provider</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">type</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">custom</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">client_id</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">...</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">client_secret</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">...</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">issuer_url</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">...</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">scopes</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #A5D6FF">&quot;openid&quot;</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;email&quot;</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;groups&quot;</span><span style="color: #E6EDF3">]</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">roles_claim</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">groups</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">role_mappings</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">        </span><span style="color: #A5D6FF">&#39;db-admins&#39;</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">&#39;db-admins&#39;</span>
+<span style="color: #6E7681">        </span><span style="color: #A5D6FF">&#39;sre&#39;</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #A5D6FF">&#39;ssh-prod&#39;</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">&#39;db-admins&#39;</span><span style="color: #E6EDF3">]</span>
+</code></pre></div>
+<ul>
+<li>Mapped roles are added and removed on every login to match the claim. Roles not named in <code>role_mappings</code> are left alone.</li>
+<li>The roles must already exist. A mapping to a missing role is skipped with a warning.</li>
+<li>Role membership changes at the user's next login, not when the group changes in the provider.</li>
+</ul>
+<p><strong>LDAP.</strong> Add the LDAP server under <code>Config</code> &gt; <code>LDAP servers</code> and import the users. They then log in with an SSH key from the directory, SSO, or a local password - not by LDAP bind.</p>
+<p><strong>Password accounts.</strong> Create the users (<code>warpgate create-user &lt;username&gt; --role &lt;role&gt;</code>, the admin UI or the API) and have them set a password. Set up <a href="../otp/">OTP</a> if you want a second factor.</p>
+<h3 id="4-targets">4. Targets<a class="headerlink" href="#4-targets" title="Permanent link">§</a></h3>
+<p>Create one Warpgate target for each host and protocol found in step 1. A Boundary target whose host set has ten hosts becomes ten targets.</p>
+<p>Names are what users type and a target has only one, so pick a scheme first, e.g. <code>&lt;project&gt;-&lt;host&gt;</code> for SSH and <code>&lt;project&gt;-&lt;host&gt;-pg</code> for a database on the same host.</p>
+<h4 id="converting-with-a-script">Converting with a script<a class="headerlink" href="#converting-with-a-script" title="Permanent link">§</a></h4>
+<p><a href="../files/boundary-to-warpgate.py">boundary-to-warpgate.py</a> (Python 3, no dependencies) reads Boundary through the <code>boundary</code> CLI you are already logged in with and writes GitOps resource files. Boundary only lists what the token may read, so log in as an administrator of the global scope.</p>
+<ul>
+<li>one target group per Boundary project</li>
+<li>one target per host and protocol; the protocol comes from the target's default port (22, 3306, 3389, 5432, 5900, 80, 443), override with <code>--port-map 2222=ssh</code> or <code>--port-map 8443=https</code></li>
+<li>one access role per Boundary role that grants <code>authorize-session</code>, assigned to the targets its grants and grant scopes reach; a role granted to all authenticated users becomes a default role</li>
+<li>targets are named <code>&lt;project&gt;-&lt;name&gt;</code> and roles keep their Boundary name; when two would share a name, both get their full scope path instead, so names do not depend on listing order</li>
+</ul>
+<p>Everything it cannot convert goes to <code>boundary-report.txt</code>, listed per Boundary object: other ports, aliases, session limits, worker filters, credential sources, non-session grants, and the users and groups each role belongs to. Target usernames and passwords are not carried over.</p>
+<div class="language-sh highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>boundary-to-warpgate.py<span style="color: #6E7681"> </span>-o<span style="color: #6E7681"> </span>migration/
+warpgate<span style="color: #6E7681"> </span>config<span style="color: #6E7681"> </span>validate<span style="color: #6E7681"> </span>migration/boundary.yaml
+warpgate<span style="color: #6E7681"> </span>config<span style="color: #6E7681"> </span>plan<span style="color: #6E7681"> </span>migration/boundary.yaml
+</code></pre></div>
+<p>Edit the generated file, then <code>warpgate config apply</code> it or use it as a GitOps source.</p>
+<h4 id="writing-the-files-by-hand">Writing the files by hand<a class="headerlink" href="#writing-the-files-by-hand" title="Permanent link">§</a></h4>
+<p>For more than a handful, write them as <a href="../gitops/">GitOps</a> resource files and apply them with <code>warpgate config plan</code> and <code>warpgate config apply</code>:</p>
+<div class="language-yaml highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">apiVersion</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">warpgate/v1</span>
+<span style="color: #7EE787">kind</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Role</span>
+<span style="color: #7EE787">metadata</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">name</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ssh-prod</span>
+<span style="color: #7EE787">spec</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">SSH to production hosts</span>
+<span style="color: #FF7B72">---</span>
+<span style="color: #7EE787">apiVersion</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">warpgate/v1</span>
+<span style="color: #7EE787">kind</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Target</span>
+<span style="color: #7EE787">metadata</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">name</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">prod-web-1</span>
+<span style="color: #7EE787">spec</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">roles</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #79C0FF">ssh-prod</span><span style="color: #E6EDF3">]</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">options</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">ssh</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">host</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">10.0.1.11</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">port</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">22</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">username</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">deploy</span>
+<span style="color: #FF7B72">---</span>
+<span style="color: #7EE787">apiVersion</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">warpgate/v1</span>
+<span style="color: #7EE787">kind</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Target</span>
+<span style="color: #7EE787">metadata</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">name</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">prod-web-2</span>
+<span style="color: #7EE787">spec</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">roles</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #79C0FF">ssh-prod</span><span style="color: #E6EDF3">]</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">options</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">ssh</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">host</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">10.0.2.12</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">port</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">22</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">username</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">deploy</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">jump_host</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">prod-web-1</span>
+</code></pre></div>
+<p>The per-protocol pages under <code>Adding targets</code> cover the options of each type. Boundary's project scopes can be mirrored as target groups for display.</p>
+<h3 id="5-target-credentials">5. Target credentials<a class="headerlink" href="#5-target-credentials" title="Permanent link">§</a></h3>
+<ul>
+<li><strong>SSH with Warpgate's key (default).</strong> Add Warpgate's public key (<code>warpgate client-keys</code>, or <code>Manage</code> &gt; <code>SSH keys</code>) to <code>authorized_keys</code> on each target - see <a href="../targets/ssh/">SSH targets</a>.</li>
+<li><strong>Static credentials.</strong> Take passwords from their original source, or rotate them, and enter them on the target.</li>
+<li><strong>Vault generic libraries.</strong> Add Vault as a <a href="../secret-backends/">secret backend</a> and reference the secret (<code>secret://backend/mount/path#field</code>) instead of storing it. The secret must be in a KV version 2 engine.</li>
+<li><strong>Vault SSH certificate libraries.</strong> Use <code>certificate</code> authentication on the SSH target with the same Vault mount and signing role - see <a href="../targets/ssh/#ssh-certificates-signed-by-vault-openbao">SSH certificates</a>.</li>
+</ul>
+<h3 id="6-roles-and-access">6. Roles and access<a class="headerlink" href="#6-roles-and-access" title="Permanent link">§</a></h3>
+<p>For each Boundary role that grants session authorization on targets:</p>
+<ol>
+<li>Create (or reuse) a Warpgate access role.</li>
+<li>Assign it to the Warpgate targets created from the Boundary targets in that role's grant scope.</li>
+<li>Give it to the same principals: via the SSO mapping from step 3 for managed groups, or directly to users. A direct assignment can have an expiry.</li>
+</ol>
+<p>Boundary roles that grant administrative actions become <a href="../roles/#admin-roles">admin roles</a>. Scope-limited administration has no equivalent.</p>
+<p>If you relied on Boundary for approval through an external workflow, see <a href="../approvals/">session approvals</a> and <a href="../tickets/#self-service-ticket-requests">ticket requests</a>.</p>
+<h3 id="7-cut-over">7. Cut over<a class="headerlink" href="#7-cut-over" title="Permanent link">§</a></h3>
+<ol>
+<li>Test each target type from a real client with a pilot group while Boundary stays in service.</li>
+<li>
+<p>Give users their new connection strings. They connect to Warpgate with their own client and <code>user:target</code> as the username:</p>
+<div class="language-sh highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>ssh<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&#39;alice:prod-web-1@warpgate.example.com&#39;</span><span style="color: #6E7681"> </span>-p<span style="color: #6E7681"> </span>&lt;ssh-port&gt;
+psql<span style="color: #6E7681"> </span>-h<span style="color: #6E7681"> </span>warpgate.example.com<span style="color: #6E7681"> </span>-p<span style="color: #6E7681"> </span>&lt;postgres-port&gt;<span style="color: #6E7681"> </span>-U<span style="color: #6E7681"> </span><span style="color: #A5D6FF">&#39;alice:prod-db-pg&#39;</span><span style="color: #6E7681"> </span>appdb
+</code></pre></div>
+<p>HTTP targets, in-browser SSH, RDP and VNC are opened from the Warpgate web UI.</p>
+</li>
+<li>
+<p>Replace <code>boundary connect</code> in scripts and CI jobs.</p>
+</li>
+<li>Restrict target firewalls and <code>authorized_keys</code> so that targets accept connections from Warpgate only.</li>
+</ol>
+      </article>
+
+      
+      <div class="d-flex">
+        
+          <a class="btn btn-secondary btn-prev" href="../protocol-support/">
+            &larr;
+            Protocol support
+            <br/>
+            <small class="text-muted">
+              Previous
+            </small>
+          </a>
+        
+
+        <!-- Next page -->
+        
+          <a class="btn btn-success btn-next ms-auto" href="../warpgate-vs-teleport/">
+            Warpgate vs. Teleport
+            &rarr;
+            <br/>
+            <small class="text-muted">Next</small>
+          </a>
+        
+      </div>
+      
+    </main>
+  </div>
+
+  <hr class="mt-5" />
+
+  <div class="text-center">
+      <a href="/imprint">Imprint</a>
+  </div>
+
+</body>
+
+</html>

@@ -30,10 +30,6 @@
   </script>
 
   <script>
-    window.base_url = '/' // for search
-  </script>
-
-  <script>
     window.op=window.op||function(){var n=[];return new Proxy(function(){arguments.length&&n.push([].slice.call(arguments))},{get:function(t,r){return"q"===r?n:function(){n.push([r].concat([].slice.call(arguments)))}} ,has:function(t,r){return"q"===r}}) }();
     window.op('init', {
       clientId: '5737fa73-0d53-42d4-baca-e67d0e445340',
@@ -43,8 +39,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
+  <script type="module" crossorigin src="/assets/app-Dc9I6TeV.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-OJrZtC_O.css">
 </head>
 
 <body>
@@ -54,8 +50,8 @@
     </a>
 
     
-      <form action="search.html" class="search-form d-none d-sm-inline-block">
-        <input class="form-control" name="q" id="mkdocs-search-query" type="text" placeholder="Search docs..." />
+      <form class="search-form d-none d-sm-inline-block">
+        <input class="form-control" id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Search docs..." />
       </form>
     
 
@@ -280,6 +276,18 @@
         
         
         
+        <li>Migrate
+          <ul>
+            
+            <li>
+              <a class="" href="../migrating-from-boundary/">Migrating from Boundary CE</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
         <li>Compare
           <ul>
             
@@ -360,7 +368,6 @@
   <div class="text-center">
       <a href="/imprint">Imprint</a>
   </div>
-  <script src="../search/main.js"></script>
 
 </body>
 

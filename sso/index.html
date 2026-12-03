@@ -30,10 +30,6 @@
   </script>
 
   <script>
-    window.base_url = '/' // for search
-  </script>
-
-  <script>
     window.op=window.op||function(){var n=[];return new Proxy(function(){arguments.length&&n.push([].slice.call(arguments))},{get:function(t,r){return"q"===r?n:function(){n.push([r].concat([].slice.call(arguments)))}} ,has:function(t,r){return"q"===r}}) }();
     window.op('init', {
       clientId: '5737fa73-0d53-42d4-baca-e67d0e445340',
@@ -43,8 +39,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
+  <script type="module" crossorigin src="/assets/app-Dc9I6TeV.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-OJrZtC_O.css">
 </head>
 
 <body>
@@ -54,8 +50,8 @@
     </a>
 
     
-      <form action="search.html" class="search-form d-none d-sm-inline-block">
-        <input class="form-control" name="q" id="mkdocs-search-query" type="text" placeholder="Search docs..." />
+      <form class="search-form d-none d-sm-inline-block">
+        <input class="form-control" id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Search docs..." />
       </form>
     
 
@@ -280,6 +276,18 @@
         
         
         
+        <li>Migrate
+          <ul>
+            
+            <li>
+              <a class="" href="../migrating-from-boundary/">Migrating from Boundary CE</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
         <li>Compare
           <ul>
             
@@ -311,7 +319,7 @@
       <article>
         <h1 id="single-sign-on">Single sign-on<a class="headerlink" href="#single-sign-on" title="Permanent link">§</a></h1>
 <h2 id="intro">Intro<a class="headerlink" href="#intro" title="Permanent link">§</a></h2>
-<p>Warpgate can use arbitrary OpenID Connect (OIDC) providers to authenticate users based on their verified emails.</p>
+<p>Warpgate can use arbitrary OpenID Connect (OIDC) providers to authenticate users based on their verified emails or their <a href="#matching-users-by-subject">subject IDs</a>.</p>
 <p>OIDC providers include, but are not limited to:</p>
 <ul>
 <li>Google Accounts</li>
@@ -476,7 +484,7 @@
 <span style="color: #6E7681"> </span>   ...
 </code></pre></div>
 <h3 id="requiring-sso-for-a-user">Requiring SSO for a user<a class="headerlink" href="#requiring-sso-for-a-user" title="Permanent link">§</a></h3>
-<p>Users are linked to their SSO accounts based on their email. If the SSO provider advertises email verification status, Warpgate will require the email to be verified.</p>
+<p>Users are linked to their SSO accounts based on their email. If the SSO provider advertises email verification status, Warpgate will require the email to be verified. An SSO credential without a provider matches the email at any provider.</p>
 <p>To link a user to SSO, click <code>Add SSO</code> in the credentials section, and then (optionally) set SSO as the only accepted credential type for HTTP connections.</p>
 <figure>
 <p><img alt="" src="../images/oob-policy.png" /></p>
@@ -509,6 +517,19 @@ Make sure you&#39;re seeing this security key: E E 0 5
 <p>In-browser auth request</p>
 </figcaption>
 </figure>
+<h3 id="matching-users-by-subject">Matching users by subject<a class="headerlink" href="#matching-users-by-subject" title="Permanent link">§</a></h3>
+<div class="badge font-xs text-bg-warning mb-3">v0.31.1+</div>
+
+<p>Emails can change or be reassigned at the provider. Set <code>match_by: subject</code> to link users by the provider's <code>sub</code> claim instead, which the provider never changes:</p>
+<div class="language-diff highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #6E7681"> </span> sso_providers:
+<span style="color: #6E7681"> </span> - name: custom
+<span style="color: #6E7681"> </span>   label: ACME SSO
+<span style="color: #56D364; background-color: #0F5323">+   match_by: subject</span>
+<span style="color: #6E7681"> </span>   provider:
+<span style="color: #6E7681"> </span>   ...
+</code></pre></div>
+<p>In this mode, the email is ignored entirely and doesn't need to be verified or even present. The SSO credential must explicitly indicate the specific SSO provider, since a <code>sub</code> is only unique per provider.</p>
+<p>The subject field is automatically populated once a user logs in, so once everybody has logged in at least once, you can switch over to <code>match_by: subject</code> globally. </p>
 <h3 id="setting-roles-via-sso">Setting roles via SSO<a class="headerlink" href="#setting-roles-via-sso" title="Permanent link">§</a></h3>
 <p>With <code>custom</code> type OIDC providers, Warpgate can also sync the user's role memberships when they log in.</p>
 <p>For that, your provider must set a <code>warpgate_roles</code> OIDC claim (a JSON array of role names) either in the ID Token or the UserInfo response. By default, Warpgate will use these names as-is and completely overwrite the user's memberships.</p>
@@ -649,7 +670,6 @@ Make sure you&#39;re seeing this security key: E E 0 5
   <div class="text-center">
       <a href="/imprint">Imprint</a>
   </div>
-  <script src="../search/main.js"></script>
 
 </body>
 

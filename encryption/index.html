@@ -30,10 +30,6 @@
   </script>
 
   <script>
-    window.base_url = '/' // for search
-  </script>
-
-  <script>
     window.op=window.op||function(){var n=[];return new Proxy(function(){arguments.length&&n.push([].slice.call(arguments))},{get:function(t,r){return"q"===r?n:function(){n.push([r].concat([].slice.call(arguments)))}} ,has:function(t,r){return"q"===r}}) }();
     window.op('init', {
       clientId: '5737fa73-0d53-42d4-baca-e67d0e445340',
@@ -43,8 +39,8 @@
     });
   </script>
   <script src="https://openpanel.dev/op1.js" defer async></script>
-  <script type="module" crossorigin src="/assets/app-BuvRw5HB.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/app-DFafB1hO.css">
+  <script type="module" crossorigin src="/assets/app-Dc9I6TeV.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-OJrZtC_O.css">
 </head>
 
 <body>
@@ -54,8 +50,8 @@
     </a>
 
     
-      <form action="search.html" class="search-form d-none d-sm-inline-block">
-        <input class="form-control" name="q" id="mkdocs-search-query" type="text" placeholder="Search docs..." />
+      <form class="search-form d-none d-sm-inline-block">
+        <input class="form-control" id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Search docs..." />
       </form>
     
 
@@ -280,6 +276,18 @@
         
         
         
+        <li>Migrate
+          <ul>
+            
+            <li>
+              <a class="" href="../migrating-from-boundary/">Migrating from Boundary CE</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
         <li>Compare
           <ul>
             
@@ -313,10 +321,12 @@
 <div class="badge font-xs text-bg-warning mb-3">v0.28+</div>
 
 <p>Warpgate has to store the credentials it uses to authenticate <em>to your targets</em> in its database. By default they are stored as-is, so if someone is able to obtain a copy of the database - a backup, a read replica, will hold every target credential.</p>
-<p>With encryption enabled, credentials will be decrypted on demand only whenever Warpgate connects to a target. They stay encrypted in the database, in the API, and in the UI — once encryption is on, even an admin can no longer read a target's password back out of Warpgate.</p>
+<p>With encryption enabled, credentials will be decrypted on demand only whenever Warpgate connects to a target. They stay encrypted in the database, in the API, in the UI and in <a href="#gitops">GitOps exports</a> — once encryption is on, even an admin can no longer read a target's password back out of Warpgate.</p>
+<p>HTTP targets are the exception: their headers and any credentials embedded in the URL are stored as-is.</p>
 <div class="admonition note">
 <p class="admonition-title">What this protects against</p>
 <p>Encryption at rest protects leaked database dumps, backups, replicas and misplaced database files. It does <strong>not</strong> protect against a compromised Warpgate node itself - the key is in that process's environment, so anything that can control the process can read the key.</p>
+<p>It is not a boundary between administrators either: an admin who is allowed to edit a target can point it at a host of their own, and Warpgate will authenticate to that host with the stored credential.</p>
 </div>
 <p>To keep target credentials out of Warpgate altogether, consider using a <a href="../secret-backends/">secret backend</a> (v0.30+): Warpgate then fetches them from Vault or OpenBao at connection time and only keeps a reference. Encryption at rest still covers the backend's own credential.</p>
 <h2 id="enabling-encryption">Enabling encryption<a class="headerlink" href="#enabling-encryption" title="Permanent link">§</a></h2>
@@ -336,6 +346,9 @@
 <span style="color: #6E7681">  </span><span style="color: #7EE787">WARPGATE_ENCRYPTION_KEY_OLD</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">&quot;warpgate-secret/encryptionKeyOld&quot;</span>
 </code></pre></div>
 <p>The format is <code>&lt;secret-name&gt;/&lt;key&gt;</code>.</p>
+<h2 id="gitops">GitOps<a class="headerlink" href="#gitops" title="Permanent link">§</a></h2>
+<p>A <a href="../gitops/#moving-an-existing-setup-into-gitops">GitOps export</a> contains passwords, tokens and private keys in their encrypted form. Such values only work on an instance that has the key it was encrypted with.</p>
+<p>Without encryption, the export contains them in plain text.</p>
 <h2 id="losing-or-changing-the-key">Losing or changing the key<a class="headerlink" href="#losing-or-changing-the-key" title="Permanent link">§</a></h2>
 <p>Warpgate will never refuse to start because of a missing key, so a lost key won't take it down. A node <strong>without</strong> the key still starts and works, but will not be able to connect to the affected targets.</p>
 <h2 id="rotating-the-key">Rotating the key<a class="headerlink" href="#rotating-the-key" title="Permanent link">§</a></h2>
@@ -345,6 +358,7 @@
 <li>On every node, set <code>WARPGATE_ENCRYPTION_KEY</code> to the <strong>new</strong> key and <code>WARPGATE_ENCRYPTION_KEY_OLD</code> to the <strong>previous</strong> value.</li>
 <li>Roll out the change.</li>
 <li>Once every running node reports the new key, Warpgate will re-encrypt all stored credentials with it.</li>
+<li>(If applicable) Update GitOps resource files to use credentials encrypted using the new key</li>
 <li>When the log reports the re-encryption is complete, remove <code>WARPGATE_ENCRYPTION_KEY_OLD</code> and roll out once more.</li>
 </ol>
 <p><code>WARPGATE_ENCRYPTION_KEY_OLD</code> supports a comma-separated list, in case multiple old keys are needed to decrypt existing values (e.g. a rotation was interrupted):</p>
@@ -385,7 +399,6 @@
   <div class="text-center">
       <a href="/imprint">Imprint</a>
   </div>
-  <script src="../search/main.js"></script>
 
 </body>
 
