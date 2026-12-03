@@ -61,6 +61,8 @@ nav:
       - sni.md
       - chaining.md
       - protocol-support.md
+  - Migrate:
+    - Migrating from Boundary CE: migrating-from-boundary.md
   - Compare:
     - Warpgate vs. Teleport: warpgate-vs-teleport.md
     - Warpgate vs. Boundary: warpgate-vs-boundary.md

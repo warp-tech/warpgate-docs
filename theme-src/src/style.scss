@@ -243,6 +243,17 @@ th, td {
   border-bottom: 1px solid rgba(255, 255, 255, 0.13);
 }
 
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 3px solid rgba(195, 224, 160, 0.45);
+  color: rgba(255, 255, 255, 0.75);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
 .production-review-cta {
   margin: 2.5rem 0;
   padding: clamp(1.35rem, 3vw, 2rem);

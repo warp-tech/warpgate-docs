@@ -10,6 +10,8 @@ Warpgate is an **open-source, self-hosted alternative to HashiCorp Boundary**. B
 !!! note
     Boundary Enterprise and HCP Boundary are actively developed (the Community Edition was archived in October 2026), and edition boundaries change over time. Treat the details below as a good-faith orientation, **last verified November 2026**, and check the [Boundary documentation](https://developer.hashicorp.com/boundary) for its current feature set.
 
+Running Boundary Community Edition today? See [Migrating from Boundary CE](migrating-from-boundary.md).
+
 ## At a glance
 
 | | Warpgate | Boundary |
