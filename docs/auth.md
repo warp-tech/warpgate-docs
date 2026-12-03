@@ -164,7 +164,7 @@ curl -H "x-warpgate-token: xyz" https://warpgate.acme.inc/@warpgate/api/info
 
 <div class="badge font-xs text-bg-warning mb-3">v0.31+</div>
 
-To globally limit which endpoints API tokens are allowed to call, you can list the allowed endpoints as `<METHOD> <path>` in the config file. `*` matches any method. In the path, `*` matches one segment and `**` any number of segments:
+To globally limit which Warpgate API endpoints tokens are allowed to call, you can list the allowed endpoints as `<METHOD> <path>` in the config file. `*` matches any method. In the path, `*` matches one segment and `**` any number of segments:
 
 ```yaml
 http:
