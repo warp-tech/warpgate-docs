@@ -24,7 +24,7 @@ You can browse the full current schema in your Warpgate admin UI under `Config` 
 * Names can point both at a resource in the files or at existing unmanaged resources in Warpgate.
 * Names are unique per resource kind. 
 * A target's protocol cannot change. 
-* Passwords, tokens and private keys can be either written inline in plaintext or as a [secret backend](secret-backends.md) reference (`secret://backend/mount/path#field`). 
+* Passwords, tokens and private keys can be written inline in plaintext, inline in the encrypted form, or as a [secret backend](secret-backends.md) reference (`secret://backend/mount/path#field`). 
 
 ## Ownership
 
@@ -45,7 +45,9 @@ To release a managed resource for manual editing, use `Managed by GitOps` > `Rel
 `Export unmanaged` under `Config` > `GitOps` creates a YAML file that describes all existing resources on this instance with `adopt_existing` already set. Using this file as a sync source will preserve your existing setup, making all resources managed without recreating them.  
 
 !!! warning
-    The export contains inline target credentials in plain text. The built-in admin role is not exported.
+    With [encryption at rest](encryption.md) enabled, the export contains inline credentials encrypted with this instance's key, so the file can only be synced into an instance that has the same key. Without encryption, they are exported in plain text.
+
+The built-in admin role is not exported.
 
 ## Sources
 
@@ -67,7 +69,12 @@ A CI pipeline can submit the complete set of files instead of having Warpgate fe
 
 The submitted files are the full desired state, not a patch: with deletion enabled, managed resources missing from the request are deleted.
 
-The calling user needs admin permissions to edit the configuration, targets and access roles.
+## Permissions
+
+GitOps has its own [admin role](roles.md#admin-roles) permission, `Configuration` > `Manage GitOps`. 
+
+!!! warning
+    A sync can create, change and delete any target, access role and SSH key, independently of other admin permissions. In this sense, `Manage GitOps` is a superuser permission.
 
 ## Checking files offline
 

@@ -237,10 +237,10 @@ figcaption {
   font-family: $font-family-sans-serif;
 }
 
-td {
-  padding-right: 1rem;
-  padding-bottom: .5rem;
+th, td {
+  padding: .5rem 1rem .5rem 0;
   vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
 }
 
 .production-review-cta {
