@@ -45,10 +45,6 @@
   {%- endfor %}
 
   <script>
-    window.base_url = '/' // for search
-  </script>
-
-  <script>
     window.op=window.op||function(){var n=[];return new Proxy(function(){arguments.length&&n.push([].slice.call(arguments))},{get:function(t,r){return"q"===r?n:function(){n.push([r].concat([].slice.call(arguments)))}} ,has:function(t,r){return"q"===r}}) }();
     window.op('init', {
       clientId: '5737fa73-0d53-42d4-baca-e67d0e445340',
@@ -67,8 +63,8 @@
     </a>
 
     {% if not page.meta.special %}
-      <form action="search.html" class="search-form d-none d-sm-inline-block">
-        <input class="form-control" name="q" id="mkdocs-search-query" type="text" placeholder="Search docs..." />
+      <form class="search-form d-none d-sm-inline-block">
+        <input class="form-control" id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Search docs..." />
       </form>
     {% else %}
       <div class="m-auto"></div>

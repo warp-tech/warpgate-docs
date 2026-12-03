@@ -4,6 +4,7 @@ import '@fortawesome/fontawesome-free/css/all.min.css'
 import './imported-theme/theme.dark.scss'
 import './style.scss'
 import './animations'
+import './search'
 
 const classRemapping = [
     { from: '.admonition.note', to: ['alert', 'alert-info'] },

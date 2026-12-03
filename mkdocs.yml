@@ -9,6 +9,7 @@ repo_url: https://github.com/warp-tech/warpgate
 theme:
   name: null
   custom_dir: "theme/"
+  search_index_only: true
 
   favicon: https://github.com/warp-tech/warpgate/raw/refs/heads/main/warpgate-web/public/assets/favicon.svg
 
