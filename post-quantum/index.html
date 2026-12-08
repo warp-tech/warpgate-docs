@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Post-quantum cryptography — Warpgate</title>
+  <link rel="icon" type="image/svg" href="/assets/favicon-B-qGPERB.svg">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Securely expose your internal services to the internet">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Post-quantum cryptography">
+  <meta property="og:description" content="Securely expose your internal services to the internet">
+  <meta property="og:url" content="https://warpgate.null.page/post-quantum/">
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:title" content="Post-quantum cryptography">
+  <meta name="twitter:description" content="Securely expose your internal services to the internet">
+  <link rel="canonical" href="https://warpgate.null.page/post-quantum/">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Warpgate",
+      "alternateName": "Warpgate",
+      "url": "https://warpgate.null.page/"
+    }
+  </script>
+
+  <script>
+    window.op=window.op||function(){var n=[];return new Proxy(function(){arguments.length&&n.push([].slice.call(arguments))},{get:function(t,r){return"q"===r?n:function(){n.push([r].concat([].slice.call(arguments)))}} ,has:function(t,r){return"q"===r}}) }();
+    window.op('init', {
+      clientId: '5737fa73-0d53-42d4-baca-e67d0e445340',
+      trackScreenViews: true,
+      trackOutgoingLinks: true,
+      trackAttributes: true,
+    });
+  </script>
+  <script src="https://openpanel.dev/op1.js" defer async></script>
+  <script type="module" crossorigin src="/assets/app-Dc9I6TeV.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-OJrZtC_O.css">
+</head>
+
+<body>
+  <header class="container text-nowrap">
+    <a href="/" class="me-auto" aria-label="Warpgate home">
+      <img class="logo" src="/assets/brand-dark-BgjQA_wK.svg" alt="Warpgate" />
+    </a>
+
+    
+      <form class="search-form d-none d-sm-inline-block">
+        <input class="form-control" id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Search docs..." />
+      </form>
+    
+
+    <a class="btn btn-link btn-sm ms-auto d-none d-md-inline-block" href="https://github.com/warp-tech/warpgate" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+    
+
+    <a class="btn btn-link btn-sm" href="/for-business">Warpgate for Business &rarr;</a>
+  </header>
+
+  <div id="mkdocs-search-results" class="container search-results"></div>
+
+  <div class="layout container">
+    
+    <div class="nav">
+      <h3 class="d-flex align-items-center">
+        <span class="nav-collapsible">Docs</span>
+        <!-- <button class="btn btn-link ms-auto nav-toggle">
+          <i class="fa-solid fa-list"></i>
+        </button> -->
+      </h3>
+      <ul class="nav-collapsible">
+        
+        
+        <li>
+          <a class="" href="../docs/">Home</a>
+        </li>
+        
+        
+        
+        <li>
+          <a class="" href="../for-business/">Warpgate for Business</a>
+        </li>
+        
+        
+        
+        <li>Getting started
+          <ul>
+            
+            <li>
+              <a class="" href="../getting-started/">Native</a>
+            </li>
+            
+            <li>
+              <a class="" href="../getting-started-on-docker/">Docker</a>
+            </li>
+            
+            <li>
+              <a class="" href="../getting-started-on-helm/">Helm</a>
+            </li>
+            
+            <li>
+              <a class="" href="../getting-started-on-kubernetes/">Kubernetes operator</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Adding targets
+          <ul>
+            
+            <li>
+              <a class="" href="../targets/ssh/">SSH</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/http/">HTTP</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/mysql/">MySQL</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/postgres/">PostgreSQL</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/kubernetes/">Kubernetes</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/rdp/">RDP</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/vnc/">VNC</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Access control
+          <ul>
+            
+            <li>
+              <a class="" href="../auth/">User authentication</a>
+            </li>
+            
+            <li>
+              <a class="" href="../roles/">User roles</a>
+            </li>
+            
+            <li>
+              <a class="" href="../tickets/">Access tickets</a>
+            </li>
+            
+            <li>
+              <a class="" href="../approvals/">Session approvals</a>
+            </li>
+            
+            <li>
+              <a class="" href="../otp/">One-time passwords (OTP)</a>
+            </li>
+            
+            <li>
+              <a class="" href="../sso/">Single sign-on (SSO)</a>
+            </li>
+            
+            <li>
+              <a class="" href="../ldap/">LDAP authentication</a>
+            </li>
+            
+            <li>
+              <a class="" href="../login-protection/">Login protection</a>
+            </li>
+            
+            <li>
+              <a class="" href="../recovering-access/">Recovering admin access</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Security
+          <ul>
+            
+            <li>
+              <a class="" href="../encryption/">Encrypting credentials at rest</a>
+            </li>
+            
+            <li>
+              <a class="text-success" href="./">Post-quantum cryptography</a>
+            </li>
+            
+            <li>
+              <a class="" href="../secret-backends/">Vault / OpenBao</a>
+            </li>
+            
+            <li>
+              <a class="" href="../custom-ca/">Custom root CAs</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Operations
+          <ul>
+            
+            <li>
+              <a class="" href="../production-checklist/">Production checklist</a>
+            </li>
+            
+            <li>
+              <a class="" href="../upgrading/">Upgrading</a>
+            </li>
+            
+            <li>
+              <a class="" href="../newsletter/">Staying in the loop</a>
+            </li>
+            
+            <li>
+              <a class="" href="../reverse-proxy/">Running behind a reverse proxy</a>
+            </li>
+            
+            <li>
+              <a class="" href="../clustering/">Running a cluster</a>
+            </li>
+            
+            <li>
+              <a class="" href="../recordings/">Session recordings</a>
+            </li>
+            
+            <li>
+              <a class="" href="../gitops/">GitOps</a>
+            </li>
+            
+            <li>
+              <a class="" href="../backup/">Backup and restore</a>
+            </li>
+            
+            <li>
+              <a class="" href="../systemd/">Installing as a systemd service</a>
+            </li>
+            
+            <li>
+              <a class="" href="../log-forwarding/">Log forwarding</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Advanced topics
+          <ul>
+            
+            <li>
+              <a class="" href="../http-domain-binding/">HTTP domain binding</a>
+            </li>
+            
+            <li>
+              <a class="" href="../sni/">TLS SNI</a>
+            </li>
+            
+            <li>
+              <a class="" href="../chaining/">Chaining Warpgate instances</a>
+            </li>
+            
+            <li>
+              <a class="" href="../protocol-support/">Protocol support</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Migrate
+          <ul>
+            
+            <li>
+              <a class="" href="../migrating-from-boundary/">Migrating from Boundary CE</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Compare
+          <ul>
+            
+            <li>
+              <a class="" href="../warpgate-vs-teleport/">Warpgate vs. Teleport</a>
+            </li>
+            
+            <li>
+              <a class="" href="../warpgate-vs-boundary/">Warpgate vs. Boundary</a>
+            </li>
+            
+            <li>
+              <a class="" href="../warpgate-vs-strongdm/">Warpgate vs. StrongDM</a>
+            </li>
+            
+            <li>
+              <a class="" href="../warpgate-vs-wallix/">Warpgate vs. WALLIX</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+      </ul>
+    </div>
+    
+
+    <main class="page-content">
+      <article>
+        <h1 id="post-quantum-cryptography">Post-quantum cryptography<a class="headerlink" href="#post-quantum-cryptography" title="Permanent link">§</a></h1>
+<div class="badge font-xs text-bg-warning mb-3">v0.32.0+</div>
+
+<p>Warpgate offers a way to gradually adopt post-quantum key exchange algorithms across the supported protocols, separately in the client-to-Warpgate and Warpgate-to-target directions.</p>
+<h2 id="accepted-algorithms">Accepted algorithms<a class="headerlink" href="#accepted-algorithms" title="Permanent link">§</a></h2>
+<ul>
+<li><strong>TLS</strong> (HTTP, Kubernetes, MySQL, PostgreSQL, RDP, VNC): TLS 1.3 with <code>X25519MLKEM768</code>, <code>SecP256r1MLKEM768</code>, <code>ML-KEM-768</code> or <code>ML-KEM-1024</code>, and <code>AES-256-GCM</code><sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> or <code>ChaCha20-Poly1305</code>.</li>
+<li><strong>SSH</strong>: <code>ML-KEM-768 + X25519</code>, <code>sntrup761 + X25519</code>, <code>ML-KEM-768 + NIST P-256</code> and <code>ML-KEM-1024 + NIST P-384</code>, and <code>chacha20-poly1305</code>, <code>AES256-GCM</code><sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup> or <code>AES256-CTR</code><sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</li>
+</ul>
+<p>Even without the policy enabled, Warpgate will negotiate post-quantum key exchange and a strong cipher whenever possible.</p>
+<h2 id="global-policy">Global policy<a class="headerlink" href="#global-policy" title="Permanent link">§</a></h2>
+<p><code>Config</code> &gt; <code>Cryptography</code> &gt; <code>Post-quantum only</code> offers switch per protocol and direction:</p>
+<p><img alt="" src="../images/pq.png" /></p>
+<ul>
+<li><strong>Clients</strong>: connections from browser and native protocol clients towards Warpgate.</li>
+<li><strong>Targets</strong>: connections from Warpgate's to targets of that protocol. The switch overrides a target-specific policy if it sets lower level. Warpgate does not support VNC over TLS, which is why the VNC switch is absent.</li>
+<li><strong>Services</strong>: Warpgate's own connections to the configured adjacent services. See below.</li>
+</ul>
+<p>Any changes apply to new connections only.</p>
+<h3 id="services">Services<a class="headerlink" href="#services" title="Permanent link">§</a></h3>
+<ul>
+<li><strong>LDAP</strong>: also forces TLS on for all connected servers.</li>
+<li><strong>SSO providers</strong>: OpenID requests and the Google Directory API for Google Workspace group sync.</li>
+<li><strong>Secret backends</strong>: Vault and OpenBao API. </li>
+<li><strong>Recording storage</strong>: S3 and Azure Blob Storage APIs. A custom non-HTTPS S3 endpoints will be refused.</li>
+<li><strong>AWS APIs</strong>: the EC2, EKS, RDS and STS calls behind IAM role authentication.</li>
+<li><strong>GitOps</strong>: fetching from a Git repository.</li>
+<li><strong>Analytics</strong>: the usage report, (if enabled).</li>
+</ul>
+<p>AWS and Azure credentials from the instance metadata service (IMDS) or a local credential agent are fetched over plain HTTP from a link-local or loopback address. </p>
+<p>Switching <strong>HTTP</strong> for clients or <strong>Recording storage</strong> on will also enforce, the <a href="../recordings/#playback-from-object-storage">served through Warpgate</a> option to ensure recordings are served from a Warpgate-controlled connection. </p>
+<h3 id="avoiding-an-admin-lockout">Avoiding an admin lockout<a class="headerlink" href="#avoiding-an-admin-lockout" title="Permanent link">§</a></h3>
+<p><strong>HTTP</strong> for clients cannot be activated if your own HTTPS connection does not support PQ key exchange.</p>
+<h2 id="per-target-crypto-level">Per-target crypto level<a class="headerlink" href="#per-target-crypto-level" title="Permanent link">§</a></h2>
+<p>The policy can also be activated for individual targets instead of an entire protocol in each individual target's settings under <code>Crypto level</code>.</p>
+<h2 id="protocol-requirements">Protocol requirements<a class="headerlink" href="#protocol-requirements" title="Permanent link">§</a></h2>
+<ul>
+<li><strong>SSH</strong>: OpenSSH 8.5 or newer. Before OpenSSH 9.0, <code>sntrup761x25519-sha512@openssh.com</code> has to be added to <code>KexAlgorithms</code> in <code>sshd_config</code>.</li>
+<li><strong>RDP</strong>: TLS 1.3 with <code>X25519MLKEM768</code> or <code>SecP256r1MLKEM768</code>. xrdp and FreeRDP built with OpenSSL 3.5 use it by default. Windows Server 2025 requires enabling them via <code>Enable-TlsEccCurve</code>. Enabling only <code>SecP384r1_MLKEM1024</code> is not enough. A Kerberos KDC has to be an <code>https://</code> KDC proxy. <code>tcp://</code>, <code>udp://</code> and <code>http://</code> KDCs will be refused.</li>
+</ul>
+<h2 id="post-quantum-ssh-keys">Post-quantum SSH keys<a class="headerlink" href="#post-quantum-ssh-keys" title="Permanent link">§</a></h2>
+<p>Warpgate also supports hybrid <code>ssh-mldsa44-ed25519</code> (ML-DSA-44 + Ed25519) SSH keys. </p>
+<ul>
+<li><strong>Host key</strong>: offered by default except for existing installs where it needs to be manually enabled in under <code>Config</code> &gt; <code>SSH</code> &gt; <code>Host keys</code>. This is to avoid breakage with clients that would report "unknown host key" due to a new host key type. OpenSSH handles this gracefully, but other clients may not.</li>
+<li><strong>Client key for targets</strong>: enabled by default except for existing installs.</li>
+</ul>
+<h2 id="cluster-peers">Cluster peers<a class="headerlink" href="#cluster-peers" title="Permanent link">§</a></h2>
+<p>Connections between <a href="../clustering/">cluster</a> nodes always use TLS 1.3 with X25519MLKEM768 and ML-DSA-65 node keys independently of the policy settings.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>CNSA 2.0 requires AES-256.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+      </article>
+
+      
+      <div class="d-flex">
+        
+          <a class="btn btn-secondary btn-prev" href="../encryption/">
+            &larr;
+            Encrypting credentials at rest
+            <br/>
+            <small class="text-muted">
+              Previous
+            </small>
+          </a>
+        
+
+        <!-- Next page -->
+        
+          <a class="btn btn-success btn-next ms-auto" href="../secret-backends/">
+            Vault / OpenBao
+            &rarr;
+            <br/>
+            <small class="text-muted">Next</small>
+          </a>
+        
+      </div>
+      
+    </main>
+  </div>
+
+  <hr class="mt-5" />
+
+  <div class="text-center">
+      <a href="/imprint">Imprint</a>
+  </div>
+
+</body>
+
+</html>

@@ -192,6 +192,30 @@
         
         
         
+        <li>Security
+          <ul>
+            
+            <li>
+              <a class="" href="../../encryption/">Encrypting credentials at rest</a>
+            </li>
+            
+            <li>
+              <a class="" href="../../post-quantum/">Post-quantum cryptography</a>
+            </li>
+            
+            <li>
+              <a class="" href="../../secret-backends/">Vault / OpenBao</a>
+            </li>
+            
+            <li>
+              <a class="" href="../../custom-ca/">Custom root CAs</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
         <li>Operations
           <ul>
             
@@ -220,14 +244,6 @@
             </li>
             
             <li>
-              <a class="" href="../../encryption/">Encrypting credentials at rest</a>
-            </li>
-            
-            <li>
-              <a class="" href="../../secret-backends/">Vault / OpenBao</a>
-            </li>
-            
-            <li>
               <a class="" href="../../gitops/">GitOps</a>
             </li>
             
@@ -241,10 +257,6 @@
             
             <li>
               <a class="" href="../../log-forwarding/">Log forwarding</a>
-            </li>
-            
-            <li>
-              <a class="" href="../../custom-ca/">Custom root CAs</a>
             </li>
             
           </ul>
@@ -471,8 +483,14 @@ c.wilde:staging-env@warpgate.acme.inc&#39;s password:
 
 <p>For interactive shell sessions, Warpgate will try to record the commands a user types as separate log entries for auditing. Detected commands appear tagged with <code>Shell command</code> entries in the session log.</p>
 <p>This is a <strong>heuristic audit aid, not a security boundary</strong>: it is impossible to prevent a user from purposely obscuring their inputs in an unlimited shell.</p>
-<h2 id="connecting-to-legacy-servers">Connecting to legacy servers<a class="headerlink" href="#connecting-to-legacy-servers" title="Permanent link">§</a></h2>
-<p>By default Warpgate only offers modern, secure key-exchange and encryption algorithms. To reach an older device that only supports legacy algorithms (SHA-1 key exchanges - DH group 1, DH group 14 and DH GEX (v0.31+) - AES-CBC/3DES, HMAC-SHA1, RSA-SHA1 or DSA), enable <strong>Allow insecure algorithms</strong>.</p>
+<h2 id="crypto-level">Crypto level<a class="headerlink" href="#crypto-level" title="Permanent link">§</a></h2>
+<p>The <code>Crypto level</code> of a target sets which algorithms Warpgate offers when connecting to it (v0.32.0+; older versions have a single <strong>Allow insecure algorithms</strong> switch, equivalent to <strong>Allow legacy algorithms</strong>):</p>
+<ul>
+<li><strong>Modern</strong> (default): current key exchanges, ciphers and MACs only.</li>
+<li><strong>Allow legacy algorithms</strong>: adds SHA-1 key exchanges (DH group 1, DH group 14 and DH GEX), AES-CBC/3DES, HMAC-SHA1, RSA-SHA1 and DSA, for older devices, in particular switches and routers.</li>
+<li><strong>Post-quantum key exchange only</strong> (see <a href="../../post-quantum/">post-quantum cryptography</a>): enforces hybrid post-quantum key exchanges (ML-KEM-768 + X25519, sntrup761 + X25519, ML-KEM + NIST P-256/P-384).</li>
+</ul>
+<p>Post-quantum key exchange needs OpenSSH 8.5 or newer on the target. Before OpenSSH 9.0, <code>sntrup761x25519-sha512@openssh.com</code> is not enabled by default and has to be added to <code>KexAlgorithms</code> in <code>sshd_config</code>.</p>
 <h3 id="up-next">Up next<a class="headerlink" href="#up-next" title="Permanent link">§</a></h3>
 <ul>
 <li><a href="../../auth/">User authentication</a></li>

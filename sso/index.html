@@ -192,6 +192,30 @@
         
         
         
+        <li>Security
+          <ul>
+            
+            <li>
+              <a class="" href="../encryption/">Encrypting credentials at rest</a>
+            </li>
+            
+            <li>
+              <a class="" href="../post-quantum/">Post-quantum cryptography</a>
+            </li>
+            
+            <li>
+              <a class="" href="../secret-backends/">Vault / OpenBao</a>
+            </li>
+            
+            <li>
+              <a class="" href="../custom-ca/">Custom root CAs</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
         <li>Operations
           <ul>
             
@@ -220,14 +244,6 @@
             </li>
             
             <li>
-              <a class="" href="../encryption/">Encrypting credentials at rest</a>
-            </li>
-            
-            <li>
-              <a class="" href="../secret-backends/">Vault / OpenBao</a>
-            </li>
-            
-            <li>
               <a class="" href="../gitops/">GitOps</a>
             </li>
             
@@ -241,10 +257,6 @@
             
             <li>
               <a class="" href="../log-forwarding/">Log forwarding</a>
-            </li>
-            
-            <li>
-              <a class="" href="../custom-ca/">Custom root CAs</a>
             </li>
             
           </ul>
@@ -413,6 +425,7 @@
 <p><strong>Authentik</strong>: assign a <em>Signing Key</em> (RSA or ECDSA) to the provider. Without one, Authentik falls back to signing ID tokens with <code>HS256</code> and serves an empty <code>{}</code> document at its JWKS endpoint, omitting the mandatory <code>keys</code> member. Warpgate rejects that document and login fails before the user is ever redirected, with <code>provider discovery error: Failed to parse server response</code>.</p>
 <p><strong>Oracle IDCS</strong> and other providers that host the discovery document apart from the issuer: set <code>discovery_url</code> (v0.31+) to the full URL of the discovery document. The document and the ID tokens must still name <code>issuer_url</code> as the issuer. <a href="#kubernetes-kubectl-login-via-sso">kubectl logins</a> discover from <code>issuer_url</code> and ignore this setting.</p>
 </blockquote>
+<p>Warpgate does not follow HTTP redirects from a provider (v0.32.0+). </p>
 <h3 id="domain-handling">Domain handling<a class="headerlink" href="#domain-handling" title="Permanent link">§</a></h3>
 <p>There are two possible ways Warpgate can handle SSO when it's servicing multiple domains. Consider the following setup:</p>
 <ul>

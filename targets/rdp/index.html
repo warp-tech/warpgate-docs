@@ -192,6 +192,30 @@
         
         
         
+        <li>Security
+          <ul>
+            
+            <li>
+              <a class="" href="../../encryption/">Encrypting credentials at rest</a>
+            </li>
+            
+            <li>
+              <a class="" href="../../post-quantum/">Post-quantum cryptography</a>
+            </li>
+            
+            <li>
+              <a class="" href="../../secret-backends/">Vault / OpenBao</a>
+            </li>
+            
+            <li>
+              <a class="" href="../../custom-ca/">Custom root CAs</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
         <li>Operations
           <ul>
             
@@ -220,14 +244,6 @@
             </li>
             
             <li>
-              <a class="" href="../../encryption/">Encrypting credentials at rest</a>
-            </li>
-            
-            <li>
-              <a class="" href="../../secret-backends/">Vault / OpenBao</a>
-            </li>
-            
-            <li>
               <a class="" href="../../gitops/">GitOps</a>
             </li>
             
@@ -241,10 +257,6 @@
             
             <li>
               <a class="" href="../../log-forwarding/">Log forwarding</a>
-            </li>
-            
-            <li>
-              <a class="" href="../../custom-ca/">Custom root CAs</a>
             </li>
             
           </ul>
@@ -382,6 +394,10 @@
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The target connection always uses TLS + CredSSP/NLA. By default Warpgate requires TLS 1.2 (Windows 10 / Server 2016 or newer, or any NLA/CredSSP server such as xrdp); for older hosts, pick a different <strong>Security level</strong> in the target's TLS settings (TLS 1.2 with legacy ciphers for Windows 8 / Server 2012, or TLS 1.0 for Windows Server 2008 R2 and older).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A <strong>Crypto level</strong> of post-quantum only (v0.32.0+, see <a href="../../post-quantum/">post-quantum key exchange</a>) needs a host that negotiates TLS 1.3 with X25519MLKEM768 or SecP256r1MLKEM768: xrdp and FreeRDP built with OpenSSL 3.5, or Windows Server 2025 with one of these groups enabled via <code>Enable-TlsEccCurve</code>; enabling only SecP384r1_MLKEM1024 is not enough. </p>
 </div>
 <h2 id="session-recording">Session recording<a class="headerlink" href="#session-recording" title="Permanent link">§</a></h2>
 <p>When session recording is enabled, RDP sessions are recorded as video and can be replayed from the Admin UI. Keyboard input recording can be disabled under <code>Config</code> &gt; <code>Recordings</code> (v0.29+) if capturing passwords is a concern.</p>

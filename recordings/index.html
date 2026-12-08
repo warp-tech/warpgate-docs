@@ -192,6 +192,30 @@
         
         
         
+        <li>Security
+          <ul>
+            
+            <li>
+              <a class="" href="../encryption/">Encrypting credentials at rest</a>
+            </li>
+            
+            <li>
+              <a class="" href="../post-quantum/">Post-quantum cryptography</a>
+            </li>
+            
+            <li>
+              <a class="" href="../secret-backends/">Vault / OpenBao</a>
+            </li>
+            
+            <li>
+              <a class="" href="../custom-ca/">Custom root CAs</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
         <li>Operations
           <ul>
             
@@ -220,14 +244,6 @@
             </li>
             
             <li>
-              <a class="" href="../encryption/">Encrypting credentials at rest</a>
-            </li>
-            
-            <li>
-              <a class="" href="../secret-backends/">Vault / OpenBao</a>
-            </li>
-            
-            <li>
               <a class="" href="../gitops/">GitOps</a>
             </li>
             
@@ -241,10 +257,6 @@
             
             <li>
               <a class="" href="../log-forwarding/">Log forwarding</a>
-            </li>
-            
-            <li>
-              <a class="" href="../custom-ca/">Custom root CAs</a>
             </li>
             
           </ul>
@@ -336,7 +348,7 @@
 <p>With S3 and Azure, a recording is written to a local scratch file while the session runs and uploaded when it ends. The scratch location defaults to <code>data/recordings-scratch</code> next to the config file. If that isn't writable - the config in <code>/etc</code>, Warpgate running as an unprivileged user - set <code>Local scratch directory</code> in the storage settings (S3: v0.30+, Azure: v0.31+). A relative path is resolved against the config file's directory.</p>
 <h3 id="playback-from-object-storage">Playback from object storage<a class="headerlink" href="#playback-from-object-storage" title="Permanent link">§</a></h3>
 <p>By default, the admin UI loads recordings straight from the bucket or container through a short-lived signed URL. This requires the browser to be able to reach the bucket directly and the bucket to carry a CORS rule (see below).</p>
-<p>Enable <code>Serve recordings through Warpgate</code> (v0.31+) to stream playback through Warpgate instead. This removes the requirement for a CORS rule, and works when the storage is only reachable from Warpgate, e.g. through a private endpoint.</p>
+<p>Enable <code>Serve recordings through Warpgate</code> (v0.31+) to stream playback through Warpgate instead. This removes the requirement for a CORS rule, and works when the storage is only reachable from Warpgate, e.g. through a private endpoint. The <a href="../post-quantum/#services">post-quantum policy</a> turns it on when it covers HTTP clients or recording storage.</p>
 <h3 id="s3-bucket-cors-policy">S3 bucket CORS policy<a class="headerlink" href="#s3-bucket-cors-policy" title="Permanent link">§</a></h3>
 <p>When playback isn't served through Warpgate, the bucket needs this CORS policy:</p>
 <div class="language-json highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #E6EDF3">[</span>
@@ -369,8 +381,8 @@
 
         <!-- Next page -->
         
-          <a class="btn btn-success btn-next ms-auto" href="../encryption/">
-            Encrypting credentials at rest
+          <a class="btn btn-success btn-next ms-auto" href="../gitops/">
+            GitOps
             &rarr;
             <br/>
             <small class="text-muted">Next</small>

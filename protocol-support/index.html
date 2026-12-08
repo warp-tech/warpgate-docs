@@ -192,6 +192,30 @@
         
         
         
+        <li>Security
+          <ul>
+            
+            <li>
+              <a class="" href="../encryption/">Encrypting credentials at rest</a>
+            </li>
+            
+            <li>
+              <a class="" href="../post-quantum/">Post-quantum cryptography</a>
+            </li>
+            
+            <li>
+              <a class="" href="../secret-backends/">Vault / OpenBao</a>
+            </li>
+            
+            <li>
+              <a class="" href="../custom-ca/">Custom root CAs</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
         <li>Operations
           <ul>
             
@@ -220,14 +244,6 @@
             </li>
             
             <li>
-              <a class="" href="../encryption/">Encrypting credentials at rest</a>
-            </li>
-            
-            <li>
-              <a class="" href="../secret-backends/">Vault / OpenBao</a>
-            </li>
-            
-            <li>
               <a class="" href="../gitops/">GitOps</a>
             </li>
             
@@ -241,10 +257,6 @@
             
             <li>
               <a class="" href="../log-forwarding/">Log forwarding</a>
-            </li>
-            
-            <li>
-              <a class="" href="../custom-ca/">Custom root CAs</a>
             </li>
             
           </ul>
@@ -321,9 +333,11 @@
 <h2 id="ssh">SSH<a class="headerlink" href="#ssh" title="Permanent link">§</a></h2>
 <ul>
 <li>Ciphers: <code>chacha20-poly1305</code>, AES256-GCM, AES256-CTR, AES192-CTR, AES128-CTR.</li>
-<li>Key exchanges: ML-KEM-768 + X25519 (post-quantum hybrid), Curve25519, DH GEX SHA-256, DH groups 14-18, ECDH NIST P-256/384/521.</li>
+<li>Key exchanges (<a href="../post-quantum/">post-quantum restriction</a>): ML-KEM-768 + X25519, sntrup761 + X25519, ML-KEM-768 + NIST P-256, ML-KEM-1024 + NIST P-384 (post-quantum hybrids), Curve25519, DH GEX SHA-256, DH groups 14-18, ECDH NIST P-256/384/521.</li>
 <li>Keys: <code>ssh-ed25519</code>, <code>ssh-rsa</code>, <code>rsa-sha2-512</code>, <code>rsa-sha2-256</code></li>
-<li>MACs: HMAC-SHA-256/512 with optional ETM (HMAC-SHA-1 only when "Allow insecure algorithms" is enabled on the target).</li>
+<li>Client keys for targets: Ed25519, RSA and (v0.32.0+) post-quantum <code>ssh-mldsa44-ed25519</code>. </li>
+<li>Host keys: Ed25519, RSA and (v0.32.0+) <code>ssh-mldsa44-ed25519</code> (ML-DSA-44 + Ed25519). </li>
+<li>MACs: HMAC-SHA-1/256/512 with optional ETM.</li>
 <li>Compression: none.</li>
 <li>✅ Tickets</li>
 <li>✅ 2FA</li>

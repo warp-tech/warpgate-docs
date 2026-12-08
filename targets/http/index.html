@@ -192,6 +192,30 @@
         
         
         
+        <li>Security
+          <ul>
+            
+            <li>
+              <a class="" href="../../encryption/">Encrypting credentials at rest</a>
+            </li>
+            
+            <li>
+              <a class="" href="../../post-quantum/">Post-quantum cryptography</a>
+            </li>
+            
+            <li>
+              <a class="" href="../../secret-backends/">Vault / OpenBao</a>
+            </li>
+            
+            <li>
+              <a class="" href="../../custom-ca/">Custom root CAs</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
         <li>Operations
           <ul>
             
@@ -220,14 +244,6 @@
             </li>
             
             <li>
-              <a class="" href="../../encryption/">Encrypting credentials at rest</a>
-            </li>
-            
-            <li>
-              <a class="" href="../../secret-backends/">Vault / OpenBao</a>
-            </li>
-            
-            <li>
               <a class="" href="../../gitops/">GitOps</a>
             </li>
             
@@ -241,10 +257,6 @@
             
             <li>
               <a class="" href="../../log-forwarding/">Log forwarding</a>
-            </li>
-            
-            <li>
-              <a class="" href="../../custom-ca/">Custom root CAs</a>
             </li>
             
           </ul>
@@ -331,6 +343,7 @@
 <li><strong>Target URL</strong>: the destination web service, including the protocol (<code>http://</code> or <code>https://</code>). If the URL has a path, opening the target from the homepage starts there (v0.31+).</li>
 <li><strong>TLS mode</strong>: whether to ignore, prefer or require TLS (overrides the URL's protocol).</li>
 <li><strong>Verify certificate</strong>: whether to reject untrusted certificates.</li>
+<li><strong>Crypto level</strong>: optionally restricts the connection to a <a href="../../post-quantum/">post-quantum key exchange</a> (v0.32.0+).</li>
 <li><strong>Bind to a domain</strong>: link this target to a specific sub-domain of the domain Warpgate is on - see <a href="../../http-domain-binding/">HTTP domain binding</a></li>
 </ul>
 <p>Example:</p>

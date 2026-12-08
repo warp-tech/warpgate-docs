@@ -192,6 +192,30 @@
         
         
         
+        <li>Security
+          <ul>
+            
+            <li>
+              <a class="" href="../encryption/">Encrypting credentials at rest</a>
+            </li>
+            
+            <li>
+              <a class="" href="../post-quantum/">Post-quantum cryptography</a>
+            </li>
+            
+            <li>
+              <a class="" href="../secret-backends/">Vault / OpenBao</a>
+            </li>
+            
+            <li>
+              <a class="" href="../custom-ca/">Custom root CAs</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
         <li>Operations
           <ul>
             
@@ -220,14 +244,6 @@
             </li>
             
             <li>
-              <a class="" href="../encryption/">Encrypting credentials at rest</a>
-            </li>
-            
-            <li>
-              <a class="" href="../secret-backends/">Vault / OpenBao</a>
-            </li>
-            
-            <li>
               <a class="" href="../gitops/">GitOps</a>
             </li>
             
@@ -241,10 +257,6 @@
             
             <li>
               <a class="" href="../log-forwarding/">Log forwarding</a>
-            </li>
-            
-            <li>
-              <a class="" href="../custom-ca/">Custom root CAs</a>
             </li>
             
           </ul>
@@ -347,6 +359,23 @@
 <li><strong>Auto-unlock after timeout</strong> - if enabled, locked accounts are released after the auto-unlock delay; otherwise they stay locked until an admin unlocks them.</li>
 <li><strong>Auto-unlock delay</strong> - how long an account stays locked when auto-unlock is enabled.</li>
 <li><strong>Exempt admins from lockout</strong> - users with an admin role are never locked out (enabled by default).</li>
+</ul>
+<h2 id="unauthenticated-connections">Unauthenticated connections<a class="headerlink" href="#unauthenticated-connections" title="Permanent link">§</a></h2>
+<div class="badge font-xs text-bg-warning mb-3">v0.32.0+</div>
+
+<p>SSH, MySQL, PostgreSQL, RDP and VNC connections are limited until they present a valid credential. This keeps idle or half-open connections from exhausting file descriptors and overloading the server. These limits are independent of the brute-force protection above.</p>
+<ul>
+<li><strong>Max per listener</strong> - when a listener is full, a new connection closes the oldest unauthenticated one. </li>
+<li><strong>Max per source address</strong> - further unauthenticated connections from that address are closed right after they are accepted.</li>
+<li><strong>Time to authenticate</strong> - a connection that has not presented a valid credential by then is closed (this does not counted as a failed login towards brute-force protection).</li>
+</ul>
+<p>Things to keep in mind:</p>
+<ul>
+<li>The first valid credential ends the limit. </li>
+<li>A login that waits only for web approval has 10 minutes to complete it.</li>
+<li>An IPv6 /56 counts as one source.</li>
+<li>With a load balancer, enable the PROXY protocol, otherwise all clients would count as the same source address.</li>
+<li>Tools that open many connections at once from one host (Ansible with a high <code>forks</code> value, a database connection pool warming up) can exceed a low per-source limit.</li>
 </ul>
 <h2 id="managing-blocks-and-lockouts">Managing blocks and lockouts<a class="headerlink" href="#managing-blocks-and-lockouts" title="Permanent link">§</a></h2>
 <p>Admins can review currently blocked IPs and locked users, and clear them manually, from the Admin UI.</p>
