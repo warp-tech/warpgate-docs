@@ -85,6 +85,9 @@ Once authenticated, Warpgate connects to the target and the desktop appears.
 !!! note
     The target connection always uses TLS + CredSSP/NLA. By default Warpgate requires TLS 1.2 (Windows 10 / Server 2016 or newer, or any NLA/CredSSP server such as xrdp); for older hosts, pick a different **Security level** in the target's TLS settings (TLS 1.2 with legacy ciphers for Windows 8 / Server 2012, or TLS 1.0 for Windows Server 2008 R2 and older).
 
+!!! note
+    A **Crypto level** of post-quantum only (v0.32.0+, see [post-quantum key exchange](../post-quantum.md)) needs a host that negotiates TLS 1.3 with X25519MLKEM768 or SecP256r1MLKEM768: xrdp and FreeRDP built with OpenSSL 3.5, or Windows Server 2025 with one of these groups enabled via `Enable-TlsEccCurve`; enabling only SecP384r1_MLKEM1024 is not enough. 
+
 ## Session recording
 
 When session recording is enabled, RDP sessions are recorded as video and can be replayed from the Admin UI. Keyboard input recording can be disabled under `Config` > `Recordings` (v0.29+) if capturing passwords is a concern.

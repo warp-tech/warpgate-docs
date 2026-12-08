@@ -42,6 +42,11 @@ nav:
       - ldap.md
       - login-protection.md
       - recovering-access.md
+  - Security:
+    - encryption.md
+    - post-quantum.md
+    - secret-backends.md
+    - custom-ca.md
   - Operations:
       - Production checklist: production-checklist.md
       - upgrading.md
@@ -49,13 +54,10 @@ nav:
       - reverse-proxy.md
       - clustering.md
       - recordings.md
-      - encryption.md
-      - secret-backends.md
       - gitops.md
       - backup.md
       - systemd.md
       - log-forwarding.md
-      - custom-ca.md
   - Advanced topics:
       - http-domain-binding.md
       - sni.md
@@ -76,6 +78,7 @@ plugins:
 markdown_extensions:
   - attr_list
   - md_in_html
+  - footnotes
   - pymdownx.blocks.caption
   - pymdownx.highlight:
       noclasses: true

@@ -28,7 +28,7 @@ With S3 and Azure, a recording is written to a local scratch file while the sess
 
 By default, the admin UI loads recordings straight from the bucket or container through a short-lived signed URL. This requires the browser to be able to reach the bucket directly and the bucket to carry a CORS rule (see below).
 
-Enable `Serve recordings through Warpgate` (v0.31+) to stream playback through Warpgate instead. This removes the requirement for a CORS rule, and works when the storage is only reachable from Warpgate, e.g. through a private endpoint.
+Enable `Serve recordings through Warpgate` (v0.31+) to stream playback through Warpgate instead. This removes the requirement for a CORS rule, and works when the storage is only reachable from Warpgate, e.g. through a private endpoint. The [post-quantum policy](post-quantum.md#services) turns it on when it covers HTTP clients or recording storage.
 
 ### S3 bucket CORS policy
 

@@ -18,6 +18,7 @@ Fill out the configuration:
 * **Target URL**: the destination web service, including the protocol (`http://` or `https://`). If the URL has a path, opening the target from the homepage starts there (v0.31+).
 * **TLS mode**: whether to ignore, prefer or require TLS (overrides the URL's protocol).
 * **Verify certificate**: whether to reject untrusted certificates.
+* **Crypto level**: optionally restricts the connection to a [post-quantum key exchange](../post-quantum.md) (v0.32.0+).
 * **Bind to a domain**: link this target to a specific sub-domain of the domain Warpgate is on - see [HTTP domain binding](../http-domain-binding.md)
 
 Example:

@@ -132,6 +132,8 @@ With a _Client ID_ and a _Client Secret_ in hand, you can add these to the Warpg
 
 > **Oracle IDCS** and other providers that host the discovery document apart from the issuer: set `discovery_url` (v0.31+) to the full URL of the discovery document. The document and the ID tokens must still name `issuer_url` as the issuer. [kubectl logins](#kubernetes-kubectl-login-via-sso) discover from `issuer_url` and ignore this setting.
 
+Warpgate does not follow HTTP redirects from a provider (v0.32.0+). 
+
 ### Domain handling
 
 There are two possible ways Warpgate can handle SSO when it's servicing multiple domains. Consider the following setup:

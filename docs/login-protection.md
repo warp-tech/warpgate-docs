@@ -38,6 +38,24 @@ In addition to IP blocking, Warpgate can lock individual user accounts after rep
 * **Auto-unlock delay** - how long an account stays locked when auto-unlock is enabled.
 * **Exempt admins from lockout** - users with an admin role are never locked out (enabled by default).
 
+## Unauthenticated connections
+
+<div class="badge font-xs text-bg-warning mb-3">v0.32.0+</div>
+
+SSH, MySQL, PostgreSQL, RDP and VNC connections are limited until they present a valid credential. This keeps idle or half-open connections from exhausting file descriptors and overloading the server. These limits are independent of the brute-force protection above.
+
+* **Max per listener** - when a listener is full, a new connection closes the oldest unauthenticated one. 
+* **Max per source address** - further unauthenticated connections from that address are closed right after they are accepted.
+* **Time to authenticate** - a connection that has not presented a valid credential by then is closed (this does not counted as a failed login towards brute-force protection).
+
+Things to keep in mind:
+
+* The first valid credential ends the limit. 
+* A login that waits only for web approval has 10 minutes to complete it.
+* An IPv6 /56 counts as one source.
+* With a load balancer, enable the PROXY protocol, otherwise all clients would count as the same source address.
+* Tools that open many connections at once from one host (Ansible with a high `forks` value, a database connection pool warming up) can exceed a low per-source limit.
+
 ## Managing blocks and lockouts
 
 Admins can review currently blocked IPs and locked users, and clear them manually, from the Admin UI.

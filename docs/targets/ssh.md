@@ -195,9 +195,17 @@ For interactive shell sessions, Warpgate will try to record the commands a user 
 
 This is a **heuristic audit aid, not a security boundary**: it is impossible to prevent a user from purposely obscuring their inputs in an unlimited shell.
 
-## Connecting to legacy servers
+## Crypto level
 
-By default Warpgate only offers modern, secure key-exchange and encryption algorithms. To reach an older device that only supports legacy algorithms (SHA-1 key exchanges - DH group 1, DH group 14 and DH GEX (v0.31+) - AES-CBC/3DES, HMAC-SHA1, RSA-SHA1 or DSA), enable **Allow insecure algorithms**.
+The `Crypto level` of a target sets which algorithms Warpgate offers when connecting to it (v0.32.0+; older versions have a single **Allow insecure algorithms** switch, equivalent to **Allow legacy algorithms**):
+
+* **Modern** (default): current key exchanges, ciphers and MACs only.
+* **Allow legacy algorithms**: adds SHA-1 key exchanges (DH group 1, DH group 14 and DH GEX), AES-CBC/3DES, HMAC-SHA1, RSA-SHA1 and DSA, for older devices, in particular switches and routers.
+* **Post-quantum key exchange only** (see [post-quantum cryptography](../post-quantum.md)): enforces hybrid post-quantum key exchanges (ML-KEM-768 + X25519, sntrup761 + X25519, ML-KEM + NIST P-256/P-384).
+
+Post-quantum key exchange needs OpenSSH 8.5 or newer on the target. Before OpenSSH 9.0, `sntrup761x25519-sha512@openssh.com` is not enabled by default and has to be added to `KexAlgorithms` in `sshd_config`.
+
+
 
 ### Up next
 

@@ -18,6 +18,7 @@ description: A pre-launch checklist for self-hosting Warpgate - TLS, SSO, roles,
 - [ ] Behind a reverse proxy: forward `Host` and `X-Forwarded-Proto`, and set `http.trust_x_forwarded_headers` (see [running behind a reverse proxy](reverse-proxy.md))
 - [ ] Behind a TCP load balancer: enable the [PROXY protocol](reverse-proxy.md#tcp-proxy-protocol) per listener
 - [ ] Mount your internal [root CAs](custom-ca.md) if target certificates use a private CA
+- [ ] Optionally restrict clients and targets to a [post-quantum key exchange](post-quantum.md)
 
 ## Identity and access
 
