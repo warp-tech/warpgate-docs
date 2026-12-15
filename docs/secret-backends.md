@@ -42,7 +42,7 @@ The vault must use Azure RBAC. Grant Warpgate's identity, on the vault:
 * `Key Vault Secrets User` to read secrets
 * `Key Vault Crypto User` to [sign SSH certificates](targets/ssh.md#ssh-certificates-signed-by-an-azure-key-vault-key) with a key
 
-If the vault firewall is on, allow Warpgate's outbound IP or use a private endpoint. Use the `Health` button to check the setup.
+If the vault firewall is on, allow Warpgate's outbound IP or use a private endpoint. The backend list shows a `Healthy` or `Unhealthy` badge for each backend, checked each time the list is opened.
 
 For Azure Key Vault, `Allowed path prefixes` lists secret and key names. A secret reference is `[name]`, optionally followed by `/[version]`. Without a version, the current one is read.
 
