@@ -34,6 +34,7 @@ Choose `Azure Key Vault` as the backend type and enter the vault URI, e.g. `http
 * **Managed identity** - when Warpgate runs on an Azure VM or App Service. Leave the client ID empty for the system-assigned identity.
 * **Workload identity (AKS)** - read from `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_FEDERATED_TOKEN_FILE`, which the AKS workload identity webhook sets.
 * **Service principal** - tenant ID, client ID and client secret. The only option outside Azure, and the only one that stores a credential in Warpgate.
+* **Azure CLI (development)** - the session of the user running Warpgate, from `az login`. For a workstation only: it is not a service identity and expires with the login.
 
 The two identity modes store no credential in Warpgate. Prefer them when Warpgate runs in Azure.
 
@@ -42,9 +43,15 @@ The vault must use Azure RBAC. Grant Warpgate's identity, on the vault:
 * `Key Vault Secrets User` to read secrets
 * `Key Vault Crypto User` to [sign SSH certificates](targets/ssh.md#ssh-certificates-signed-by-an-azure-key-vault-key) with a key
 
-If the vault firewall is on, allow Warpgate's outbound IP or use a private endpoint. The backend list shows a `Healthy` or `Unhealthy` badge for each backend, checked each time the list is opened.
+If the vault firewall is on, allow Warpgate's outbound IP or use a private endpoint. The backend list shows a badge for each backend, checked each time the list is opened:
+
+* `Healthy` - Warpgate reached the vault and listed its secrets.
+* `Reachable, not authorised` - the vault answered but refused to list secrets. This is expected when the identity holds roles on single secrets or keys only. References to those still resolve, so check one with a target before treating it as broken.
+* `Unhealthy` - the vault could not be reached or refused to sign Warpgate in. The reason is shown next to the badge.
 
 For Azure Key Vault, `Allowed path prefixes` lists secret and key names. A secret reference is `[name]`, optionally followed by `/[version]`. Without a version, the current one is read.
+
+Secrets and signing keys share this one list, because Key Vault keeps them in separate namespaces that can use the same name. Allowing `ssh-ca` allows both the key `ssh-ca` and a secret named `ssh-ca`. Give them different names if you need them apart.
 
 ## Referencing a secret
 
