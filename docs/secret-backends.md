@@ -76,7 +76,7 @@ An item is allowed if the prefixes are empty and no tag is set, **or** a prefix 
 
 <div class="badge font-xs text-bg-warning mb-3">v0.33+</div>
 
-`Preview what is allowed` in the backend dialog lists the secrets, keys, KV v2 entries and SSH roles the backend can see, split into those the prefixes and tags allow and those they hide, with their tags. It works on the form as it stands, before saving, so a filter can be tried first. If the secret is left blank when editing a saved backend, the stored one is used, as when saving. Disabled and expired items are marked.
+`Preview what is allowed` in the backend dialog lists the secrets, keys, KV v2 entries and SSH roles the backend can see, split into those the prefixes and tags allow and those they hide, with their tags. It works on the form as it stands, before saving, so a filter can be tried first. A preview connects to the address in the form with the credentials in the form, just as creating the backend and its health check would. A backend that signs in with an identity of Warpgate's own, such as a Kubernetes service account or an Azure managed identity, can only be previewed at its saved address. If the secret is left blank when editing a saved backend, the stored one is used, as when saving. Disabled and expired items are marked.
 
 * Up to 500 items are shown; a note says when there are more.
 * Only names, tags and state are shown, never a value.
