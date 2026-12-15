@@ -83,11 +83,11 @@ EOF
 * Extensions come from the role. `permit-pty` is required for interactive PTY sessions, and port forwarding needs `permit-port-forwarding`.
 * Warpgate asks for a 5-minute certificate, so a `max_ttl` on the role must be at least `5m`
 
-The backend's token needs `update` on `ssh/sign/warpgate`. If the backend has [allowed path prefixes](../secret-backends.md#connecting-a-backend), one of them must cover `ssh/sign/warpgate`.
+The backend's token needs `update` on `ssh/sign/warpgate`. If the backend has [allowed path prefixes](../secret-backends.md#connecting-a-backend), one of them must cover `ssh/sign/warpgate`. Signing roles have no tags, so [allowed tags](../secret-backends.md#allowing-items-by-tag) cannot allow one.
 
 On each target, [trust the CA](#trusting-the-ca-on-the-target) using its public key from `vault read -field=public_key ssh/config/ca`.
 
-Then choose `Certificate signed by a secret backend's SSH CA` as the target's authentication and enter the mount and role.
+Then choose `Certificate signed by a secret backend's SSH CA` as the target's authentication and enter the mount and role. Both fields suggest the SSH engines and roles the backend lists and allows; type them if it can't list.
 
 ### SSH certificates signed by an Azure Key Vault key
 
@@ -116,7 +116,7 @@ az role assignment create --role "Key Vault Crypto User" \
   --scope "$(az keyvault show -n my-vault --query id -o tsv)/keys/warpgate-ssh-ca"
 ```
 
-If the backend has [allowed path prefixes](../secret-backends.md#azure-key-vault), one of them must be the key name.
+If the backend has [allowed path prefixes](../secret-backends.md#azure-key-vault), one of them must be the key name, or the key must carry one of its [allowed tags](../secret-backends.md#allowing-items-by-tag). Changing a key's tags needs `Key Vault Crypto Officer`, and lets whoever holds it make the key available to Warpgate.
 
 **3. Export the public key** in OpenSSH format:
 
@@ -131,7 +131,7 @@ Note the fingerprint. `sshd` logs it on every login signed by this CA.
 
 **4. Configure the target.** On each target, [trust the CA](#trusting-the-ca-on-the-target) using `warpgate_ca.pub`. On Azure VMs without SSH access yet, `az vm run-command invoke --command-id RunShellScript` can apply it. The VM itself never contacts Key Vault.
 
-**5. Configure Warpgate.** Choose `Certificate signed by a secret backend's SSH CA` as the target's authentication, select the Azure Key Vault backend and enter the key name. In a GitOps file:
+**5. Configure Warpgate.** Choose `Certificate signed by a secret backend's SSH CA` as the target's authentication, select the Azure Key Vault backend and enter the key name. The field suggests the signing keys the backend allows, and refreshes when you change the backend. In a GitOps file:
 
 ```yaml
 apiVersion: warpgate/v1
