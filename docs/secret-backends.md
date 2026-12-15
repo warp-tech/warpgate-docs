@@ -1,15 +1,15 @@
 ---
-title: Vault / OpenBao
-description: Fetch target passwords, SSH keys and Kubernetes tokens from HashiCorp Vault or OpenBao at connection time instead of storing them in Warpgate, or have them sign a short-lived SSH certificate per connection.
+title: Vault / OpenBao / Azure Key Vault
+description: Fetch target passwords, SSH keys and Kubernetes tokens from HashiCorp Vault, OpenBao or Azure Key Vault at connection time instead of storing them in Warpgate, or have them sign a short-lived SSH certificate per connection.
 ---
 
 # Secret backends
 
 <div class="badge font-xs text-bg-warning mb-3">v0.30+</div>
 
-Instead of storing target credentials in its own database, Warpgate can fetch them from **HashiCorp Vault** compatible secret stores (e.g. **OpenBao**) when a session is opened. Warpgate stores only a *reference* to the secret in its configuration. The value is read from the backend at connection time and never saved or shown.
+Instead of storing target credentials in its own database, Warpgate can fetch them from **HashiCorp Vault** compatible secret stores (e.g. **OpenBao**) or from **Azure Key Vault** when a session is opened. Warpgate stores only a *reference* to the secret in its configuration. The value is read from the backend at connection time and never saved or shown.
 
-A backend's SSH secrets engine can also [sign SSH certificates](targets/ssh.md#ssh-certificates-signed-by-vault-openbao), so that the target SSH server can trust a CA instead of a stored service account credential.
+A backend's SSH secrets engine, or a key in Azure Key Vault, can also [sign SSH certificates](targets/ssh.md#ssh-certificates-signed-by-vault-openbao), so that the target SSH server can trust a CA instead of a stored service account credential.
 
 Backends are managed under `Config` > `Secret backends`. 
 
@@ -25,9 +25,32 @@ Vault Enterprise and OpenBao namespaces are supported. Secret references can onl
 
 `Allowed path prefixes` limits the prefixes that may be referenced: `[mount]/[path]` for secret references and `[mount]/sign/[role]` for [SSH certificate signing](targets/ssh.md#ssh-certificates-signed-by-vault-openbao). If left empty, anything is allowed.
 
+### Azure Key Vault
+
+<div class="badge font-xs text-bg-warning mb-3">v0.33+</div>
+
+Choose `Azure Key Vault` as the backend type and enter the vault URI, e.g. `https://my-vault.vault.azure.net/`. Warpgate signs in to Entra ID with one of:
+
+* **Managed identity** - when Warpgate runs on an Azure VM or App Service. Leave the client ID empty for the system-assigned identity.
+* **Workload identity (AKS)** - read from `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_FEDERATED_TOKEN_FILE`, which the AKS workload identity webhook sets.
+* **Service principal** - tenant ID, client ID and client secret. The only option outside Azure, and the only one that stores a credential in Warpgate.
+
+The two identity modes store no credential in Warpgate. Prefer them when Warpgate runs in Azure.
+
+The vault must use Azure RBAC. Grant Warpgate's identity, on the vault:
+
+* `Key Vault Secrets User` to read secrets
+* `Key Vault Crypto User` to [sign SSH certificates](targets/ssh.md#ssh-certificates-signed-by-an-azure-key-vault-key) with a key
+
+If the vault firewall is on, allow Warpgate's outbound IP or use a private endpoint. Use the `Health` button to check the setup.
+
+For Azure Key Vault, `Allowed path prefixes` lists secret and key names. A secret reference is `[name]`, optionally followed by `/[version]`. Without a version, the current one is read.
+
 ## Referencing a secret
 
 To use a referenced secret for a target login, click `Use secret backend` next to the password or PK field and choose the backend, secret path and field.
+
+Azure Key Vault secrets hold a single value, so the field is optional. If the secret holds a JSON object, a field picks one of its keys. For example, field `password` reads `s3cr3t` from `{"username": "deploy", "password": "s3cr3t"}`.
 
 References work for:
 
@@ -42,7 +65,7 @@ References work for:
 
 ## Encryption at rest
 
-The backend's own auth credentials (token or AppRole secret ID) are stored in Warpgate's database and are covered by [encryption at rest](encryption.md). References are not secret and are stored as-is.
+The backend's own auth credentials (token, AppRole secret ID or Azure client secret) are stored in Warpgate's database and are covered by [encryption at rest](encryption.md). References are not secret and are stored as-is.
 
 ### Up next
 
