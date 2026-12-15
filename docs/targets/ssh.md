@@ -83,15 +83,103 @@ EOF
 * Extensions come from the role. `permit-pty` is required for interactive PTY sessions, and port forwarding needs `permit-port-forwarding`.
 * Warpgate asks for a 5-minute certificate, so a `max_ttl` on the role must be at least `5m`
 
-The backend's token needs `update` on `ssh/sign/warpgate`. If the backend has [allowed path prefixes](../secret-backends.md#connecting-a-backend), one of them must cover `ssh/sign/warpgate`.
+The backend's token needs `update` on `ssh/sign/warpgate`. If the backend has [allowed path prefixes](../secret-backends.md#connecting-a-backend), one of them must cover `ssh/sign/warpgate`. Signing roles have no tags, so [allowed tags](../secret-backends.md#allowing-items-by-tag) cannot allow one.
 
-On each target, add the CA's public key (`vault read -field=public_key ssh/config/ca`) to the CA keys file and reload sshd:
+On each target, [trust the CA](#trusting-the-ca-on-the-target) using its public key from `vault read -field=public_key ssh/config/ca`.
+
+Then choose `Certificate signed by a secret backend's SSH CA` as the target's authentication and enter the mount and role. Both fields suggest the SSH engines and roles the backend lists and allows; type them if it can't list.
+
+### SSH certificates signed by an Azure Key Vault key
+
+<div class="badge font-xs text-bg-warning mb-3">v0.33+</div>
+
+With an [Azure Key Vault backend](../secret-backends.md#azure-key-vault), the CA is a key in the vault. Warpgate builds a certificate for each connection and Key Vault signs it, so the CA private key never leaves the vault.
+
+* Certificates are valid for 10 minutes, starting 5 minutes in the past to allow for clock drift.
+* The key ID is `warpgate:<username>:<session ID>`, as with Vault.
+* The principal is the target's `username`.
+* Extensions are `permit-pty` and `permit-port-forwarding`.
+* Supported keys: EC P-256, P-384 and P-521, and RSA (signed with `rsa-sha2-512`).
+
+**1. Create the CA key** (needs `Key Vault Crypto Officer` on the vault, only for this step):
+
+```
+az keyvault key create --vault-name my-vault --name warpgate-ssh-ca \
+  --kty EC --curve P-256 --ops sign verify
+```
+
+**2. Allow Warpgate to sign.** Grant Warpgate's identity `Key Vault Crypto User` on the vault. It can then sign and read the public key, but cannot export, change or delete the key. To limit it to this key alone, grant the role on the key instead of the vault:
+
+```
+az role assignment create --role "Key Vault Crypto User" \
+  --assignee <warpgate identity object or client ID> \
+  --scope "$(az keyvault show -n my-vault --query id -o tsv)/keys/warpgate-ssh-ca"
+```
+
+If the backend has [allowed path prefixes](../secret-backends.md#azure-key-vault), one of them must be the key name, or the key must carry one of its [allowed tags](../secret-backends.md#allowing-items-by-tag). Changing a key's tags needs `Key Vault Crypto Officer`, and lets whoever holds it make the key available to Warpgate.
+
+**3. Export the public key** in OpenSSH format:
+
+```
+az keyvault key download --vault-name my-vault --name warpgate-ssh-ca \
+  --encoding PEM --file warpgate_ca.pem
+ssh-keygen -i -m PKCS8 -f warpgate_ca.pem > warpgate_ca.pub
+ssh-keygen -lf warpgate_ca.pub
+```
+
+Note the fingerprint. `sshd` logs it on every login signed by this CA.
+
+**4. Configure the target.** On each target, [trust the CA](#trusting-the-ca-on-the-target) using `warpgate_ca.pub`. On Azure VMs without SSH access yet, `az vm run-command invoke --command-id RunShellScript` can apply it. The VM itself never contacts Key Vault.
+
+**5. Configure Warpgate.** Choose `Certificate signed by a secret backend's SSH CA` as the target's authentication, select the Azure Key Vault backend and enter the key name. The field suggests the signing keys the backend allows, and refreshes when you change the backend. In a GitOps file:
+
+```yaml
+apiVersion: warpgate/v1
+kind: Target
+metadata:
+  name: my-azure-vm
+spec:
+  options:
+    ssh:
+      host: 10.0.0.4
+      username: azureuser
+      auth:
+        kind: certificate
+        backend: my-vault
+        role: warpgate-ssh-ca
+```
+
+Warpgate always signs with the key's current version. After rotating the key, add the new public key to the targets before removing the old one.
+
+### Trusting the CA on the target
+
+Add the CA public key to a file, one key per line. Keep the previous key during a CA rotation:
+
+```
+install -m 644 warpgate_ca.pub /etc/ssh/warpgate_ca.pub
+```
+
+Point `sshd` at it in a drop-in file such as `/etc/ssh/sshd_config.d/50-warpgate.conf`:
 
 ```
 TrustedUserCAKeys /etc/ssh/warpgate_ca.pub
 ```
 
-Then choose `Certificate signed by a secret backend's SSH CA` as the target's authentication and enter the mount and role.
+Then check and reload. The unit is `sshd` on RHEL-based systems:
+
+```
+sshd -t && systemctl reload ssh
+sshd -T | grep -i trustedusercakeys
+```
+
+!!! warning "Only the first `TrustedUserCAKeys` counts"
+    `sshd` uses the first value it reads for each option and ignores later ones. Files in `sshd_config.d/` are read where `sshd_config` includes them, which is usually at the top, so a `TrustedUserCAKeys` line already set there overrides one added at the end of `sshd_config`. `sshd -T` shows the value in effect.
+
+By default the certificate's principal must equal the login user. To map principals differently, see `AuthorizedPrincipalsFile` in `sshd_config(5)`. `ssh-keygen -lf /etc/ssh/warpgate_ca.pub` on the target must show the same fingerprint as the CA. A successful login is logged with that fingerprint:
+
+```
+Accepted publickey for azureuser from 10.0.0.5 port 52144 ssh2: ED25519-CERT SHA256:[...] ID warpgate:c.wilde:3f6c[...] (serial 5033[...]) CA ECDSA SHA256:[...]
+```
 
 ### Password authentication
 
