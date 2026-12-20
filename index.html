@@ -77,7 +77,6 @@
             <p class="lead subtitle">No client app.</p>
             <div class="buttons d-flex flex-column align-items-start">
                 <a class="btn btn-success d-block" href="/getting-started-on-docker">Get started with Docker &rarr;</a>
-
                 <a class="btn btn-secondary d-block" href="/getting-started">Get started (native) &rarr;</a>
             </div>
         </div>
@@ -85,6 +84,37 @@
             <div id="animation-container-home"></div>
         </div>
     </div>
+
+    <section class="trust-strip" aria-label="Made in the EU, used by">
+      <div>
+          <div class="d-flex align-items-center mb-3">
+              <h4>Used by</h4>
+              <small class="text-muted ms-auto opacity-50">logos used with explicit permission</small>
+          </div>
+          <ul class="customer-logos">
+              <li><a target="_blank" href="https://www.ufz.de/"><img class="mono" src="./images/customers/ufz.png" alt="UFZ Helmholtz Centre for Environmental Research" /><small>Environmental research centre</small></a></li>
+              <li><a target="_blank" href="https://zerodha.com/"><img class="mono" src="./images/customers/zerodha.svg" alt="Zerodha" /><small>Online stock brokerage</small></a></li>
+              <li><a target="_blank" href="https://globalcyberalliance.org/"><img class="mono" src="./images/customers/gca.svg" alt="Global Cyber Alliance" /><small>Internet security nonprofit</small></a></li>
+              <li><img class="mono" src="./images/customers/undisclosed-1.png" /><small>Warehouse automation provider</small></li>
+              <li><img class="mono" src="./images/customers/undisclosed-6.png" /><small>Government IT security office</small></li>
+              <li><a target="_blank" href="https://www.sarenet.es/"><img class="mono" src="./images/customers/sarenet.png" alt="Sarenet" /><small>Business ISP and cloud</small></a></li>
+              <li><img class="mono" src="./images/customers/undisclosed-3.png" /><small>Government ID verificator</small></li>
+              <li><img class="mono" src="./images/customers/undisclosed-5.png" /><small>EU university</small></li>
+              <li><a target="_blank" href="https://www.sanfytech.com/en"><img class="mono" src="./images/customers/sanfytech.svg" alt="Sanfytech" /><small>Software development agency</small></a></li>
+              <li><img class="mono" src="./images/customers/undisclosed-2.png" /><small>Major water supply operator</small></li>
+              <li><img class="mono" src="./images/customers/undisclosed-4.png" /><small>Major payment processor</small></li>
+              <li><div class="mono installations">2200+</div><small>self-reported production clusters</small></li>
+          </ul>
+      </div>
+      <div class="trust-separator" aria-hidden="true"></div>
+      <div class="made-in-eu">
+          <svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true">
+              <defs><polygon id="eu-star" fill="currentColor" points="0.00,-3.60 0.81,-1.11 3.42,-1.11 1.31,0.42 2.12,2.91 0.00,1.38 -2.12,2.91 -1.31,0.42 -3.42,-1.11 -0.81,-1.11"/></defs>
+              <use href="#eu-star" x="30.00" y="8.00"/><use href="#eu-star" x="41.00" y="10.95"/><use href="#eu-star" x="49.05" y="19.00"/><use href="#eu-star" x="52.00" y="30.00"/><use href="#eu-star" x="49.05" y="41.00"/><use href="#eu-star" x="41.00" y="49.05"/><use href="#eu-star" x="30.00" y="52.00"/><use href="#eu-star" x="19.00" y="49.05"/><use href="#eu-star" x="10.95" y="41.00"/><use href="#eu-star" x="8.00" y="30.00"/><use href="#eu-star" x="10.95" y="19.00"/><use href="#eu-star" x="19.00" y="10.95"/>
+          </svg>
+          <span>Sovereign software<br/>Made in EU</span>
+      </div>
+    </section>
 
     <div class="row home-block">
         <div class="col col-lg-6">
@@ -405,6 +435,88 @@ $ ssh c.wilde:staging-env@warpgate.acme.inc
 
     .title {
         font-size: 1.5rem;
+    }
+
+    .jumbo-row {
+        margin-bottom: 4rem;
+    }
+
+    .trust-strip {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        margin-bottom: 8rem;
+    }
+
+    .made-in-eu {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-shrink: 0;
+        color: #fff;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .trust-separator {
+        align-self: stretch;
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .customer-logos {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 2rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 1.25rem;
+        font-weight: 600;
+        opacity: 0.7;
+    }
+
+    .customer-logos img {
+        display: block;
+        height: 1.6rem;
+        width: auto;
+    }
+
+    .customer-logos .mono {
+        width: 13rem;
+        height: 2.75rem;
+    }
+
+    .customer-logos img.mono {
+        filter: brightness(0) invert(1);
+        object-fit: contain;
+        object-position: left;
+    }
+
+    .customer-logos .installations {
+        font-size: 2rem;
+    }
+
+
+    @media (max-width: 767px) {
+        .trust-strip {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .trust-separator {
+            align-self: stretch;
+            border-left: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    }
+
+    .customer-logos small {
+        display: block;
+        margin-top: 0.4rem;
+        font-size: 0.8rem;
+        font-weight: 400;
     }
 
     .home-block {

@@ -416,11 +416,6 @@
 <td>Users hold roles directly. There is no separate group object.</td>
 </tr>
 <tr>
-<td>Role with grants</td>
-<td>Access role assigned to targets, plus admin roles</td>
-<td>See <a href="#what-does-not-map">what does not map</a>.</td>
-</tr>
-<tr>
 <td><code>boundary connect</code>, Boundary Desktop</td>
 <td>The user's own client</td>
 <td>Users connect to Warpgate with <code>user:target</code> as the username.</td>
@@ -442,7 +437,7 @@
 <p><strong>Target aliases.</strong> A target has exactly one name. Rename targets to what users already know where you can.</p>
 <p><strong>Session limits.</strong> There is no per-target connection limit and no maximum session duration. Warpgate has:</p>
 <ul>
-<li>An SSH inactivity timeout (<code>ssh.inactivity_timeout</code> in the config file) and a per-target idle timeout for PostgreSQL.</li>
+<li>An SSH inactivity timeout (<code>Config</code> &gt; <code>SSH</code>, shorter per target) and a per-target idle timeout for PostgreSQL.</li>
 <li>Bandwidth limits, set globally, per user or per target.</li>
 <li>Time-limited role grants: a user's role assignment can carry an expiry.</li>
 <li><a href="../tickets/">Tickets</a> with an expiry and a use count.</li>

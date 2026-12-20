@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Leaf nodes — Warpgate</title>
+  <link rel="icon" type="image/svg" href="/assets/favicon-B-qGPERB.svg">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Securely expose your internal services to the internet">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leaf nodes">
+  <meta property="og:description" content="Securely expose your internal services to the internet">
+  <meta property="og:url" content="https://warpgate.null.page/leaf-nodes/">
+  
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="twitter:title" content="Leaf nodes">
+  <meta name="twitter:description" content="Securely expose your internal services to the internet">
+  <link rel="canonical" href="https://warpgate.null.page/leaf-nodes/">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Warpgate",
+      "alternateName": "Warpgate",
+      "url": "https://warpgate.null.page/"
+    }
+  </script>
+
+  <script>
+    window.op=window.op||function(){var n=[];return new Proxy(function(){arguments.length&&n.push([].slice.call(arguments))},{get:function(t,r){return"q"===r?n:function(){n.push([r].concat([].slice.call(arguments)))}} ,has:function(t,r){return"q"===r}}) }();
+    window.op('init', {
+      clientId: '5737fa73-0d53-42d4-baca-e67d0e445340',
+      trackScreenViews: true,
+      trackOutgoingLinks: true,
+      trackAttributes: true,
+    });
+  </script>
+  <script src="https://openpanel.dev/op1.js" defer async></script>
+  <script type="module" crossorigin src="/assets/app-Dc9I6TeV.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-OJrZtC_O.css">
+</head>
+
+<body>
+  <header class="container text-nowrap">
+    <a href="/" class="me-auto" aria-label="Warpgate home">
+      <img class="logo" src="/assets/brand-dark-BgjQA_wK.svg" alt="Warpgate" />
+    </a>
+
+    
+      <form class="search-form d-none d-sm-inline-block">
+        <input class="form-control" id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Search docs..." />
+      </form>
+    
+
+    <a class="btn btn-link btn-sm ms-auto d-none d-md-inline-block" href="https://github.com/warp-tech/warpgate" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+    
+
+    <a class="btn btn-link btn-sm" href="/for-business">Warpgate for Business &rarr;</a>
+  </header>
+
+  <div id="mkdocs-search-results" class="container search-results"></div>
+
+  <div class="layout container">
+    
+    <div class="nav">
+      <h3 class="d-flex align-items-center">
+        <span class="nav-collapsible">Docs</span>
+        <!-- <button class="btn btn-link ms-auto nav-toggle">
+          <i class="fa-solid fa-list"></i>
+        </button> -->
+      </h3>
+      <ul class="nav-collapsible">
+        
+        
+        <li>
+          <a class="" href="../docs/">Home</a>
+        </li>
+        
+        
+        
+        <li>
+          <a class="" href="../for-business/">Warpgate for Business</a>
+        </li>
+        
+        
+        
+        <li>Getting started
+          <ul>
+            
+            <li>
+              <a class="" href="../getting-started/">Native</a>
+            </li>
+            
+            <li>
+              <a class="" href="../getting-started-on-docker/">Docker</a>
+            </li>
+            
+            <li>
+              <a class="" href="../getting-started-on-helm/">Helm</a>
+            </li>
+            
+            <li>
+              <a class="" href="../getting-started-on-kubernetes/">Kubernetes operator</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Adding targets
+          <ul>
+            
+            <li>
+              <a class="" href="../targets/ssh/">SSH</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/http/">HTTP</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/mysql/">MySQL</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/postgres/">PostgreSQL</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/kubernetes/">Kubernetes</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/rdp/">RDP</a>
+            </li>
+            
+            <li>
+              <a class="" href="../targets/vnc/">VNC</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Access control
+          <ul>
+            
+            <li>
+              <a class="" href="../auth/">User authentication</a>
+            </li>
+            
+            <li>
+              <a class="" href="../roles/">User roles</a>
+            </li>
+            
+            <li>
+              <a class="" href="../tickets/">Access tickets</a>
+            </li>
+            
+            <li>
+              <a class="" href="../approvals/">Session approvals</a>
+            </li>
+            
+            <li>
+              <a class="" href="../otp/">One-time passwords (OTP)</a>
+            </li>
+            
+            <li>
+              <a class="" href="../sso/">Single sign-on (SSO)</a>
+            </li>
+            
+            <li>
+              <a class="" href="../ldap/">LDAP authentication</a>
+            </li>
+            
+            <li>
+              <a class="" href="../login-protection/">Login protection</a>
+            </li>
+            
+            <li>
+              <a class="" href="../recovering-access/">Recovering admin access</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Security
+          <ul>
+            
+            <li>
+              <a class="" href="../encryption/">Encrypting credentials at rest</a>
+            </li>
+            
+            <li>
+              <a class="" href="../post-quantum/">Post-quantum cryptography</a>
+            </li>
+            
+            <li>
+              <a class="" href="../secret-backends/">Vault / OpenBao</a>
+            </li>
+            
+            <li>
+              <a class="" href="../custom-ca/">Custom root CAs</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Operations
+          <ul>
+            
+            <li>
+              <a class="" href="../production-checklist/">Production checklist</a>
+            </li>
+            
+            <li>
+              <a class="" href="../upgrading/">Upgrading</a>
+            </li>
+            
+            <li>
+              <a class="" href="../newsletter/">Staying in the loop</a>
+            </li>
+            
+            <li>
+              <a class="" href="../reverse-proxy/">Running behind a reverse proxy</a>
+            </li>
+            
+            <li>
+              <a class="" href="../clustering/">Running a cluster</a>
+            </li>
+            
+            <li>
+              <a class="" href="../recordings/">Session recordings</a>
+            </li>
+            
+            <li>
+              <a class="" href="../gitops/">GitOps</a>
+            </li>
+            
+            <li>
+              <a class="" href="../backup/">Backup and restore</a>
+            </li>
+            
+            <li>
+              <a class="" href="../systemd/">Installing as a systemd service</a>
+            </li>
+            
+            <li>
+              <a class="" href="../log-forwarding/">Log forwarding</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Advanced topics
+          <ul>
+            
+            <li>
+              <a class="" href="../http-domain-binding/">HTTP domain binding</a>
+            </li>
+            
+            <li>
+              <a class="" href="../sni/">TLS SNI</a>
+            </li>
+            
+            <li>
+              <a class="" href="../chaining/">Chaining Warpgate instances</a>
+            </li>
+            
+            <li>
+              <a class="" href="../protocol-support/">Protocol support</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Migrate
+          <ul>
+            
+            <li>
+              <a class="" href="../migrating-from-boundary/">Migrating from Boundary CE</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+        
+        <li>Compare
+          <ul>
+            
+            <li>
+              <a class="" href="../warpgate-vs-teleport/">Warpgate vs. Teleport</a>
+            </li>
+            
+            <li>
+              <a class="" href="../warpgate-vs-boundary/">Warpgate vs. Boundary</a>
+            </li>
+            
+            <li>
+              <a class="" href="../warpgate-vs-strongdm/">Warpgate vs. StrongDM</a>
+            </li>
+            
+            <li>
+              <a class="" href="../warpgate-vs-wallix/">Warpgate vs. WALLIX</a>
+            </li>
+            
+          </ul>
+        </li>
+        
+        
+      </ul>
+    </div>
+    
+
+    <main class="page-content">
+      <article>
+        <h1 id="leaf-nodes">Leaf nodes<a class="headerlink" href="#leaf-nodes" title="Permanent link">§</a></h1>
+<div class="badge font-xs text-bg-warning mb-3">v0.33+</div>
+
+<p>A leaf node is a Warpgate that trusts another Warpgate (its root) to say who a user is. A user logs in to the root and reaches a target behind the leaf. The leaf applies its own roles to that user and records the session under their name.</p>
+<p>Unlike <a href="../chaining/">plain chaining</a>, the leaf never sees a shared service account.</p>
+<p>A leaf can trust several roots, and a root can have several leaves. Chains longer than two work the same way.</p>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">§</a></h2>
+<p>The root reaches the leaf only through the leaf's HTTPS listener, over a mutually authenticated connection (see <a href="#trust">Trust</a>). With each connection or request it names the user it acts for and the user's access roles, the leaf's target, the user's client address and its own session.</p>
+<p>The leaf checks that:</p>
+<ul>
+<li>the root is trusted;</li>
+<li>the user is not locked out on the leaf and is allowed from the client's address (the address the root reports);</li>
+<li>the user has a role on the leaf that grants the target, see <a href="#users-and-roles">Users and roles</a>;</li>
+<li>the target is within the root's scope, if one is set.</li>
+</ul>
+<p>A leaf honours this only from a root's node: the same statement from any other client is ignored, and Warpgate never passes it on from a client to a target. The leaf records the session under the user, with the root as its source cluster, shown on the session page and as an optional column in the session list. The session's address is the root node's.</p>
+<p>Removing the trust, narrowing the root's scope or removing the user's role refuses new connections and closes the sessions already open.</p>
+<h2 id="trust">Trust<a class="headerlink" href="#trust" title="Permanent link">§</a></h2>
+<p>The two sides trust each other's Warpgate CA certificate. Each node presents its cluster identity, which its own CA issued. A user's client certificate from the same CA is not accepted.</p>
+<p>A trusted root's CA certificate can't be edited. To trust another CA, remove the root and add it again: this closes the sessions the old CA admitted.</p>
+<p>The connection always uses TLS 1.3 with post-quantum key exchange, regardless of the <a href="../post-quantum/">post-quantum policy</a>.</p>
+<p>The root connects to the leaf's HTTPS listener with SNI <code>warpgate-cluster.internal</code>. A TLS-terminating load balancer in front of the leaf must pass that name through untouched.</p>
+<h2 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">§</a></h2>
+<ol>
+<li>On each side, open <code>Config</code> &gt; <code>Cluster trust</code> and copy <code>This Warpgate's CA certificate</code>.</li>
+<li>On the leaf, add the root under <code>Trusted roots</code> with the root's CA certificate. To limit which targets the root can reach, choose a role: the root then reaches only the targets assigned to that role.</li>
+<li>On the root, add the leaf under <code>Leaves</code> with the leaf's CA certificate, the <code>host:port</code> of its HTTPS listener and a prefix for the names of its targets. The root then <a href="#target-sync">syncs the leaf's targets</a>.</li>
+</ol>
+<h2 id="users-and-roles">Users and roles<a class="headerlink" href="#users-and-roles" title="Permanent link">§</a></h2>
+<p>A user is the same on both sides when the usernames match. The leaf creates a user that it doesn't have yet, with no credentials and the leaf's default roles.</p>
+<p>On each connection the leaf grants the user those of its roles that have the same names as the user's roles on the root. A role granted this way is revoked at the user's next connection through that root if the user no longer holds it there, and when the root is removed. Roles assigned on the leaf itself are never changed, and the user page marks the ones a root granted.</p>
+<p>Roles that exist on only one side grant nothing on the other.</p>
+<h2 id="target-sync">Target sync<a class="headerlink" href="#target-sync" title="Permanent link">§</a></h2>
+<p>The root keeps a target for each target it can reach on the leaf, named with the leaf's prefix followed by the target's name on the leaf. These targets are managed by the leaf and can't be edited or deleted on the root.</p>
+<ul>
+<li>A target is assigned to the root's roles that have the same names as its roles on the leaf. Roles that exist only on the leaf are ignored.</li>
+<li>A target is put in a group named like its group on the leaf, with the leaf's prefix. The root creates these groups and deletes one when no synced target is left in it.</li>
+<li>A target removed on the leaf, or moved out of the root's scope, is deleted on the root.</li>
+<li>A sync runs when the leaf is saved, when the root starts and then every 5 minutes. <code>Status</code> &gt; <code>Config sync</code> lists each leaf's syncs, and a failed sync shows a warning in the admin UI. A leaf that can't be reached changes nothing.</li>
+<li>A target that the leaf itself reaches through another leaf is not synced.</li>
+<li>A target on the root that already has the name of a synced one fails that leaf's sync until it is renamed or removed.</li>
+<li>Changing the prefix deletes the leaf's targets and creates them again under the new names. Tickets for the old ones are lost.</li>
+<li>Deleting the leaf deletes its synced targets and groups.</li>
+</ul>
+<p>Adding or editing a leaf takes the permissions to create and delete targets and to assign access roles, since the leaf decides which targets exist on the root.</p>
+<p>A leaf is fully trusted: a synced HTTP target is served on the root's own host unless it is bound to a domain, so the leaf's pages run with the session of whoever opens them.</p>
+<h2 id="protocols">Protocols<a class="headerlink" href="#protocols" title="Permanent link">§</a></h2>
+<p>All protocols go through the leaf's HTTPS port, so only that port must be reachable from the root. SSH, database and RDP connections are tunnelled to the leaf's own listener for that protocol: if that listener is disabled on the leaf, it refuses them. Inside the tunnel the root does not check the leaf's host key or TLS certificate again.</p>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSH</td>
+<td>Can't be used as a jump host.</td>
+</tr>
+<tr>
+<td>MySQL, PostgreSQL</td>
+<td></td>
+</tr>
+<tr>
+<td>Kubernetes</td>
+<td></td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td></td>
+</tr>
+<tr>
+<td>RDP</td>
+<td></td>
+</tr>
+<tr>
+<td>VNC</td>
+<td>Not supported.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">§</a></h2>
+<ul>
+<li>A trusted root can act as any leaf user, create users and give them any access role the leaf has, so use a role scope to limit what it reaches.</li>
+<li>A root reaches targets only. It cannot use the leaf's admin API or a user's account settings, even for a user who is an administrator on the leaf.</li>
+<li>If the leaf target requires <a href="../approvals/">approval</a>, the session is held and approved on the leaf. The leaf's waiting message reaches the user over HTTP, interactive SSH, RDP and PostgreSQL. MySQL and SSH without a terminal wait with no message. A database login is held for up to the root's own <code>Approval timeout</code> (<code>Config</code> &gt; <code>Session approvals</code>), so set it at least as long as the leaf's.</li>
+<li>An SSH target on the leaf with an unknown host key in <code>Prompt</code> mode needs an interactive session to answer the prompt.</li>
+</ul>
+<h3 id="up-next">Up next<a class="headerlink" href="#up-next" title="Permanent link">§</a></h3>
+<ul>
+<li><a href="../roles/">Roles</a></li>
+<li><a href="../clustering/">Clustering</a></li>
+</ul>
+      </article>
+
+      
+      <div class="d-flex">
+        
+
+        <!-- Next page -->
+        
+      </div>
+      
+    </main>
+  </div>
+
+  <hr class="mt-5" />
+
+  <div class="text-center">
+      <a href="/imprint">Imprint</a>
+  </div>
+
+</body>
+
+</html>
