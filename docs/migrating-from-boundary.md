@@ -34,7 +34,6 @@ Existing CE binaries keep working. This guide covers moving such a deployment to
 | LDAP auth method | - | Warpgate does not authenticate passwords against LDAP. It imports users from LDAP and syncs their SSH public keys. See [LDAP](ldap.md). |
 | Managed group | OIDC claim mapped to roles | `roles_claim` and `role_mappings` on a `custom` SSO provider. |
 | Group | Access role | Users hold roles directly. There is no separate group object. |
-| Role with grants | Access role assigned to targets, plus admin roles | See [what does not map](#what-does-not-map). |
 | `boundary connect`, Boundary Desktop | The user's own client | Users connect to Warpgate with `user:target` as the username. |
 | Terraform provider | [GitOps](gitops.md) YAML or the admin REST API | GitOps covers targets, target groups, access roles and SSH client keys. |
 
@@ -56,7 +55,7 @@ Neither is equivalent to an egress worker behind NAT. For such networks you need
 
 **Session limits.** There is no per-target connection limit and no maximum session duration. Warpgate has:
 
-* An SSH inactivity timeout (`ssh.inactivity_timeout` in the config file) and a per-target idle timeout for PostgreSQL.
+* An SSH inactivity timeout (`Config` > `SSH`, shorter per target) and a per-target idle timeout for PostgreSQL.
 * Bandwidth limits, set globally, per user or per target.
 * Time-limited role grants: a user's role assignment can carry an expiry.
 * [Tickets](tickets.md) with an expiry and a use count.
